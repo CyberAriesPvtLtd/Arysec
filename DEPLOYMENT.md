@@ -7,7 +7,7 @@ with a domain pointing at the server.
 
 ## 1. Prerequisites
 
-- Node.js 18 or newer (20 LTS recommended)
+- Node.js 24 LTS (`package.json` pins it; the SQLite driver has no build for Node 26)
 - A reverse proxy for TLS — nginx below, but Caddy or a cloud load balancer work equally well
 - SMTP credentials for sending notification email
 - DNS `A`/`AAAA` records for `arysec.in`, `www.arysec.in` and `academy.arysec.in`
