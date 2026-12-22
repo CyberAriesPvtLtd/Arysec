@@ -88,6 +88,18 @@ Both sites render through the same `layout.js`, so anything the layout reads —
 through `esc()` at render time, and `build/lib/validate.js` rejects any content containing HTML tags,
 markdown syntax, or HTML entities before a page is generated.
 
+### Search and AI visibility
+
+- **`definition`** in each service and programme file is the short "What is X?" answer shown under the
+  hero, in the FAQ markup and in the schema description. The build enforces 35 to 80 words.
+- **Structured data** is built in `build/lib/schema.js`. Each page carries one organisation record and
+  other records point to it by `@id`. `npm run check` fails if it ever names CyberAries, which is a
+  separate company.
+- **`llms.txt`** is generated for both sites from the same data as the pages.
+- **`build/data/page-dates.json`** gives each page a real "last changed" date for the sitemap. The build
+  updates it; commit it with your content change.
+- **Profiles**: add real social and directory URLs to `organisation.profiles` in the config files.
+
 ### Editing content
 
 - **Page copy** — edit the relevant JSON under `build/data/`, then `npm run build`.
@@ -122,6 +134,11 @@ Five submission endpoints, all `POST`, all rate-limited:
 Submissions are written to SQLite **and** emailed. If SMTP is unavailable the submission is still
 stored and the failure is logged — an email outage never loses an enquiry.
 
+**On Vercel this is different.** Functions there have no permanent disk, so a stored submission is
+gone when the instance is recycled and email is the only copy. If the email cannot be sent, the API
+returns a 503 and the form offers the visitor a pre-filled email instead of a false "received".
+Set the `SMTP_*` variables in the Vercel project, or no enquiry will arrive.
+
 ### Security controls
 
 The backend is written to the standard a security firm should hold itself to:
@@ -134,7 +151,7 @@ The backend is written to the standard a security firm should hold itself to:
 - **Path traversal** — the clean-URL handler resolves the candidate path and confirms it is inside
   the served root before any filesystem read. Each host has its own root, so neither site's files
   are reachable on the other's domain.
-- **File uploads** — allow-list of PDF/DOC/DOCX by MIME type, 5 MB cap, extension taken from the
+- **File uploads** — allow-list of PDF/DOC/DOCX by MIME type, 4 MB cap, extension taken from the
   allow-list rather than user input, random filename, magic-byte verification after write, stored
   outside the served directory.
 - **Analytics** — Vercel Web Analytics, served from our own origin (`/_vercel/insights/script.js`) so
@@ -198,8 +215,8 @@ The forms will not work without the backend — point them at a form service or 
 | Email | info@arysec.in |
 | Careers | careers@arysec.in |
 | Security reports | security@arysec.in |
-| Headquarters | Mumbai, Maharashtra, India |
-| Founder | Unnati Shinde, Founder & Managing Partner |
+| Address | 6th Floor, Hiranandani Business Park, Powai, Mumbai 400072 |
+| Founder | Unnati Shinde, Co-Founder & CEO |
 | Team | 50+ certified security professionals |
 
 Change these in `build/config.js` (`company`) and `server/config.js`, then rebuild.
@@ -213,8 +230,8 @@ These need a decision or a real value from Arysec — the site is otherwise comp
 1. **Have a lawyer review the four legal documents.** `privacy-policy`, `terms-of-service`,
    `cookie-policy`, and `responsible-disclosure` are written to be substantive and accurate, but they
    are not legal advice and have not been reviewed by counsel.
-2. **Add the registered office address and LLPIN.** The site currently shows city-level detail only.
-   Indian company disclosure norms generally expect the registered address and LLP identification
+2. **Confirm the address and add the LLPIN.** Check the PIN code (400072) and whether the Powai
+   office is the registered office. Indian company disclosure norms generally expect the registered address and LLP identification
    number in the footer or contact page.
 3. **Confirm the founder bio and team claims** in `build/templates/pages/about.js` — the sector
    experience, the 50+ team size, and the certification list in `build/data/company.js` are stated as
@@ -222,7 +239,7 @@ These need a decision or a real value from Arysec — the site is otherwise comp
 4. **Confirm the headline statistics** in `build/data/company.js` (`stats`): 250+ engagements and
    15+ industries are placeholders that should reflect real figures.
 5. **Set up the mailboxes** `info@`, `careers@`, and `security@` at arysec.in, and configure SMTP
-   in `.env`. The responsible disclosure policy publishes `security@arysec.in` as a commitment.
+   in the Vercel project's environment variables (or `.env` on your own server). The responsible disclosure policy publishes `security@arysec.in` as a commitment.
 6. **Set `IP_HASH_SALT`** to a long random value so log correlation survives restarts.
 7. **Prepare the six downloadable resources** listed on the Resources page — the request form works,
    but the PDFs themselves need writing. Until then, requests arrive as emails to answer manually.

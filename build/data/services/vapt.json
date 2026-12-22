@@ -8,10 +8,23 @@
   "cardSummary": "Authorised testing of networks, web applications, APIs, mobile apps and cloud, with CVSS-rated findings, reproducible proof of concept, remediation guidance and a free retest.",
   "heroHeadline": "Findings Your Engineers Can Reproduce and Fix",
   "heroSub": "We test the systems you authorise us to test, within agreed windows, and report what we actually proved rather than what a scanner suspected. Every finding carries evidence, a CVSS rating, a fix, and a retest at no extra cost.",
+  "definition": {
+    "question": "What is VAPT?",
+    "answer": "VAPT stands for Vulnerability Assessment and Penetration Testing. The vulnerability assessment looks broadly across your systems for known weaknesses. The penetration test goes deeper: a tester safely tries to exploit weaknesses the way an attacker would, to show what could really happen. The result is a report that ranks each finding by severity and explains how to fix it."
+  },
   "highlights": [
-    { "value": "Authorised only", "label": "Signed rules of engagement" },
-    { "value": "CVSS v4.0", "label": "Severity rated and evidenced" },
-    { "value": "Free retest", "label": "Fixes verified after remediation" }
+    {
+      "value": "Authorised only",
+      "label": "Signed rules of engagement"
+    },
+    {
+      "value": "CVSS v4.0",
+      "label": "Severity rated and evidenced"
+    },
+    {
+      "value": "Free retest",
+      "label": "Fixes verified after remediation"
+    }
   ],
   "intro": {
     "heading": "Assessment, Penetration Test, Red Team",
@@ -126,7 +139,19 @@
     {
       "question": "How often should we test, and what stops the report being out of date the week after we get it?",
       "answer": "Annually is the common floor, driven by ISO/IEC 27001:2022 and PCI DSS 4.0 expectations, but the honest trigger is change: a major release, a new external service, a cloud migration, a merger. A report describes a point in time and starts ageing immediately, which is why we recommend pairing an annual deep test with continuous scanning and a shorter targeted test on significant releases. The included retest keeps the current report accurate once fixes land, and where a change is large enough that a retest will not cover it, we say so."
+    },
+    {
+      "question": "What is the difference between a vulnerability assessment and a penetration test?",
+      "answer": "A vulnerability assessment is broad. It uses scanning and checking to list known weaknesses across many systems. A penetration test is deep. A person tries to exploit weaknesses, link them together and show the real impact on a smaller scope. Most organisations need regular assessments and a penetration test at least yearly or after a major change."
+    },
+    {
+      "question": "How much does VAPT cost in India?",
+      "answer": "The price depends on what is being tested: the number of applications, user roles, API endpoints, IP addresses and mobile platforms, and whether a retest is included. Be careful with very low quotes, since they often cover an automated scan with no manual testing. Ask how many tester days are included and ask to see a sample report."
     }
   ],
-  "related": ["security-audit-compliance", "cloud-security", "network-security"]
+  "related": [
+    "security-audit-compliance",
+    "cloud-security",
+    "network-security"
+  ]
 }

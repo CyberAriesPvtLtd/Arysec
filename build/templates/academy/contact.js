@@ -3,6 +3,7 @@
 const { esc } = require('../../lib/html');
 const { icon } = require('../../lib/icons');
 const C = require('../components');
+const schema = require('../../lib/schema');
 const { antiSpamFields } = require('../pages/contact');
 
 /** Academy enquiry page. Posts to /api/academy-enquiry. */
@@ -143,20 +144,7 @@ ${C.ctaBanner({
         '@context': 'https://schema.org',
         '@type': 'ContactPage',
         url: company.domain + '/contact/',
-        mainEntity: {
-          '@type': 'Organization',
-          name: company.name,
-          contactPoint: [
-            {
-              '@type': 'ContactPoint',
-              telephone: company.phoneDisplay,
-              email: company.email,
-              contactType: 'sales',
-              areaServed: 'IN',
-              availableLanguage: ['en', 'hi', 'mr'],
-            },
-          ],
-        },
+        mainEntity: schema.orgRef(company, ctx.config.organisation.type),
       },
     ],
   };

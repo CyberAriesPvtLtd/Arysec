@@ -1,12 +1,24 @@
 {
   "name": "Arysec Academy",
   "short_name": "Arysec Academy",
-  "description": "Cybersecurity training and certification for organisations: security awareness, phishing simulation drills, secure coding, ISO/IEC 27001 and DPDP Act programmes, and incident response exercises, delivered in-person and online across India.",
+  "description": "Arysec Academy provides cybersecurity training for organisations: security awareness, phishing simulation drills, secure coding, ISO/IEC 27001 and DPDP Act programmes, and incident response exercises, delivered in-person and online across India.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#12100e",
   "theme_color": "#b7410e",
   "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "/assets/favicon.svg",
       "sizes": "any",

@@ -52,7 +52,7 @@ module.exports = function caseStudiesPage(ctx) {
   const content = `
 ${C.pageHero({
   trail,
-  eyebrow: 'Case Studies',
+  kicker: 'Cybersecurity Case Studies',
   title: d.heroHeadline,
   sub: d.heroSub,
   actions: C.btn('/contact/', 'Discuss Your Situation', 'btn-primary'),

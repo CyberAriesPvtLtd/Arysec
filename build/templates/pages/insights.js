@@ -2,6 +2,7 @@
 
 const { esc, each } = require('../../lib/html');
 const C = require('../components');
+const schema = require('../../lib/schema');
 
 /** Insights index page. */
 function insightsIndex(ctx) {
@@ -15,7 +16,7 @@ function insightsIndex(ctx) {
   const content = `
 ${C.pageHero({
   trail,
-  eyebrow: 'Insights',
+  kicker: 'Cybersecurity & Compliance Insights',
   title: 'Writing From Our',
   titleAccent: 'Practitioners',
   sub: 'Practical, specific writing on the standards, threats, and decisions our clients are working through. No gated forms, no sales sequences.',
@@ -61,7 +62,7 @@ ${C.ctaBanner({
         '@type': 'Blog',
         name: 'Arysec Insights',
         url: company.domain + '/insights/',
-        publisher: { '@type': 'Organization', name: company.name },
+        publisher: schema.orgRef(company),
       },
     ],
   };
@@ -72,15 +73,18 @@ function articlePage(ctx, slug) {
   const company = ctx.config.company;
   const a = ctx.content[`article-${slug}`];
   const path = `/insights/${slug}/`;
+  const dates = ctx.config.articleDates[slug];
   const trail = [
     { label: 'Home', href: '/' },
     { label: 'Insights', href: '/insights/' },
     { label: a.title, href: path },
   ];
 
-  const others = ctx.config.articles
-    .filter((s) => s !== slug)
-    .slice(0, 3)
+  // The next three in the list, wrapping round, so every article is linked from others.
+  const all = ctx.config.articles;
+  const at = all.indexOf(slug);
+  const others = [1, 2, 3]
+    .map((n) => all[(at + n) % all.length])
     .map((s) => ctx.content[`article-${s}`]);
 
   const content = `
@@ -90,6 +94,7 @@ function articlePage(ctx, slug) {
         <span class="article-meta">
           <span class="resource-type">${esc(a.category)}</span>
           <span class="article-time">${esc(a.readingTime)}</span>
+          <span class="article-time">Updated <time datetime="${esc(dates.modified)}">${esc(C.longDate(dates.modified))}</time></span>
         </span>
         <h1>${esc(a.title)}</h1>
         <p class="page-hero-sub">${esc(a.excerpt)}</p>
@@ -104,6 +109,11 @@ function articlePage(ctx, slug) {
         </div>
         ${C.docToc(a.sections)}
         ${C.documentSections(a.sections)}
+        <p class="related-links">Related services:
+          ${ctx.config.articleServices[slug]
+            .map((s) => `<a href="/services/${esc(s)}/">${esc(ctx.services[s].name)}</a>`)
+            .join(', ')}.
+        </p>
         <div class="article-foot reveal">
           <p>
             Written by the ${esc(company.name)} team. If this raised a question about your own environment,
@@ -141,8 +151,6 @@ ${C.ctaBanner({
   actions: C.btn('/contact/', 'Book a Free Consultation', 'btn-light') + C.btn('/services/', 'Browse Services', 'btn-outline'),
 })}`;
 
-  const dates = ctx.config.articleDates[slug] || {};
-
   return {
     path,
     title: a.metaTitle,
@@ -151,7 +159,7 @@ ${C.ctaBanner({
     ogType: 'article',
     article: {
       published: dates.published,
-      modified: dates.modified || dates.published,
+      modified: dates.modified,
       section: a.category,
     },
     jsonLd: [
@@ -164,14 +172,11 @@ ${C.ctaBanner({
         articleSection: a.category,
         url: company.domain + path,
         datePublished: dates.published,
-        dateModified: dates.modified || dates.published,
+        dateModified: dates.modified,
         image: company.domain + '/assets/og-image.png',
-        author: { '@type': 'Organization', name: company.name, url: company.domain + '/' },
-        publisher: {
-          '@type': 'Organization',
-          name: company.name,
-          logo: { '@type': 'ImageObject', url: company.domain + '/assets/logo-512.png' },
-        },
+        author: schema.orgRef(company),
+        inLanguage: 'en-IN',
+        publisher: schema.orgRef(company),
         mainEntityOfPage: { '@type': 'WebPage', '@id': company.domain + path },
       },
     ],

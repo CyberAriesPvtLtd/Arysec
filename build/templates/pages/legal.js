@@ -26,14 +26,7 @@ module.exports = function legalPage(ctx, key, updated) {
         ${C.breadcrumbs(trail)}
         <h1>${esc(d.title)}</h1>
         <p class="page-hero-sub">${esc(d.intro)}</p>
-        <p class="doc-updated">Last updated: <time datetime="${esc(updated)}">${esc(
-    new Date(updated + 'T00:00:00Z').toLocaleDateString('en-GB', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-      timeZone: 'UTC',
-    })
-  )}</time></p>
+        <p class="doc-updated">Last updated: <time datetime="${esc(updated)}">${esc(C.longDate(updated))}</time></p>
       </div>
     </section>
 
@@ -55,6 +48,7 @@ module.exports = function legalPage(ctx, key, updated) {
     path,
     title: d.metaTitle,
     description: d.metaDescription,
+    updated,
     content,
     jsonLd: [C.breadcrumbJsonLd(company.domain, trail)],
   };

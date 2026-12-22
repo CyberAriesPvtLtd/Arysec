@@ -8,10 +8,23 @@
   "cardSummary": "Round-the-clock monitoring with a tuned SIEM and EDR/XDR, analyst-led triage, threat hunting mapped to MITRE ATT&CK, plus firewall, segmentation and zero-trust design.",
   "heroHeadline": "Alerts That Get Answered, Not Just Logged",
   "heroSub": "We run detection and response around the clock alongside your team: a tuned SIEM, endpoint agents that see process activity, named analysts on every escalation, and agreed response times you can hold us to.",
+  "definition": {
+    "question": "What is a managed SOC?",
+    "answer": "A managed SOC, or Security Operations Centre, is a team outside your organisation that watches your systems for signs of attack around the clock. It collects security alerts in one place, investigates them, dismisses false alarms and tells you quickly when something needs action. It gives you monitoring day and night without hiring and running a full shift team yourself."
+  },
   "highlights": [
-    { "value": "24/7", "label": "Monitoring and alert triage" },
-    { "value": "MITRE ATT&CK", "label": "Detection coverage mapped" },
-    { "value": "Co-sourced", "label": "Works with your team" }
+    {
+      "value": "24/7",
+      "label": "Monitoring and alert triage"
+    },
+    {
+      "value": "MITRE ATT&CK",
+      "label": "Detection coverage mapped"
+    },
+    {
+      "value": "Co-sourced",
+      "label": "Works with your team"
+    }
   ],
   "intro": {
     "heading": "From Raw Logs to Answered Alerts",
@@ -126,7 +139,19 @@
     {
       "question": "How long before this is genuinely useful, and how disruptive is the network work?",
       "answer": "Onboarding a first set of high-value log sources and standing up the watch typically takes a few weeks, so you have monitoring running before detection coverage is complete. Depth arrives over the first quarter as use cases are engineered and tuned. Network changes move separately and slowly on purpose: firewall rule removal and segmentation are proposed with traffic analysis behind each one, run first in monitor-only mode, then scheduled through your own change control with a tested back-out step."
+    },
+    {
+      "question": "What is the difference between SIEM, EDR and XDR?",
+      "answer": "SIEM collects and searches logs from across your organisation. EDR watches laptops and servers closely and can isolate one that looks compromised. XDR joins signals from endpoints, email, identity and cloud in one place. They are tools, not a service. All three still need people to tune them, investigate alerts and act."
+    },
+    {
+      "question": "Do small and mid-sized companies need 24/7 monitoring?",
+      "answer": "It depends on what an unnoticed overnight attack would cost you. If you hold sensitive data, take payments, serve regulated clients or could not work for several days, round-the-clock monitoring is usually worth it. If not, start with endpoint protection, multi-factor authentication and tested backups, then add monitoring."
     }
   ],
-  "related": ["incident-response", "vapt", "cloud-security"]
+  "related": [
+    "incident-response",
+    "vapt",
+    "cloud-security"
+  ]
 }

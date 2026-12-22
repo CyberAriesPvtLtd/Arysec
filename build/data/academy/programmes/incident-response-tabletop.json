@@ -11,6 +11,10 @@
   "cardSummary": "Run your incident response plan against a realistic scenario and find out where it breaks while it is still a rehearsal.",
   "heroHeadline": "Discover the Gaps in the Plan Before the Plan Matters",
   "heroSub": "A half-day facilitated exercise against your own plan and your own systems. Timed injects, real decision points, and an honest findings report on what worked, what stalled and who nobody could reach at nine on a Saturday night.",
+  "definition": {
+    "question": "What is an incident response tabletop exercise?",
+    "answer": "A tabletop exercise is a guided discussion in which your team works through a realistic cyber attack, such as ransomware, using your own response plan. Nothing is done to live systems. Over half a day the facilitator adds new events, the team decides what to do, and you receive a written report on what worked and what to fix."
+  },
   "highlights": [
     {
       "value": "Half day",

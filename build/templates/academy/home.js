@@ -3,6 +3,7 @@
 const { esc, each } = require('../../lib/html');
 const { icon } = require('../../lib/icons');
 const C = require('../components');
+const schema = require('../../lib/schema');
 
 /** Academy landing page. */
 module.exports = function academyHome(ctx) {
@@ -18,11 +19,10 @@ module.exports = function academyHome(ctx) {
         <div class="orb orb-2"></div>
       </div>
       <div class="container hero-content">
-        <p class="hero-eyebrow reveal">${esc(d.hero.eyebrow)}</p>
-        <h1 class="reveal delay-1">${esc(d.hero.headline)}<br><span class="text-gradient">${esc(
+        <h1>${C.kicker(d.hero.eyebrow)}${esc(d.hero.headline)}<br><span class="text-gradient">${esc(
           d.hero.headlineAccent
         )}</span></h1>
-        <p class="hero-sub reveal delay-2">${esc(d.hero.sub)}</p>
+        <p class="hero-sub">${esc(d.hero.sub)}</p>
         <div class="hero-actions reveal delay-3">
           ${C.btn('/programmes/', 'Browse Programmes', 'btn-primary')}
           ${C.btn('/contact/', 'Discuss a Programme', 'btn-outline')}
@@ -31,7 +31,7 @@ module.exports = function academyHome(ctx) {
           ${each(
             d.stats,
             (s) => `<div class="stat">
-            <span class="stat-number" data-count="${s.count}">0</span><span class="stat-suffix">${esc(s.suffix)}</span>
+            <span class="stat-number" data-count="${s.count}">${s.count}</span><span class="stat-suffix">${esc(s.suffix)}</span>
             <span class="stat-label">${esc(s.label)}</span>
           </div>`
           )}
@@ -218,13 +218,7 @@ ${C.ctaBanner({
       'ISO 27001 and DPDP certification, and incident response exercises.',
     content,
     jsonLd: [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: company.name,
-        url: company.domain + '/',
-        publisher: { '@type': 'Organization', name: company.name, url: company.domain + '/' },
-      },
+      schema.website(ctx.config),
       {
         '@context': 'https://schema.org',
         '@type': 'ItemList',

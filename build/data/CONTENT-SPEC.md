@@ -6,10 +6,10 @@ This file is the contract for all generated website content. Every content file 
 
 - **Name:** Arysec Consultancy LLP
 - **Business:** IT and information security services — audits, governance, security operations, and IT
-- **Headquarters:** Mumbai, Maharashtra, India
+- **Address:** 6th Floor, Hiranandani Business Park, Powai, Mumbai 400072
 - **Reach:** Clients across India and international markets; remote and on-site delivery
 - **Team:** 50+ certified security professionals
-- **Founder:** Unnati Shinde, Founder & Managing Partner
+- **Founder:** Unnati Shinde, Co-Founder & CEO
 - **Phone:** +91 90048 57727
 - **Email:** info@arysec.in
 - **Support:** 24/7 for retainer and managed clients; Mon–Fri 09:00–18:00 IST otherwise

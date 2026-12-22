@@ -8,10 +8,23 @@
   "cardSummary": "An appointed Data Protection Officer, delivered as a service: privacy governance, records of processing, impact assessments, rights requests and breach notification under the DPDP Act and GDPR.",
   "heroHeadline": "A Named DPO Who Owns Your Privacy Obligations",
   "heroSub": "We fill the Data Protection Officer role for your organisation under both Indian and European privacy law. You get a qualified, independent point of contact for regulators, data principals and your own board.",
+  "definition": {
+    "question": "What is DPO as a Service?",
+    "answer": "DPO as a Service means an outside privacy specialist acts as your Data Protection Officer under a contract. They keep the record of what personal data you process, review new projects for privacy risk, handle requests and complaints from individuals, guide you through a data breach and report to your board. Under India's DPDP Act, Significant Data Fiduciaries must appoint a DPO based in India."
+  },
   "highlights": [
-    { "value": "Appointed", "label": "Named officer of record" },
-    { "value": "Independent", "label": "No conflict of interest" },
-    { "value": "Two regimes", "label": "DPDP Act and GDPR" }
+    {
+      "value": "Appointed",
+      "label": "Named officer of record"
+    },
+    {
+      "value": "Independent",
+      "label": "No conflict of interest"
+    },
+    {
+      "value": "Two regimes",
+      "label": "DPDP Act and GDPR"
+    }
   ],
   "intro": {
     "heading": "The Role, Filled Properly",
@@ -126,7 +139,19 @@
     {
       "question": "Can we move personal data out of India, or out of the EU?",
       "answer": "Usually yes, with the right mechanism and evidence. The DPDP Act allows transfers except to territories the Central Government restricts, and sector rules such as the Reserve Bank of India's payment data requirements may still bind you. Under the GDPR you need an adequacy decision, standard contractual clauses, binding corporate rules or a derogation, plus a transfer impact assessment where the destination warrants it. We inventory every route, attach the mechanism, and flag the ones that will not survive scrutiny."
+    },
+    {
+      "question": "When do the DPDP Act duties start to apply?",
+      "answer": "In stages. The Digital Personal Data Protection Rules, 2025 brought the Data Protection Board provisions in first, in November 2025. Consent Manager registration has applied since 13 November 2026. The main duties on notice, consent, security, breach reporting, retention and individual rights apply from 13 May 2027."
+    },
+    {
+      "question": "What are the penalties under the DPDP Act?",
+      "answer": "The Schedule to the Act sets upper limits. Failing to take reasonable security safeguards can lead to a penalty of up to Rs 250 crore. Failing to report a personal data breach, or breaching the duties on children's data, can each lead to up to Rs 200 crore. The Board decides the amount after an inquiry, looking at factors such as gravity, duration and what you did to limit the harm."
     }
   ],
-  "related": ["data-protection", "iso-27001", "vciso"]
+  "related": [
+    "data-protection",
+    "iso-27001",
+    "vciso"
+  ]
 }

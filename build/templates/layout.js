@@ -3,6 +3,7 @@
 const { esc, escJson, each, join } = require('../lib/html');
 const { icon } = require('../lib/icons');
 const brand = require('../lib/brand');
+const schema = require('../lib/schema');
 
 const CHEVRON =
   '<svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
@@ -52,7 +53,7 @@ function renderMegaPanel(ctx) {
     const inGroup = cfg.services.filter((s) => s.category === group.name);
     return `
           <div class="mega-col">
-            <h4 class="mega-heading">${esc(group.name)}</h4>
+            <p class="mega-heading">${esc(group.name)}</p>
             ${each(inGroup, (s) => {
               const data = items[s.slug];
               return `<a class="mega-link" href="${esc(cat.basePath + s.slug)}/">
@@ -150,7 +151,7 @@ function renderFooter(ctx) {
           </div>
         </div>
         ${each(ctx.config.footerColumns, (col) => `<div class="footer-col">
-          <h4>${esc(col.heading)}</h4>
+          <h2>${esc(col.heading)}</h2>
           ${each(col.links, (l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`)}
         </div>`)}
       </div>
@@ -181,39 +182,6 @@ function renderCookieBanner(ctx) {
   </div>`;
 }
 
-/** Organisation-level JSON-LD, emitted on every page of whichever site is building. */
-function organisationJsonLd(ctx) {
-  const c = ctx.config.company;
-  const org = ctx.config.organisation;
-  const block = {
-    '@context': 'https://schema.org',
-    '@type': org.type,
-    name: c.name,
-    alternateName: [c.shortName, 'CyberAries', 'CyberAries Pvt Ltd', 'Cyber Aries'],
-    url: c.domain + '/',
-    logo: c.domain + '/assets/logo-512.png',
-    image: c.domain + '/assets/og-image.png',
-    email: c.email,
-    telephone: c.phoneDisplay,
-    description: org.description,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: c.city,
-      addressRegion: c.region,
-      addressCountry: 'IN',
-    },
-    founder: { '@type': 'Person', name: c.founder, jobTitle: c.founderRole },
-    areaServed: [{ '@type': 'Country', name: 'India' }, 'Worldwide'],
-    knowsAbout: org.knowsAbout,
-  };
-  // Sites may cross-link an affiliate (see company.affiliateSite where set), but
-  // never assert a parentOrganization — Arysec Consultancy LLP and Arysec Academy
-  // are separate registered companies, confirmed by the site owner, and JSON-LD
-  // read by search engines and directories must not claim a corporate parent
-  // that does not exist.
-  return block;
-}
-
 /**
  * Render a complete page.
  *
@@ -226,7 +194,7 @@ function layout(ctx, page) {
   // Interior pages take the short brand suffix so the whole title survives the
   // ~60-character SERP cut; the home page carries the full legal name.
   const title = page.title.includes(c.shortName) ? page.title : `${page.title} | ${c.shortName}`;
-  const jsonLdBlocks = [organisationJsonLd(ctx)].concat(page.jsonLd || []);
+  const jsonLdBlocks = [schema.organisation(ctx.config)].concat(page.jsonLd || []);
   const ogImage = `${c.domain}/assets/og-image.png`;
 
   return `<!DOCTYPE html>
@@ -239,7 +207,7 @@ function layout(ctx, page) {
   <link rel="canonical" href="${esc(canonical)}">
   ${
     page.noindex
-      ? '<meta name="robots" content="noindex, follow">'
+      ? '<meta name="robots" content="noindex, nofollow">'
       : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">'
   }
 
@@ -267,8 +235,9 @@ ${
   <meta name="twitter:image" content="${esc(ogImage)}">
 
   <meta name="theme-color" content="#b7410e">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="apple-touch-icon" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>

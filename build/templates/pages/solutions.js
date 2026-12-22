@@ -40,7 +40,7 @@ module.exports = function solutionsPage(ctx) {
   const content = `
 ${C.pageHero({
   trail,
-  eyebrow: 'Solutions',
+  kicker: 'Security & Compliance Solutions',
   title: 'Security Functions,',
   titleAccent: 'Delivered as a Service',
   sub: 'Building an in-house security, privacy, and audit function takes years and a headcount most organisations cannot justify. Our packaged solutions give you that capability now, staffed by certified practitioners and accountable for the outcome.',

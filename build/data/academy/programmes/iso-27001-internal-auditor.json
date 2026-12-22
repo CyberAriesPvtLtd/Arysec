@@ -11,6 +11,10 @@
   "cardSummary": "Plan, run and report internal audits that find real problems instead of confirming the paperwork exists.",
   "heroHeadline": "Internal Audits That Find Things",
   "heroSub": "Clause 9.2 requires internal audit. Done as a tick-box exercise it wastes a week a year and misses everything. This two-day course teaches sampling, evidence and interviewing, so your audits surface the gaps before the certification body does.",
+  "definition": {
+    "question": "What does an ISO 27001 internal auditor do?",
+    "answer": "An ISO 27001 internal auditor checks whether an organisation's information security management system meets the standard and works in practice, as clause 9.2 requires. They plan audits, sample evidence, interview the people who run the controls and write up findings. This two-day Arysec Academy course teaches those skills and ends in an assessment."
+  },
   "highlights": [
     {
       "value": "2 days",

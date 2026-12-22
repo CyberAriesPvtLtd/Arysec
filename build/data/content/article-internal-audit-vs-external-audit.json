@@ -1,0 +1,96 @@
+{
+  "slug": "internal-audit-vs-external-audit",
+  "title": "Internal Audit vs External Audit: What Is the Difference and Do You Need Both?",
+  "category": "Audit",
+  "metaTitle": "Internal vs External Audit: What Is the Difference?",
+  "metaDescription": "Internal and external IT and security audits compared: who they are for, who can do them, why independence matters and how to tell which one you need.",
+  "excerpt": "They sound alike and look at similar evidence, but they answer to different people. Here is how the two compare, why the same firm should not do both on the same scope, and how to decide what you need.",
+  "readingTime": "5 min read",
+  "keyTakeaways": [
+    "An internal audit is for your own management. An external audit is for someone outside who needs to rely on the result.",
+    "Nobody should audit work they designed, built or run. That rule applies to people inside your company as well as to firms.",
+    "Many organisations need both: internal audit to find problems early, external audit to prove the result.",
+    "Check who your regulator or customer will accept as the auditor before you sign a contract."
+  ],
+  "sections": [
+    {
+      "heading": "The short answer",
+      "paragraphs": [
+        "An internal audit is a check you carry out for yourself, to find weaknesses and fix them. An external audit is a check by an independent party, so that a regulator, customer, investor or certification body can trust the answer.",
+        "Both may look at the same access lists, change records and backup tests. The difference is who the report is for and how independent the auditor has to be."
+      ]
+    },
+    {
+      "heading": "How they compare",
+      "paragraphs": [
+        "The points below cover IT and security audits. The statutory audit of your accounts is a separate matter governed by company law."
+      ],
+      "list": [
+        "Who it is for: internal audit reports to management and the audit committee; external audit is relied on by people outside",
+        "Who does it: internal audit can use your own staff or an outside firm; external audit must be done by an independent firm, sometimes one that is specifically approved",
+        "What it covers: internal audit covers whatever carries the most risk; external audit covers a scope set by a rule, standard or contract",
+        "When it happens: internal audit runs through the year; external audit usually happens at a fixed time",
+        "What you get: internal audit gives you findings and follow-up; external audit gives you a formal report, opinion or certificate",
+        "Advice: an internal auditor can suggest improvements; an external auditor has to be careful not to design the fix they will later assess"
+      ]
+    },
+    {
+      "heading": "Why independence matters",
+      "paragraphs": [
+        "An audit is only worth something if the person doing it has no reason to hide a problem. If the same people set up a control and then test it, they are marking their own homework, even if they are honest.",
+        "This applies inside a company too. The IT manager should not audit IT operations. The person who wrote the access policy should not be the one who tests it.",
+        "It also applies to suppliers. If a firm implemented your security programme, choose a different firm for the external audit. If an audit firm offers to write your policies as well, ask how it keeps the two apart. A clear answer is a good sign."
+      ]
+    },
+    {
+      "heading": "When you need an internal audit",
+      "paragraphs": [
+        "You are likely to need one if any of these are true."
+      ],
+      "list": [
+        "You are certified to ISO/IEC 27001, which requires internal audits at planned intervals",
+        "Your board or audit committee wants assurance that is not from the team being reviewed",
+        "You have an external audit coming and want to find problems first",
+        "The same issues come back every year and nobody checks whether they were fixed"
+      ]
+    },
+    {
+      "heading": "When you need an external audit",
+      "paragraphs": [
+        "You are likely to need one if someone outside your organisation has asked for proof."
+      ],
+      "list": [
+        "A regulator requires a system or cyber security audit by an independent auditor",
+        "A customer contract asks for an independent report or certificate",
+        "You are applying for ISO/IEC 27001 certification or a SOC 2 report",
+        "An investor or buyer is carrying out due diligence"
+      ]
+    },
+    {
+      "heading": "How to use both without paying twice",
+      "paragraphs": [
+        "Plan them together. Run the internal audit two to three months before the external one, so there is time to fix what it finds. Keep evidence in one place with clear names and dates, since both auditors will ask for much of the same material.",
+        "Agree on one list of controls mapped to every framework you follow. One access review can then support ISO 27001, SOC 2 and a regulator's request."
+      ]
+    },
+    {
+      "heading": "Questions to ask before you hire an auditor",
+      "paragraphs": [
+        "Five questions will prevent most problems."
+      ],
+      "list": [
+        "Will the regulator, customer or standard accept a report from your firm?",
+        "Have you designed, built or run anything in the scope you would be auditing?",
+        "Who will do the work, and what qualifications do they hold?",
+        "Who receives the report, and can management change it?",
+        "What happens after the report: do you check that findings are closed?"
+      ]
+    },
+    {
+      "heading": "Where Arysec fits",
+      "paragraphs": [
+        "Arysec Consultancy provides internal audit, either as your whole function or alongside your own team. We do not audit work we designed or implemented for you. If a rule requires an external auditor with a specific approval, we will tell you that at the start so you can appoint the right firm."
+      ]
+    }
+  ]
+}

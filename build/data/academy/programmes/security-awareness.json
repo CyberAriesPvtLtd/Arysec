@@ -11,6 +11,10 @@
   "cardSummary": "Behaviour-first awareness training for every employee, with role-specific tracks for finance, HR and support teams.",
   "heroHeadline": "Training That Changes What People Do at 4pm on a Friday",
   "heroSub": "Most awareness training is watched, passed and forgotten. Ours is built around the attacks your staff actually receive, uses your own systems and vocabulary in the examples, and is measured against reporting behaviour rather than quiz scores.",
+  "definition": {
+    "question": "What is security awareness training for employees?",
+    "answer": "It is training that teaches everyone in an organisation to spot and report common attacks, such as fake emails, invoice fraud and unexpected login prompts. At Arysec Academy it starts with a 90-minute session and continues with 30-minute refreshers each quarter, delivered live online or on-site, with self-paced modules in between."
+  },
   "highlights": [
     {
       "value": "90 min",

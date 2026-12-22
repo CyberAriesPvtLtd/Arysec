@@ -11,6 +11,10 @@
   "cardSummary": "The identity, storage and logging mistakes behind most cloud incidents, found and fixed in a live sandbox account.",
   "heroHeadline": "Most Cloud Breaches Are a Configuration, Not an Exploit",
   "heroSub": "Two days in a sandbox account finding the things that actually cause incidents: over-broad roles, a storage bucket someone opened for a demo, keys in a build log, and logging that was never switched on in the region where it mattered.",
+  "definition": {
+    "question": "What is cloud security training?",
+    "answer": "Cloud security training teaches engineers to set up and run cloud accounts safely. This two-day Arysec Academy course uses hands-on labs in AWS, Azure or Google Cloud and covers user access, network boundaries, storage exposure, logging and the wrong settings that most often lead to breaches."
+  },
   "highlights": [
     {
       "value": "Sandbox",

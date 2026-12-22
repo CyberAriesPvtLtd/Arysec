@@ -1,0 +1,101 @@
+{
+  "slug": "iso-27001-certification-process-india",
+  "title": "How to Get ISO 27001 Certified in India: The Process, Step by Step",
+  "category": "Compliance",
+  "metaTitle": "ISO 27001 Certification in India: Steps and Timeline",
+  "metaDescription": "How ISO 27001 certification works in India: the steps from scope to Stage 2, who can issue the certificate, how long it takes and what drives the cost.",
+  "excerpt": "Who issues the certificate, what happens at Stage 1 and Stage 2, how long it takes and what you pay for. A plain guide for a company doing this for the first time.",
+  "readingTime": "6 min read",
+  "keyTakeaways": [
+    "Only a certification body can issue the certificate. A consultant can prepare you but cannot certify you.",
+    "A first certification with a focused scope usually takes six to nine months.",
+    "The certificate normally lasts three years, with a surveillance audit each year in between.",
+    "Auditors look for proof that controls are used, so records matter more than polished policies."
+  ],
+  "sections": [
+    {
+      "heading": "What the certificate proves",
+      "paragraphs": [
+        "ISO/IEC 27001 is the international standard for managing information security. Certification means an independent auditor has checked that you have a working system for finding risks, choosing controls and improving over time. The current version is ISO/IEC 27001:2022.",
+        "It does not prove that you cannot be hacked. It shows customers and regulators that someone is managing security in an organised way, and that an outsider has checked."
+      ]
+    },
+    {
+      "heading": "Who does what",
+      "paragraphs": [
+        "Three separate parties are involved, and mixing them up causes most of the confusion."
+      ],
+      "list": [
+        "Your organisation owns the system, makes the decisions and does the day-to-day work",
+        "A consultant, if you use one, helps you design the system, write documents, train people and prepare",
+        "A certification body audits you and decides whether to issue the certificate"
+      ]
+    },
+    {
+      "heading": "The steps from start to certificate",
+      "paragraphs": [
+        "The order matters. Each step produces something the next one needs."
+      ],
+      "list": [
+        "Set the scope: decide which teams, sites, systems and services the certificate will cover",
+        "Do a gap assessment: compare what you do today with the standard",
+        "Assess the risks: list what could go wrong, how likely it is and who owns each risk",
+        "Choose controls: decide how to treat each risk and record your choices in the Statement of Applicability",
+        "Put the controls to work: write short policies, train staff and start keeping records",
+        "Run an internal audit: have someone who did not build the system check it",
+        "Hold a management review: leaders look at the results and agree on improvements",
+        "Stage 1 audit: the certification body reviews your documents and readiness",
+        "Stage 2 audit: the certification body checks that the system works in practice",
+        "Fix any nonconformities, after which the certification body makes its decision"
+      ]
+    },
+    {
+      "heading": "Stage 1 and Stage 2 explained",
+      "paragraphs": [
+        "Stage 1 is a readiness check. The auditor reads your scope, risk assessment, Statement of Applicability and main policies, and tells you what would cause trouble at Stage 2. There is usually a gap of a few weeks between the two so you can fix what was found.",
+        "Stage 2 is the full audit. The auditor talks to the people who run the controls, asks to see records and picks samples. If your policy says access is reviewed every quarter, expect to be asked for the last two reviews.",
+        "Findings are graded. A minor nonconformity needs a plan to fix it. A major one has to be resolved before the certificate can be issued."
+      ]
+    },
+    {
+      "heading": "How long it takes",
+      "paragraphs": [
+        "Six to nine months is realistic for a first certification with a focused scope. Several sites or companies can take nine to fifteen months.",
+        "Documents are rarely what slows people down. You need to run the system for long enough to have records, normally two to three months, and certification bodies are often booked weeks ahead. Reserve your audit dates early."
+      ]
+    },
+    {
+      "heading": "What drives the cost",
+      "paragraphs": [
+        "There are two separate bills: preparation, and the certification body's audit fees. No honest supplier can quote either without knowing your scope."
+      ],
+      "list": [
+        "The number of people in scope, which largely decides how many audit days are needed",
+        "The number of locations and how different they are",
+        "How much is already in place, such as access control, backups and asset lists",
+        "Whether your own team does the work or you bring in help",
+        "Surveillance audits in the two years after certification"
+      ]
+    },
+    {
+      "heading": "How to choose a certification body",
+      "paragraphs": [
+        "Check accreditation first. An accredited certification body has itself been assessed by a national accreditation body, such as NABCB in India, UKAS in the United Kingdom or ANAB in the United States. Many customers and tenders only accept certificates from accredited bodies.",
+        "Be careful with any firm that offers to do the consulting and issue the certificate as one package, or that promises a certificate in a few days. The rules for certification bodies do not let them provide consultancy on management systems, because they would be marking their own work."
+      ]
+    },
+    {
+      "heading": "After you are certified",
+      "paragraphs": [
+        "The certificate normally lasts three years. The certification body returns each year for a shorter surveillance audit, then carries out a full recertification audit before the certificate runs out.",
+        "Between visits you need to keep the risk assessment current, run internal audits, hold management reviews and close corrective actions. Companies that treat this as a yearly calendar find audits routine. Companies that stop after the certificate arrives usually have a hard second year."
+      ]
+    },
+    {
+      "heading": "Where Arysec fits",
+      "paragraphs": [
+        "Arysec Consultancy helps organisations prepare for ISO/IEC 27001 and keep the system running. We do not issue certificates, and we do not promise an audit result, because that decision belongs to the certification body."
+      ]
+    }
+  ]
+}

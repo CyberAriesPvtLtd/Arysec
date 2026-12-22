@@ -10,7 +10,11 @@
   "metaDescription": "Two-day training on the Digital Personal Data Protection Act, 2023: data fiduciary duties, consent and notice, data principal rights, and breach intimation.",
   "cardSummary": "What the DPDP Act requires of your organisation in practice, and the operational work that follows from it.",
   "heroHeadline": "DPDP, Translated Into Work Your Teams Can Actually Do",
-  "heroSub": "The Act is short. The operational consequences are not. Two days on what a data fiduciary owes, what consent has to look like, how rights requests get answered inside 30 days, and what breach intimation means when the clock is already running.",
+  "heroSub": "The Act is short. The operational consequences are not. Two days on what a data fiduciary owes, what consent has to look like, how rights requests and grievances get answered on time, and what breach intimation means when the clock is already running.",
+  "definition": {
+    "question": "What does DPDP Act training cover?",
+    "answer": "DPDP Act training explains what India's Digital Personal Data Protection Act, 2023 and the 2025 Rules require and how to put them into practice. This two-day Arysec Academy course covers notice and consent, individuals' rights, children's data, breach reporting, vendor contracts and the dates each duty applies. The main duties apply from 13 May 2027."
+  },
   "highlights": [
     {
       "value": "2 days",
@@ -40,7 +44,7 @@
       "A first-pass record of processing activities for your main systems",
       "A drafted notice meeting the itemised, plain-language requirement",
       "A consent design that survives a withdrawal without breaking the product",
-      "A rights-request workflow with owners and the 30-day clock built in",
+      "A rights-request workflow with owners and response deadlines built in",
       "A breach intimation runbook covering assessment, notification and records",
       "A vendor and processor clause checklist for contract review",
       "An Arysec Academy certificate on passing the assessment"
@@ -55,7 +59,7 @@
       },
       {
         "title": "Notice and Consent",
-        "description": "The itemised notice requirement, free, specific and informed consent, the deemed-consent grounds and their limits, and designing withdrawal that is as easy as giving consent."
+        "description": "The itemised notice requirement, free, specific and informed consent, the legitimate uses that do not need consent and their limits, and designing withdrawal that is as easy as giving consent."
       },
       {
         "title": "Data Principal Rights",
@@ -120,7 +124,7 @@
   "faqs": [
     {
       "question": "We already comply with GDPR. Is this still needed?",
-      "answer": "A GDPR programme gets you a long way, and the course maps the overlap explicitly. But the differences matter: consent grounds are structured differently, the deemed-consent categories have no direct GDPR analogue, breach intimation thresholds differ, and the children's provisions are stricter. Assuming equivalence is where GDPR-mature organisations get caught."
+      "answer": "A GDPR programme gets you a long way, and the course maps the overlap explicitly. But the differences matter: consent grounds are structured differently, the Act's list of legitimate uses is narrower than the GDPR's lawful bases, breach intimation thresholds differ, and the children's provisions are stricter. Assuming equivalence is where GDPR-mature organisations get caught."
     },
     {
       "question": "Does this make someone a qualified DPO?",

@@ -8,10 +8,23 @@
   "cardSummary": "One mapped control set covering every framework you are asked for, tested internally before your assessor sees it, with the evidence trail kept current between cycles.",
   "heroHeadline": "Compliance Evidence That Survives External Scrutiny",
   "heroSub": "We map your controls against the frameworks that apply to you, close the gaps that would fail an audit, and build the evidence trail your assessor will ask for. The certificate or attestation comes from an accredited body; the readiness comes from us.",
+  "definition": {
+    "question": "What is a security compliance assessment?",
+    "answer": "A security compliance assessment compares how your organisation protects information with a recognised framework, such as SOC 2, PCI DSS or NIST CSF. It shows which requirements you already meet, which you do not, and what evidence is missing. The result is a prioritised list of fixes, so you are ready before an independent assessor or customer reviews you."
+  },
   "highlights": [
-    { "value": "Multi-framework", "label": "SOC 2, PCI DSS, NIST" },
-    { "value": "Type II", "label": "Operating effectiveness readiness" },
-    { "value": "Evidence-led", "label": "Artefacts your assessor accepts" }
+    {
+      "value": "Multi-framework",
+      "label": "SOC 2, PCI DSS, NIST"
+    },
+    {
+      "value": "Type II",
+      "label": "Operating effectiveness readiness"
+    },
+    {
+      "value": "Evidence-led",
+      "label": "Artefacts your assessor accepts"
+    }
   ],
   "intro": {
     "heading": "One Control Set, Many Frameworks",
@@ -126,7 +139,19 @@
     {
       "question": "Does being compliant with these frameworks mean we are secure?",
       "answer": "No. A framework is a floor agreed by committee, and an assessor tests a sample at a point in time. PCI DSS will not stop a phishing-led account takeover, and clean attestation reports have been issued to organisations that were later breached. We use the compliance programme as the vehicle for controls that also reduce real risk, and we tell you plainly where a requirement is a paperwork obligation rather than a security improvement."
+    },
+    {
+      "question": "What is the difference between SOC 2 Type I and Type II?",
+      "answer": "A SOC 2 Type I report covers whether controls were suitably designed at one point in time. A Type II report also tests whether they worked over a period, usually three to twelve months. Type I is quicker to get. Larger customers usually ask for Type II because it shows the controls are used, not just written down."
+    },
+    {
+      "question": "Do we need ISO 27001 or SOC 2?",
+      "answer": "It usually depends on who is asking. ISO/IEC 27001 is an international certificate and is widely requested in India, Europe and the Middle East. SOC 2 is a report by a certified public accounting firm and is most often requested by customers in the United States. The controls overlap heavily, so one programme of work can support both."
     }
   ],
-  "related": ["iso-27001", "internal-audit", "vapt"]
+  "related": [
+    "iso-27001",
+    "internal-audit",
+    "vapt"
+  ]
 }

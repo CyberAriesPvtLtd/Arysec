@@ -8,10 +8,23 @@
   "cardSummary": "Senior security leadership on a fractional basis: strategy, governance, risk ownership, board reporting and customer due diligence, without carrying a full-time executive on payroll.",
   "heroHeadline": "Security Leadership Without a Full-Time Hire",
   "heroSub": "You get a named security leader who owns your strategy, risk register and policy framework, sits in front of your board and auditors, and answers the security questionnaires that hold up your sales cycle.",
+  "definition": {
+    "question": "What is a vCISO?",
+    "answer": "A vCISO, or virtual Chief Information Security Officer, is an experienced security leader who works for your organisation part-time under a contract instead of as a full-time employee. They set security strategy, own the risk register, run governance, report to the board and answer customer security questions. It suits companies that need senior judgement but not a full-time executive."
+  },
   "highlights": [
-    { "value": "Fractional", "label": "Named senior security leader" },
-    { "value": "NIST CSF 2.0", "label": "Framework-anchored roadmap" },
-    { "value": "Full handover", "label": "Documentation you keep" }
+    {
+      "value": "Fractional",
+      "label": "Named senior security leader"
+    },
+    {
+      "value": "NIST CSF 2.0",
+      "label": "Framework-anchored roadmap"
+    },
+    {
+      "value": "Full handover",
+      "label": "Documentation you keep"
+    }
   ],
   "intro": {
     "heading": "Security Leadership, Without the Headcount",
@@ -126,7 +139,19 @@
     {
       "question": "If we stop the retainer, how much of this survives?",
       "answer": "Handover is designed in from the first month, not improvised at the end. Policies, the risk register, supplier records, the questionnaire answer library, roadmap status and open decisions with their history all sit in your systems under your ownership. At close we run a formal transfer session with whoever takes over, leave written runbooks for the recurring tasks, and stay available for a defined period. If you are recruiting a permanent CISO, we will help scope the role and sit on interviews."
+    },
+    {
+      "question": "How much does a vCISO cost in India?",
+      "answer": "There is no standard rate. The fee depends on the days you need each month, the seniority of the person, the frameworks you are working towards and whether on-site time is needed. Compare quotes on named-person days and what is delivered, not on the headline monthly figure."
+    },
+    {
+      "question": "What is the difference between a vCISO and a DPO?",
+      "answer": "A vCISO is responsible for protecting information and systems as a whole. A Data Protection Officer is responsible for how personal data is used, for individuals' rights and for dealing with the data protection regulator. The two work closely together, but one person holding both roles can end up checking their own decisions, so many organisations keep them separate."
     }
   ],
-  "related": ["iso-27001", "dpo", "security-audit-compliance"]
+  "related": [
+    "iso-27001",
+    "dpo",
+    "security-audit-compliance"
+  ]
 }

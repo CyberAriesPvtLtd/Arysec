@@ -9,11 +9,15 @@ document.addEventListener('DOMContentLoaded', function () {
   const stamp = form.querySelector('input[name="formLoadedAt"]');
   if (stamp) stamp.value = String(Date.now());
 
-  const MAX_SIZE = 5 * 1024 * 1024; // 5MB
+  const MAX_SIZE = 4 * 1024 * 1024; // Keep in step with maxUploadBytes in server/config.js
   const ALLOWED_EXTS = ['.pdf', '.doc', '.docx', '.png', '.jpg', '.jpeg'];
 
   // Selected files cache
   const fileCache = {};
+
+  // Set while a registered profile still has files to upload. A retry resumes from
+  // here: registering again would be refused as a duplicate and strand the files.
+  let pendingUpload = null;
 
   // Tab switcher action
   const tabEmployee = document.getElementById('tabEmployee');
@@ -360,7 +364,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       // Validate size
       if (file.size > MAX_SIZE) {
-        if (errorSlot) errorSlot.textContent = 'File is larger than the 5MB limit.';
+        if (errorSlot) errorSlot.textContent = 'File is larger than the 4 MB limit.';
         input.value = '';
         return;
       }
@@ -386,6 +390,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const submitBtn = document.getElementById('hrSubmitBtn');
     submitBtn.disabled = true;
+
+    if (pendingUpload) {
+      uploadFilesSequential(pendingUpload.registration, pendingUpload.fields, pendingUpload.index);
+      return;
+    }
+
     submitBtn.textContent = 'Submitting...';
     
     const statusEl = form.querySelector('[data-form-status]');
@@ -467,7 +477,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         const fileFields = Object.keys(fileCache);
-        uploadFilesSequential(regData.recordId, regData.folderId, fileFields, 0);
+        uploadFilesSequential(regData, fileFields, 0);
       } catch (innerErr) {
         console.error("Registration error:", innerErr);
         if (statusEl) {
@@ -502,7 +512,7 @@ document.addEventListener('DOMContentLoaded', function () {
   };
 
   // Upload files sequentially to avoid concurrent Drive locks, using a clean status UI
-  function uploadFilesSequential(recordId, folderId, fields, index) {
+  function uploadFilesSequential(registration, fields, index) {
     const statusEl = form.querySelector('[data-form-status]');
     const submitBtn = document.getElementById('hrSubmitBtn');
     
@@ -513,16 +523,20 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (index >= fields.length) {
-      showSuccessScreen(recordId);
+      pendingUpload = null;
+      showSuccessScreen(registration.recordId);
       return;
     }
+
+    pendingUpload = { registration, fields, index };
 
     const fieldName = fields[index];
     const file = fileCache[fieldName];
     const subfolder = FOLDER_MAPPING[fieldName];
 
     const uData = new FormData();
-    uData.append('folderId', folderId);
+    uData.append('folderId', registration.folderId);
+    uData.append('uploadToken', registration.uploadToken);
     uData.append('subfolderName', subfolder);
     uData.append('file', file);
 
@@ -536,7 +550,7 @@ document.addEventListener('DOMContentLoaded', function () {
         throw new Error(res.data.error || 'Failed uploading ' + file.name);
       }
       // Proceed to next upload
-      uploadFilesSequential(recordId, folderId, fields, index + 1);
+      uploadFilesSequential(registration, fields, index + 1);
     })
     .catch(err => {
       submitBtn.disabled = false;

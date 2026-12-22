@@ -1,7 +1,44 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self';base-uri 'self';script-src 'self';style-src 'self';font-src 'self';img-src 'self' data:;connect-src 'self';form-action 'self';frame-ancestors 'none';frame-src 'none';object-src 'none';manifest-src 'self';upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/internal-hr-onboarding-7x9k2/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
     {
       "source": "/css/(.*)",
       "headers": [
@@ -30,7 +67,6 @@
       ]
     }
   ],
-
   "redirects": [
     {
       "source": "/(.*)",
@@ -43,7 +79,6 @@
       "destination": "https://academy.arysec.in/$1",
       "permanent": true
     },
-
     {
       "source": "/academy",
       "has": [
@@ -66,7 +101,6 @@
       "destination": "/:path",
       "permanent": true
     },
-
     {
       "source": "/academy",
       "has": [
@@ -89,7 +123,6 @@
       "destination": "https://academy.arysec.in/$1",
       "permanent": true
     },
-
     {
       "source": "/academy",
       "has": [
@@ -113,13 +146,11 @@
       "permanent": true
     }
   ],
-
   "rewrites": [
     {
       "source": "/api/(.*)",
       "destination": "/api/gateway"
     },
-
     {
       "source": "/",
       "has": [
@@ -130,7 +161,6 @@
       ],
       "destination": "/academy/index.html"
     },
-
     {
       "source": "/programmes",
       "has": [
@@ -151,7 +181,6 @@
       ],
       "destination": "/academy/programmes/$1"
     },
-
     {
       "source": "/certification",
       "has": [
@@ -162,7 +191,6 @@
       ],
       "destination": "/academy/certification/index.html"
     },
-
     {
       "source": "/for-organisations",
       "has": [
@@ -173,7 +201,6 @@
       ],
       "destination": "/academy/for-organisations/index.html"
     },
-
     {
       "source": "/contact",
       "has": [

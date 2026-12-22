@@ -11,6 +11,10 @@
   "cardSummary": "Developers exploit real vulnerabilities in your language, then fix them and write the test that keeps them fixed.",
   "heroHeadline": "Break It, Fix It, Then Write the Test",
   "heroSub": "Secure coding sticks when a developer has personally exploited the bug. Two days of labs in your own language and framework, working through the vulnerability classes that actually reach production, ending with fixes and regression tests.",
+  "definition": {
+    "question": "What is secure coding training?",
+    "answer": "Secure coding training teaches developers to write software that resists attack. In this two-day Arysec Academy course, developers exploit deliberately vulnerable code in their own language and framework, fix it, then write a test that stops the problem coming back. No security background is needed."
+  },
   "highlights": [
     {
       "value": "70% labs",

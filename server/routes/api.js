@@ -39,7 +39,8 @@ const ALLOWED_HR_UPLOAD = new Map([
 const MAGIC = {
   '.pdf': [Buffer.from('%PDF-')],
   '.doc': [Buffer.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1])],
-  '.docx': [Buffer.from('PK  '), Buffer.from('PK  ')],
+  // DOCX is a zip: 'PK' then bytes 03 04. Written as hex so an editor cannot strip them.
+  '.docx': [Buffer.from([0x50, 0x4b, 0x03, 0x04])],
   '.jpg': [Buffer.from([0xff, 0xd8, 0xff])],
   '.jpeg': [Buffer.from([0xff, 0xd8, 0xff])],
   '.png': [Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])],
@@ -143,6 +144,31 @@ function fail(res, errors, message) {
   });
 }
 
+/**
+ * Answer a valid submission honestly.
+ *
+ * With lasting storage the row is the record and email is only a notification, so a
+ * mail failure is not the visitor's problem. On Vercel the row disappears with the
+ * function instance: if the email was not accepted either, nobody will ever read the
+ * message, and saying "received" would lose an enquiry without anyone knowing.
+ *
+ * @param {object}  res
+ * @param {boolean} sent      whether the notification email was accepted
+ * @param {string}  message   success message for the visitor
+ * @param {string}  [mailbox] address the visitor should use instead
+ */
+function confirmReceipt(res, sent, message, mailbox) {
+  if (sent || !config.storageIsEphemeral) return res.json({ ok: true, message });
+
+  const email = mailbox || config.company.email;
+  log('error', 'submission.undeliverable', { reason: 'mail-not-sent-and-storage-ephemeral' });
+  return res.status(503).json({
+    ok: false,
+    error: `We could not deliver your message just now. Please email ${email} or call ${config.company.phone}.`,
+    fallbackEmail: email,
+  });
+}
+
 // ---------------------------------------------------------------------------
 // POST /api/contact
 // ---------------------------------------------------------------------------
@@ -193,10 +219,11 @@ router.post('/contact', formLimiter(), originCheck, async (req, res, next) => {
     });
     if (sent) markNotified(result.lastInsertRowid);
 
-    return res.json({
-      ok: true,
-      message: 'Thank you — your enquiry has been received. Our team will respond within one business day.',
-    });
+    return confirmReceipt(
+      res,
+      sent,
+      'Thank you — your enquiry has been received. Our team will respond within one business day.'
+    );
   } catch (err) {
     return next(err);
   }
@@ -260,11 +287,11 @@ router.post('/academy-enquiry', formLimiter(), originCheck, async (req, res, nex
     });
     if (sent) markNotified(result.lastInsertRowid);
 
-    return res.json({
-      ok: true,
-      message:
-        'Thank you — your enquiry has been received. We will come back to you within one business day.',
-    });
+    return confirmReceipt(
+      res,
+      sent,
+      'Thank you — your enquiry has been received. We will come back to you within one business day.'
+    );
   } catch (err) {
     return next(err);
   }
@@ -314,7 +341,7 @@ router.post('/resource-request', formLimiter(), originCheck, async (req, res, ne
     });
     if (sent) markNotified(result.lastInsertRowid);
 
-    return res.json({ ok: true, message: 'Thank you — we will email your copy shortly.' });
+    return confirmReceipt(res, sent, 'Thank you — we will email your copy shortly.');
   } catch (err) {
     return next(err);
   }
@@ -336,7 +363,18 @@ router.post('/newsletter', formLimiter(), originCheck, async (req, res, next) =>
     subscribeNewsletter(values.email, hashIp(req.ip));
     log('info', 'newsletter.subscribed', { ipHash: hashIp(req.ip) });
 
-    return res.json({ ok: true, message: 'You are subscribed. Thank you.' });
+    // Self-hosted, the subscriber list is the database. On Vercel nothing else would
+    // record the address, so it goes to the general mailbox.
+    const sent = config.storageIsEphemeral
+      ? await sendNotification({
+          subject: 'Newsletter signup',
+          title: 'New newsletter signup',
+          replyTo: values.email,
+          fields: { Email: values.email, Received: new Date().toISOString() },
+        })
+      : false;
+
+    return confirmReceipt(res, sent, 'You are subscribed. Thank you.');
   } catch (err) {
     return next(err);
   }
@@ -443,16 +481,49 @@ router.post(
       });
       if (sent) markNotified(result.lastInsertRowid);
 
-      return res.json({
-        ok: true,
-        message: 'Thank you — your application has been received. We will be in touch within a week.',
-      });
+      // The CV has been emailed or it has not; a copy in temporary storage helps nobody.
+      if (config.storageIsEphemeral) safeUnlink(uploaded && uploaded.path);
+
+      return confirmReceipt(
+        res,
+        sent,
+        'Thank you — your application has been received. We will be in touch within a week.',
+        config.mail.careersTo
+      );
     } catch (err) {
       safeUnlink(uploaded && uploaded.path);
       return next(err);
     }
   }
 );
+
+/**
+ * Proof that a folder ID came from our own /hr/register response.
+ *
+ * The upload endpoint is public, so without this anyone holding (or guessing) a
+ * Drive folder ID could write files into it. Valid for a few hours, long enough to
+ * retry a failed upload.
+ */
+const UPLOAD_TOKEN_TTL_MS = 6 * 60 * 60 * 1000;
+
+function folderSignature(folderId, expires) {
+  return crypto.createHmac('sha256', config.hr.secret).update(`hr-upload:${folderId}:${expires}`).digest('hex');
+}
+
+function signFolder(folderId) {
+  const expires = Date.now() + UPLOAD_TOKEN_TTL_MS;
+  return `${expires}.${folderSignature(folderId, expires)}`;
+}
+
+function isFolderTokenValid(folderId, token) {
+  // An empty secret would make the signature forgeable.
+  if (!config.hr.secret) return false;
+  const [expires, signature] = String(token || '').split('.');
+  if (!/^\d+$/.test(expires) || Number(expires) < Date.now()) return false;
+  const expected = Buffer.from(folderSignature(folderId, expires));
+  const given = Buffer.from(String(signature || ''));
+  return given.length === expected.length && crypto.timingSafeEqual(given, expected);
+}
 
 // ---------------------------------------------------------------------------
 // POST /api/hr/register
@@ -538,7 +609,7 @@ router.post('/hr/register', hrLimiter(), originCheck, async (req, res, next) => 
     });
     if (!ok) return fail(res, errors);
 
-    if (!config.hr.scriptUrl) {
+    if (!config.hr.scriptUrl || !config.hr.secret) {
       return res.status(500).json({ ok: false, error: 'HR Onboarding system is misconfigured.' });
     }
 
@@ -570,12 +641,18 @@ router.post('/hr/register', hrLimiter(), originCheck, async (req, res, next) => 
       return res.status(400).json({ ok: false, error: result.error || 'Registration failed.' });
     }
 
+    // The Drive folder address stays on the server. A duplicate gets no folder at all:
+    // anyone can type someone else's email address into this form.
+    if (result.duplicate) {
+      return res.json({ ok: true, duplicate: true, recordId: result.recordId });
+    }
+
     return res.json({
       ok: true,
-      duplicate: result.duplicate || false,
+      duplicate: false,
       recordId: result.recordId,
       folderId: result.folderId,
-      folderUrl: result.folderUrl,
+      uploadToken: signFolder(result.folderId),
     });
   } catch (err) {
     return next(err);
@@ -609,10 +686,19 @@ router.post(
   async (req, res, next) => {
     const uploaded = req.file;
     try {
-      const { folderId, subfolderName } = req.body;
+      const { folderId, subfolderName, uploadToken } = req.body;
       if (!folderId || !subfolderName || !uploaded) {
         safeUnlink(uploaded && uploaded.path);
         return res.status(400).json({ ok: false, error: 'Missing required upload parameters.' });
+      }
+
+      if (!isFolderTokenValid(folderId, uploadToken)) {
+        safeUnlink(uploaded.path);
+        log('warn', 'hr.upload.rejected', { reason: 'bad-token', ipHash: hashIp(req.ip) });
+        return res.status(403).json({
+          ok: false,
+          error: 'This upload session has expired. Please contact the HR team to finish your submission',
+        });
       }
 
       const ext = path.extname(uploaded.filename);
@@ -623,51 +709,15 @@ router.post(
         return res.status(400).json({ ok: false, error: message });
       }
 
-      if (process.env.NODE_ENV === 'test') {
-        const fileBuffer = fs.readFileSync(uploaded.path);
-        const base64Data = fileBuffer.toString('base64');
-        const payload = {
-          secret: config.hr.secret,
-          action: 'uploadFile',
-          folderId,
-          subfolderName,
-          fileName: uploaded.originalname,
-          mimeType: uploaded.mimetype,
-          base64Data,
-        };
-        const response = await fetch(config.hr.scriptUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        safeUnlink(uploaded.path);
-        if (!response.ok) {
-          throw new Error(`Google Script returned HTTP ${response.status}`);
-        }
-        const result = await response.json();
-        if (!result.success) {
-          return res.status(400).json({ ok: false, error: result.error || 'Upload failed.' });
-        }
-        return res.json({
-          ok: true,
-          fileUrl: result.fileUrl,
-        });
+      // Wait for Drive to confirm. Replying first and uploading afterwards loses files:
+      // a serverless function can be frozen as soon as its response has been sent.
+      const result = await uploadToGoogleDrive(uploaded, folderId, subfolderName);
+      safeUnlink(uploaded.path);
+      if (!result.success) {
+        log('error', 'hr.upload.failed', { reason: 'script-refused' });
+        return res.status(502).json({ ok: false, error: result.error || 'Upload failed.' });
       }
-
-      // Perform Google Script upload asynchronously in the background
-      // This returns control to the client instantly.
-      uploadToGoogleDriveBackground(
-        uploaded.path,
-        folderId,
-        subfolderName,
-        uploaded.originalname,
-        uploaded.mimetype
-      );
-
-      return res.json({
-        ok: true,
-        fileUrl: 'background-uploading',
-      });
+      return res.json({ ok: true });
     } catch (err) {
       safeUnlink(uploaded && uploaded.path);
       return next(err);
@@ -675,43 +725,25 @@ router.post(
   }
 );
 
-// Helper function to handle Google Drive upload in the background
-async function uploadToGoogleDriveBackground(filePath, folderId, subfolderName, originalname, mimetype) {
-  try {
-    const fileBuffer = fs.readFileSync(filePath);
-    const base64Data = fileBuffer.toString('base64');
+/** Hand one file to the Apps Script, which files it in the person's Drive folder. */
+async function uploadToGoogleDrive(file, folderId, subfolderName) {
+  const base64Data = (await fs.promises.readFile(file.path)).toString('base64');
 
-    const payload = {
+  const response = await fetch(config.hr.scriptUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
       secret: config.hr.secret,
       action: 'uploadFile',
       folderId,
       subfolderName,
-      fileName: originalname,
-      mimeType: mimetype,
+      fileName: file.originalname,
+      mimeType: file.mimetype,
       base64Data,
-    };
-
-    const response = await fetch(config.hr.scriptUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-
-    if (!response.ok) {
-      log('error', 'hr.background.upload.failed', { error: `HTTP ${response.status}`, file: originalname });
-    } else {
-      const result = await response.json();
-      if (!result.success) {
-        log('error', 'hr.background.upload.failed', { error: result.error, file: originalname });
-      } else {
-        log('info', 'hr.background.upload.success', { file: originalname, url: result.fileUrl });
-      }
-    }
-  } catch (err) {
-    log('error', 'hr.background.upload.error', { error: err.message, file: originalname });
-  } finally {
-    safeUnlink(filePath);
-  }
+    }),
+  });
+  if (!response.ok) throw new Error(`Google Script returned HTTP ${response.status}`);
+  return response.json();
 }
 
 // ---------------------------------------------------------------------------

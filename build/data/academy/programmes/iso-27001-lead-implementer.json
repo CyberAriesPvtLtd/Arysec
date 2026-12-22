@@ -11,6 +11,10 @@
   "cardSummary": "Build and run an ISO 27001 ISMS end to end, taught from real implementations rather than clause recitation.",
   "heroHeadline": "Run an ISMS, Not Just Pass a Course",
   "heroSub": "Four days on how ISO/IEC 27001:2022 is actually implemented: scoping decisions that survive an auditor, a risk assessment your board can read, and the evidence trail that gets you through Stage 2 without a scramble.",
+  "definition": {
+    "question": "What does an ISO 27001 Lead Implementer do?",
+    "answer": "An ISO 27001 Lead Implementer plans and runs the project that puts an information security management system in place: setting the scope, assessing risk, choosing controls, preparing documents and getting ready for the certification audit. This four-day Arysec Academy course teaches that work and ends in an assessment."
+  },
   "highlights": [
     {
       "value": "4 days",

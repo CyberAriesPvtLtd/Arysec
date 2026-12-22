@@ -1,0 +1,30 @@
+# Arysec Academy
+
+> Arysec Academy provides cybersecurity training for organisations: security awareness, phishing simulation drills, secure coding, ISO/IEC 27001 and DPDP Act programmes, and incident response exercises, delivered in-person and online across India.
+
+- Legal name: Arysec Academy LLP
+- Address: 6th Floor, Hiranandani Business Park, Powai, Mumbai 400072, India
+- Phone: +91 90048 57727
+- Email: info@arysec.in
+- Managing Director: Unnati Shinde
+- Areas served: India, and clients worldwide
+- Certificates are issued by Arysec Academy. They are not issued under an accredited personnel certification scheme.
+- Arysec Consultancy LLP (https://www.arysec.in) is a separate company that provides consulting services.
+
+## Programmes
+
+- [Security Awareness Training](https://academy.arysec.in/programmes/security-awareness/): Behaviour-first awareness training for every employee, with role-specific tracks for finance, HR and support teams. 90 minutes onboarding, then quarterly 30-minute refreshers.
+- [Phishing Simulation & Drills](https://academy.arysec.in/programmes/phishing-drills/): Realistic, safe phishing drills that measure both click rate and report rate, with a teachable moment instead of a telling-off. Continuous, with a report after each campaign.
+- [ISO/IEC 27001 Lead Implementer](https://academy.arysec.in/programmes/iso-27001-lead-implementer/): Build and run an ISO 27001 ISMS end to end, taught from real implementations rather than clause recitation. 4 days, plus assessment.
+- [ISO/IEC 27001 Internal Auditor](https://academy.arysec.in/programmes/iso-27001-internal-auditor/): Plan, run and report internal audits that find real problems instead of confirming the paperwork exists. 2 days, plus assessment.
+- [DPDP Act & Privacy Essentials](https://academy.arysec.in/programmes/dpdp-privacy-essentials/): What the DPDP Act requires of your organisation in practice, and the operational work that follows from it. 2 days, plus assessment.
+- [Secure Coding for Developers](https://academy.arysec.in/programmes/secure-coding/): Developers exploit real vulnerabilities in your language, then fix them and write the test that keeps them fixed. 2 days, language-specific.
+- [Cloud Security Essentials](https://academy.arysec.in/programmes/cloud-security-essentials/): The identity, storage and logging mistakes behind most cloud incidents, found and fixed in a live sandbox account. 2 days, per cloud platform.
+- [Incident Response Tabletop Exercises](https://academy.arysec.in/programmes/incident-response-tabletop/): Run your incident response plan against a realistic scenario and find out where it breaks while it is still a rehearsal. Half day per scenario.
+- [Cyber Risk for Boards & Leadership](https://academy.arysec.in/programmes/board-and-leadership/): What directors and executives are accountable for, the questions to ask management, and how to read what they answer. Half day, or two 90-minute sessions.
+
+## About the academy
+
+- [Certification and assessment](https://academy.arysec.in/certification/): What the certificates record, and what they are not
+- [Training for organisations](https://academy.arysec.in/for-organisations/)
+- [Contact](https://academy.arysec.in/contact/)

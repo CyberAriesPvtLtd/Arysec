@@ -48,6 +48,17 @@ test.afterEach(() => {
   globalThis.fetch = originalFetch;
 });
 
+/** Register against a stubbed Apps Script and return the token that unlocks uploads. */
+async function uploadTokenFor(folderId) {
+  globalThis.fetch = async (url, options) =>
+    url === 'https://script.google.com/macros/s/ABC/exec'
+      ? { ok: true, json: async () => ({ success: true, duplicate: false, recordId: 'EMP-1', folderId }) }
+      : originalFetch(url, options);
+  const data = await (await postJson('/api/hr/register', validRegistration())).json();
+  globalThis.fetch = originalFetch;
+  return data.uploadToken;
+}
+
 function postJson(pathname, body) {
   return fetch(base + pathname, {
     method: 'POST',
@@ -144,6 +155,8 @@ test('onboarding registration successfully calls Google Script', async () => {
   assert.equal(data.ok, true);
   assert.equal(data.recordId, 'EMP-2026-001');
   assert.equal(data.folderId, 'folder-123');
+  assert.ok(data.uploadToken);
+  assert.equal(data.folderUrl, undefined);
 });
 
 test('onboarding registration handles duplicate profiles', async () => {
@@ -168,6 +181,10 @@ test('onboarding registration handles duplicate profiles', async () => {
   assert.equal(data.ok, true);
   assert.equal(data.duplicate, true);
   assert.equal(data.recordId, 'EMP-2026-001');
+  // Anyone can type someone else's address, so a duplicate never reveals the folder.
+  assert.equal(data.folderUrl, undefined);
+  assert.equal(data.folderId, undefined);
+  assert.equal(data.uploadToken, undefined);
 });
 
 test('onboarding file upload rejects missing parameters', async () => {
@@ -180,9 +197,51 @@ test('onboarding file upload rejects missing parameters', async () => {
   assert.equal(data.ok, false);
 });
 
+test('onboarding file upload rejects a folder this server did not issue', async () => {
+  const token = await uploadTokenFor('folder-123');
+  const attempts = [
+    ['folder-123', undefined],
+    ['folder-123', 'not-a-token'],
+    ['someone-elses-folder', token],
+    ['folder-123', `${Date.now() - 1000}.${token.split('.')[1]}`],
+  ];
+  for (const [folderId, uploadToken] of attempts) {
+    let scriptCalled = false;
+    globalThis.fetch = async (url, options) => {
+      if (String(url).startsWith('https://script.google.com')) scriptCalled = true;
+      return originalFetch(url, options);
+    };
+    const form = new FormData();
+    form.append('folderId', folderId);
+    if (uploadToken) form.append('uploadToken', uploadToken);
+    form.append('subfolderName', 'Resume');
+    form.append('file', new Blob(['%PDF-1.4'], { type: 'application/pdf' }), 'resume.pdf');
+    const res = await fetch(base + '/api/hr/upload', { method: 'POST', body: form });
+    assert.equal(res.status, 403);
+    assert.equal(scriptCalled, false);
+  }
+});
+
+test('onboarding file upload reports a failure instead of losing the file', async () => {
+  const token = await uploadTokenFor('folder-123');
+  globalThis.fetch = async (url, options) =>
+    url === 'https://script.google.com/macros/s/ABC/exec'
+      ? { ok: true, json: async () => ({ success: false, error: 'Folder not found.' }) }
+      : originalFetch(url, options);
+  const form = new FormData();
+  form.append('folderId', 'folder-123');
+  form.append('uploadToken', token);
+  form.append('subfolderName', 'Resume');
+  form.append('file', new Blob(['%PDF-1.4'], { type: 'application/pdf' }), 'resume.pdf');
+  const res = await fetch(base + '/api/hr/upload', { method: 'POST', body: form });
+  assert.equal(res.status, 502);
+  assert.equal((await res.json()).ok, false);
+});
+
 test('onboarding file upload rejects invalid magic bytes', async () => {
   const form = new FormData();
   form.append('folderId', 'folder-123');
+  form.append('uploadToken', await uploadTokenFor('folder-123'));
   form.append('subfolderName', 'Resume');
   
   // Create a fake txt file and name it resume.pdf
@@ -201,6 +260,7 @@ test('onboarding file upload rejects invalid magic bytes', async () => {
 });
 
 test('onboarding file upload accepts valid files and uploads to script', async () => {
+  const token = await uploadTokenFor('folder-123');
   let uploadCalled = false;
   let receivedPayload = null;
 
@@ -221,6 +281,7 @@ test('onboarding file upload accepts valid files and uploads to script', async (
 
   const form = new FormData();
   form.append('folderId', 'folder-123');
+  form.append('uploadToken', token);
   form.append('subfolderName', 'Resume');
   
   // Real PDF signature is '%PDF-'
@@ -245,7 +306,8 @@ test('onboarding file upload accepts valid files and uploads to script', async (
 
   const data = await res.json();
   assert.equal(data.ok, true);
-  assert.equal(data.fileUrl, 'https://drive.google.com/file-456');
+  // The Drive address stays on the server.
+  assert.equal(data.fileUrl, undefined);
 });
 
 test('onboarding registration handles intern classification and casing normalization', async () => {

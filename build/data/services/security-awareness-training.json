@@ -8,6 +8,10 @@
   "cardSummary": "Role-based awareness, phishing simulation with progressive difficulty, developer secure coding and board briefings, measured on reporting behaviour rather than course completion percentages.",
   "heroHeadline": "Attacks Recognised Early and Reported Fast",
   "heroSub": "Awareness only counts when it changes what people do under pressure. We build role-based programmes, run phishing simulations that grow harder as teams improve, and measure how fast an attack gets reported rather than how many courses were finished.",
+  "definition": {
+    "question": "What is security awareness training?",
+    "answer": "Security awareness training teaches employees to recognise and report attacks such as phishing emails, fake invoices and fraudulent calls. Good programmes use short, regular sessions based on what staff really receive, and simulated phishing to practise. Success is measured by how many people report a suspicious message and how quickly, not only by how many finished a course."
+  },
   "highlights": [
     {
       "value": "Role-Based",
@@ -135,6 +139,14 @@
     {
       "question": "What exactly satisfies an ISO 27001 or SOC 2 auditor on training?",
       "answer": "For ISO/IEC 27001:2022, an auditor looks at Clause 7.2 competence, Clause 7.3 awareness and Annex A control 6.3, and wants records: who was trained, on what, when, and evidence that content reflects your actual policies and risks. SOC 2 examiners test the criteria covering competence and internal communication, usually by sampling attestations. We build the register and the mapping. Confirm your specific scope with your certification body or auditor, since we support readiness rather than issue any certificate."
+    },
+    {
+      "question": "How often should security awareness training be done?",
+      "answer": "Give it to every new joiner, refresh it at least once a year and add short reminders in between, ideally every quarter. Extra sessions make sense for people who handle payments, personal data or system access. Several frameworks, including PCI DSS, set a yearly minimum. Short and frequent works better than one long annual session."
+    },
+    {
+      "question": "Is security awareness training mandatory in India?",
+      "answer": "It depends on your sector and commitments. Regulators in banking, securities and insurance expect it from the firms they supervise. ISO/IEC 27001 requires staff to be aware of the security policy and their part in it, and PCI DSS requires training for those in scope. Even where no rule applies, customers often ask for proof in security questionnaires."
     }
   ],
   "related": [

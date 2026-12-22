@@ -8,6 +8,10 @@
   "cardSummary": "Design, build and lifecycle management for server, network, storage and virtualisation estates, including hybrid cloud, high availability architecture, CIS hardening and documented failover procedures.",
   "heroHeadline": "Infrastructure Designed for the Next Five Years",
   "heroSub": "We design, build and refresh the servers, networks, storage and virtualisation your applications sit on, harden it to published benchmarks, and hand over documentation and runbooks so the design does not live in one engineer's memory.",
+  "definition": {
+    "question": "What is IT infrastructure management?",
+    "answer": "IT infrastructure management is the work of planning, building, maintaining and replacing the technology a business runs on: servers, networks, storage, virtual machines and the links between offices and cloud. It keeps systems up to date, documented and backed up, and replaces equipment before it fails or loses vendor support."
+  },
   "highlights": [
     {
       "value": "CIS",
@@ -135,6 +139,14 @@
     {
       "question": "How do you choose vendors? Are you tied to particular manufacturers?",
       "answer": "Vendor choice follows the design, not a sales target we have to hit. Selection runs against stated requirements: throughput and port density, support and replacement terms, expected supported life, availability of spares and engineers in India, and how licensing behaves at renewal rather than at first purchase. We shortlist across manufacturers, separate genuine engineering preference from familiarity, and support you through evaluation and procurement. Where you already hold a standard or a supplier agreement, we design within it and state where that constrains the result."
+    },
+    {
+      "question": "How often should servers and network equipment be replaced?",
+      "answer": "Many organisations plan on around five years for servers and five to seven for network equipment, but the vendor's support dates matter more than age. Once security updates stop, the equipment is a risk even if it still works. Keep a register with each item's end-of-support date and plan replacements at least a year ahead."
+    },
+    {
+      "question": "What is the difference between RTO and RPO?",
+      "answer": "RTO, or recovery time objective, is how long you can be without a system. RPO, or recovery point objective, is how much recent data you can afford to lose, measured in time. A four-hour RTO with a one-hour RPO means the system must be back in four hours with no more than one hour of data lost. The business should set both, not IT alone."
     }
   ],
   "related": [

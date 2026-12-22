@@ -357,7 +357,7 @@ module.exports = function onboardingPage(ctx) {
                 </div>
                 <div class="form-field">
                   <label for="ifsc">IFSC <span class="req" aria-hidden="true">*</span></label>
-                  <input type="text" id="ifsc" name="ifsc" placeholder="e.g. HDFC0000240" required minlength="11" maxlength="11" pattern="^[A-Za-z]{4}0[A-Za-z0-9]{6}$" title="11-character IFSC code (e.g. HDFC0000240)" style="text-transform:uppercase">
+                  <input type="text" id="ifsc" name="ifsc" placeholder="e.g. HDFC0000240" required minlength="11" maxlength="11" pattern="^[A-Za-z]{4}0[A-Za-z0-9]{6}$" title="11-character IFSC code (e.g. HDFC0000240)" class="hr-uppercase">
                   <span class="field-error" data-error-for="ifsc"></span>
                 </div>
               </div>
@@ -365,7 +365,7 @@ module.exports = function onboardingPage(ctx) {
               <div class="form-row">
                 <div class="form-field">
                   <label for="pan">PAN <span class="req" aria-hidden="true">*</span></label>
-                  <input type="text" id="pan" name="pan" placeholder="10-digit PAN (e.g. ABCDE1234F)" required minlength="10" maxlength="10" pattern="^[A-Za-z]{5}[0-9]{4}[A-Za-z]{1}$" title="10-character PAN number" class="hr-uppercase" style="text-transform:uppercase">
+                  <input type="text" id="pan" name="pan" placeholder="10-digit PAN (e.g. ABCDE1234F)" required minlength="10" maxlength="10" pattern="^[A-Za-z]{5}[0-9]{4}[A-Za-z]{1}$" title="10-character PAN number" class="hr-uppercase">
                   <span class="field-error" data-error-for="pan"></span>
                 </div>
                 <div class="form-field">
@@ -521,7 +521,7 @@ module.exports = function onboardingPage(ctx) {
     </section>
 
     <!-- Load static CSP-compliant script -->
-    <script src="/js/onboarding.js?v=11" defer></script>
+    <script src="${esc(ctx.assets.onboardingJs.href)}" defer></script>
   `;
 
   return {

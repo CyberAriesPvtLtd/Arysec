@@ -8,6 +8,10 @@
   "cardSummary": "An incident response retainer with a committed response time, a named lead responder, digital forensics, ransomware and business email compromise containment, and breach notification support.",
   "heroHeadline": "Contain the Incident Before It Becomes a Breach",
   "heroSub": "When something is already happening you do not have time to select a vendor, sign a contract and explain your network. A retainer settles all three in advance, so the call starts with containment rather than paperwork.",
+  "definition": {
+    "question": "What is an incident response retainer?",
+    "answer": "An incident response retainer is an agreement signed in advance with a specialist team that will help if you suffer a cyber attack. The contract, contacts, access and response time are settled before anything happens. When an incident starts, the team can begin work at once to contain the attack, find out what happened, restore systems and support your legal notifications."
+  },
   "highlights": [
     {
       "value": "24/7",
@@ -135,6 +139,14 @@
     {
       "question": "Who handles the regulatory notifications, and can a six-hour reporting window realistically be met?",
       "answer": "Your organisation files; we supply the facts and the timeline that make a filing defensible. The CERT-In directions of April 2022 require specified incident types to be reported within six hours of noticing, and that window is survivable only if the template, the contacts and the decision to file are agreed during onboarding rather than debated on the night. Other regimes run in parallel, including sector regulators, GDPR Article 33 and DPDP obligations. Confirm your precise position with your counsel; we build the plan around it."
+    },
+    {
+      "question": "When must a cyber incident be reported to CERT-In?",
+      "answer": "The CERT-In directions of April 2022 require specified types of cyber incident to be reported within six hours of noticing them or being told about them. The list includes data breaches, ransomware, website defacement and unauthorised access. Regulated firms often have a separate duty to their own regulator. Decide in advance who makes the report, because six hours passes quickly."
+    },
+    {
+      "question": "What should we do first if we are hit by ransomware?",
+      "answer": "Disconnect affected machines from the network but do not switch them off or wipe them. Protect your backups by taking them offline. Stop using email if you think it is compromised, and speak by phone. Note the time of each step. Then call your response team, your legal adviser and your insurer before anyone contacts the attacker."
     }
   ],
   "related": [

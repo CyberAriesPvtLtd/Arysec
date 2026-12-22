@@ -7,6 +7,7 @@
 
 const company = {
   name: 'Arysec Consultancy LLP',
+  legalName: 'Arysec Consultancy LLP',
   shortName: 'Arysec',
   tagline: 'Reliable IT. Resilient security. Expert support.',
   domain: 'https://www.arysec.in',
@@ -18,12 +19,20 @@ const company = {
   city: 'Mumbai',
   region: 'Maharashtra',
   country: 'India',
-  addressLine: 'Mumbai, Maharashtra, India',
+  /** Keep identical everywhere it is published: site, Google Business Profile, directories. */
+  streetAddress: '6th Floor, Hiranandani Business Park, Powai',
+  postalCode: '400072',
+  addressLine: '6th Floor, Hiranandani Business Park, Powai, Mumbai 400072, India',
   founder: 'Unnati Shinde',
-  founderRole: 'Founder & Managing Partner',
+  founderRole: 'Co-Founder & CEO',
   teamSize: '50+',
   supportHours: '24/7 for retainer & managed clients; Mon–Fri, 09:00–18:00 IST otherwise',
   established: 2026,
+  /**
+   * Official profile URLs, emitted as schema.org sameAs. Add only pages this company
+   * controls, e.g. 'https://www.linkedin.com/company/...'. Left empty until confirmed.
+   */
+  profiles: [],
   /** Where the cookie banner links. Absolute on the academy, which has no copy of its own. */
   cookiePolicyHref: '/cookie-policy/',
 };
@@ -38,17 +47,27 @@ const ogImageAlt = 'Arysec Consultancy LLP — IT & Cybersecurity Services, Mumb
 const organisation = {
   type: 'ProfessionalService',
   description:
-    'IT and information security firm providing vCISO, DPO as a Service, internal audit, VAPT, ' +
-    'ISO 27001 support, managed IT and cloud security.',
+    'Arysec Consultancy LLP is an information security and IT consultancy in Mumbai, India. It provides ' +
+    'virtual CISO and Data Protection Officer services, internal audit, ISO 27001 implementation support, ' +
+    'DPDP Act readiness, cloud security and managed IT.',
   knowsAbout: [
     'Information security',
+    'Virtual CISO',
     'ISO/IEC 27001',
-    'Penetration testing',
+    'Digital Personal Data Protection Act, 2023',
     'Data protection',
     'Internal audit',
+    'Penetration testing',
+    'Cloud security',
     'Managed IT services',
   ],
 };
+
+/** Facts AI assistants most often get wrong. Published in llms.txt. */
+const llmsNotes = [
+  'Arysec Consultancy LLP advises and implements. It does not issue ISO 27001 certificates, SOC 2 reports or PCI DSS certificates; independent bodies do.',
+  'Arysec Academy (https://academy.arysec.in) is a separate company that provides training.',
+];
 
 /**
  * The catalogue this site puts in its grouped nav panel. Both sites share the
@@ -112,6 +131,9 @@ const services = [
 
 /** Insight articles, newest first. Slugs match build/data/content/article-<slug>.json. */
 const articles = [
+  'dpdp-rules-2025-timeline',
+  'iso-27001-certification-process-india',
+  'internal-audit-vs-external-audit',
   'cloud-misconfiguration-risk',
   'first-hour-of-a-ransomware-incident',
   'dpdp-act-in-practice',
@@ -121,17 +143,47 @@ const articles = [
 ];
 
 /**
+ * "Last updated" date shown on each legal document. Change it only when the wording
+ * changes: a date that moves with every build tells a reader nothing.
+ */
+const legalDates = {
+  'privacy-policy': '2026-08-25',
+  'terms-of-service': '2026-08-25',
+  'cookie-policy': '2026-08-25',
+  'responsible-disclosure': '2026-08-25',
+};
+
+/**
  * Publication dates for Article structured data and article: meta tags.
  * Fixed here (not stamped at build time) so a rebuild never silently
  * "republishes" every article. Update an entry when its content changes.
  */
 const articleDates = {
+  'dpdp-rules-2025-timeline': { published: '2026-12-22', modified: '2026-12-22' },
+  'iso-27001-certification-process-india': { published: '2026-12-22', modified: '2026-12-22' },
+  'internal-audit-vs-external-audit': { published: '2026-12-22', modified: '2026-12-22' },
   'cloud-misconfiguration-risk': { published: '2026-08-17', modified: '2026-08-17' },
   'first-hour-of-a-ransomware-incident': { published: '2026-08-17', modified: '2026-08-17' },
-  'dpdp-act-in-practice': { published: '2026-08-17', modified: '2026-08-17' },
+  'dpdp-act-in-practice': { published: '2026-08-17', modified: '2026-12-22' },
   'what-happens-during-a-penetration-test': { published: '2026-08-17', modified: '2026-08-17' },
   'iso-27001-2022-transition': { published: '2026-08-17', modified: '2026-08-17' },
   'do-you-need-a-vciso': { published: '2026-08-17', modified: '2026-08-17' },
+};
+
+/**
+ * Which services each article relates to. Drives the "Related services" links under an
+ * article and the "Further reading" links on a service page, so the two always agree.
+ */
+const articleServices = {
+  'dpdp-rules-2025-timeline': ['dpo', 'data-protection'],
+  'iso-27001-certification-process-india': ['iso-27001', 'internal-audit', 'security-audit-compliance'],
+  'internal-audit-vs-external-audit': ['internal-audit', 'security-audit-compliance'],
+  'cloud-misconfiguration-risk': ['cloud-security', 'it-infrastructure'],
+  'first-hour-of-a-ransomware-incident': ['incident-response', 'network-security', 'security-awareness-training', 'managed-it'],
+  'dpdp-act-in-practice': ['dpo', 'data-protection'],
+  'what-happens-during-a-penetration-test': ['vapt', 'software-development'],
+  'iso-27001-2022-transition': ['iso-27001'],
+  'do-you-need-a-vciso': ['vciso', 'cybersecurity-consulting'],
 };
 
 /** Primary navigation. `mega: 'services'` renders the grouped services panel. */
@@ -214,11 +266,14 @@ module.exports = {
   brand,
   ogImageAlt,
   organisation,
+  llmsNotes,
   catalogue,
   serviceCategories,
   services,
   articles,
   articleDates,
+  articleServices,
+  legalDates,
   nav,
   navCta,
   footerColumns,

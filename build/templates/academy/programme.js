@@ -3,6 +3,7 @@
 const { esc, each, list } = require('../../lib/html');
 const { icon } = require('../../lib/icons');
 const C = require('../components');
+const schema = require('../../lib/schema');
 
 /** Cards linking to sibling programmes, mirroring relatedServices for this site. */
 function relatedProgrammes(ctx, slugs) {
@@ -50,7 +51,7 @@ module.exports = function programmePage(ctx, entry) {
   const content = `
 ${C.pageHero({
   trail,
-  eyebrow: d.category,
+  kicker: d.name,
   title: d.heroHeadline,
   sub: d.heroSub,
   actions:
@@ -58,6 +59,7 @@ ${C.pageHero({
     C.btn('/for-organisations/', 'How Delivery Works', 'btn-outline'),
   highlights: d.highlights,
 })}
+${C.answerBlock(d.definition)}
 
     <section class="section-sm">
       <div class="container">
@@ -153,9 +155,10 @@ ${C.ctaBanner({
         '@context': 'https://schema.org',
         '@type': 'Course',
         name: d.name,
-        description: d.metaDescription,
+        description: d.definition.answer,
         url: company.domain + path,
-        provider: { '@type': 'Organization', name: company.name, url: company.domain + '/' },
+        provider: schema.orgRef(company),
+        inLanguage: 'en',
         educationalLevel: d.level,
         teaches: d.modules.items.map((m) => m.title),
         hasCourseInstance: [
@@ -163,11 +166,11 @@ ${C.ctaBanner({
             '@type': 'CourseInstance',
             courseMode: ['onsite', 'online'],
             courseWorkload: d.duration,
-            location: { '@type': 'Place', address: company.addressLine },
+            instructor: schema.orgRef(company),
           },
         ],
       },
-      C.faqJsonLd(d.faqs),
+      C.faqJsonLd([d.definition].concat(d.faqs)),
     ],
   };
 };

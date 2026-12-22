@@ -8,10 +8,23 @@
   "cardSummary": "We build the management system clauses 4 to 10 require, run your first internal audit and management review, then sit with you through both certification audit stages.",
   "heroHeadline": "An ISMS Built to Pass Stage 2",
   "heroSub": "We build the management system ISO/IEC 27001:2022 actually asks for: a defensible scope, a risk method your auditor can follow, a justified Statement of Applicability and operating records. Your accredited certification body issues the certificate; we get you ready for it.",
+  "definition": {
+    "question": "What is ISO 27001 certification?",
+    "answer": "ISO 27001 certification is independent confirmation that your organisation runs an information security management system that meets the ISO/IEC 27001 standard. An accredited certification body audits you in two stages and issues a certificate, normally valid for three years with yearly surveillance audits. A consultant can help you prepare, but only the certification body can issue the certificate."
+  },
   "highlights": [
-    { "value": "27001:2022", "label": "Current standard and Amendment 1" },
-    { "value": "93 Controls", "label": "Annex A, four themes" },
-    { "value": "Audit Support", "label": "Stage 1 through recertification" }
+    {
+      "value": "27001:2022",
+      "label": "Current standard and Amendment 1"
+    },
+    {
+      "value": "93 Controls",
+      "label": "Annex A, four themes"
+    },
+    {
+      "value": "Audit Support",
+      "label": "Stage 1 through recertification"
+    }
   ],
   "intro": {
     "heading": "What Certification Actually Requires",
@@ -126,7 +139,19 @@
     {
       "question": "What does keeping the certificate cost us in effort after year one?",
       "answer": "Certification runs on a three-year cycle. Surveillance audits follow in the next two years, narrower than Stage 2 but focused on whether the system still operates, and recertification falls due before the third anniversary. Between visits you owe a repeated risk assessment, an internal audit covering every clause and applicable control across the cycle, a management review, and closed corrective actions. We hand this over with a calendar and templates. Clients who retain us for the annual internal audit get a team that did not build the system."
+    },
+    {
+      "question": "Who issues an ISO 27001 certificate in India?",
+      "answer": "A certification body issues it, not a consultant. Choose one accredited for ISO/IEC 27001 by a recognised accreditation body, such as NABCB in India or UKAS in the United Kingdom, and check the accreditation before you sign. Arysec helps you build and run the management system. We do not issue certificates and we do not audit our own work for certification."
+    },
+    {
+      "question": "How much does ISO 27001 certification cost in India?",
+      "answer": "There are two separate costs: preparing for certification, and the certification body's audit fees. Both depend on headcount, number of sites, scope and how much is already in place. Audit time is set mainly by the number of people in scope, so a tight, honest scope is the biggest saving. Budget for the yearly surveillance audits as well as the first year."
     }
   ],
-  "related": ["vciso", "vapt", "security-audit-compliance"]
+  "related": [
+    "vciso",
+    "vapt",
+    "security-audit-compliance"
+  ]
 }

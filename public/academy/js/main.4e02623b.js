@@ -310,6 +310,8 @@
   // Forms
   // -------------------------------------------------------------------------
   var forms = $$('form[data-endpoint]');
+  /** Keep in step with maxUploadBytes in server/config.js. */
+  var MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 
   forms.forEach(function (form) {
     // Stamp the render time so the server can reject instant (bot) submissions.
@@ -355,6 +357,31 @@
       if (kind) status.classList.add(kind === 'error' ? 'is-error' : 'is-success');
     }
 
+    /**
+     * The server could not deliver the message. Offer a link that opens the visitor's
+     * own email app with what they already typed, so the enquiry is not lost.
+     */
+    function offerEmailInstead(address) {
+      if (!status) return;
+      var lines = [];
+      new FormData(form).forEach(function (value, key) {
+        if (typeof value !== 'string' || !value.trim()) return;
+        if (['website', 'formLoadedAt', 'consent'].indexOf(key) !== -1) return;
+        lines.push(key.charAt(0).toUpperCase() + key.slice(1) + ': ' + value);
+      });
+      var link = document.createElement('a');
+      link.href =
+        'mailto:' +
+        address +
+        '?subject=' +
+        encodeURIComponent('Website enquiry') +
+        '&body=' +
+        encodeURIComponent(lines.join('\n').slice(0, 1500));
+      link.textContent = 'Send it by email instead';
+      status.appendChild(document.createTextNode(' '));
+      status.appendChild(link);
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       clearErrors();
@@ -370,6 +397,16 @@
       var headers = { Accept: 'application/json' };
 
       if (hasFile) {
+        // Hosting refuses large bodies before our code sees them, so check here first.
+        var fileInput = form.querySelector('input[type="file"]');
+        var chosen = fileInput.files && fileInput.files[0];
+        if (chosen && chosen.size > MAX_UPLOAD_BYTES) {
+          var tooLarge = {};
+          tooLarge[fileInput.name] = 'Your file is larger than the 4 MB limit.';
+          showErrors(tooLarge);
+          setStatus('Your file is larger than the 4 MB limit. Please attach a smaller one.', 'error');
+          return;
+        }
         // Multipart, so the browser sets the boundary itself.
         body = new FormData(form);
       } else {
@@ -414,6 +451,7 @@
               'Something went wrong. Please try again, or email us directly.',
             'error'
           );
+          if (result.payload && result.payload.fallbackEmail) offerEmailInstead(result.payload.fallbackEmail);
         })
         .catch(function () {
           setStatus(

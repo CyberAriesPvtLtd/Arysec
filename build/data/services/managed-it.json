@@ -8,6 +8,10 @@
   "cardSummary": "A managed IT function covering tiered service desk, endpoint and patch management, device provisioning, Microsoft 365 and Google Workspace administration, identity lifecycle and service level reporting.",
   "heroHeadline": "Everyday IT, Run to an Agreed Standard",
   "heroSub": "We take operational ownership of your endpoints, identities, cloud tenants and vendors, run them against agreed service levels, and report on what actually happened each month. Security controls are part of the daily routine, not a separate project.",
+  "definition": {
+    "question": "What are managed IT services?",
+    "answer": "Managed IT services means an outside company looks after your day-to-day technology for an agreed monthly fee. It normally covers a help desk for staff, updates and patches, laptops and accounts, Microsoft 365, backups and monitoring. The level of service is written into a contract, so you know how quickly problems will be handled and what is included."
+  },
   "highlights": [
     {
       "value": "Tiered",
@@ -135,6 +139,14 @@
     {
       "question": "You sell security audits. Is it a conflict for you to run our IT and then assess it?",
       "answer": "It is a fair challenge, and we keep the two apart. The team operating your estate is not the team that gives an independent opinion on it, and where you need assurance for a certification body, a customer or your board, we will say plainly that an assessor outside the delivery relationship carries more weight. What managed IT contributes is evidence: patch records, access reviews, joiner and leaver logs, backup restore tests and configuration baselines that any auditor can examine."
+    },
+    {
+      "question": "What is the difference between managed IT and break-fix support?",
+      "answer": "With break-fix support you call someone when something fails and pay for the visit. With managed IT you pay a regular fee and the provider works to stop things failing in the first place through patching, monitoring and maintenance. Managed IT makes costs predictable and gives the provider a reason to prevent problems instead of billing for them."
+    },
+    {
+      "question": "When should a company outsource IT support?",
+      "answer": "Common signs are that one person holds all the knowledge, patches and backups are not checked, new joiners wait days for a working laptop, or senior people spend time fixing IT problems. Outsourcing does not have to mean replacing your team. Many companies keep one internal IT lead and hand over the help desk and routine maintenance."
     }
   ],
   "related": [

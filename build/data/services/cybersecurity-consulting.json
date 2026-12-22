@@ -8,10 +8,23 @@
   "cardSummary": "An independent assessment of your cyber risk, security maturity and architecture, ending in a prioritised remediation roadmap your board and finance team can act on.",
   "heroHeadline": "Know Which Risks Deserve Your Budget",
   "heroSub": "We measure your cyber risk against the frameworks your board already recognises, then hand you a sequenced remediation plan that says what to fix first, what it costs, and what happens if you defer it.",
+  "definition": {
+    "question": "What is a cybersecurity risk assessment?",
+    "answer": "A cybersecurity risk assessment works out what could go wrong with your information and systems, how likely it is and how much it would hurt the business. It looks at your important assets, the threats to them and the protection you already have. The output is a ranked list of risks and a plan that shows which to deal with first and what that will cost."
+  },
   "highlights": [
-    { "value": "NIST CSF 2.0", "label": "Independent maturity benchmark" },
-    { "value": "Quantified", "label": "Risk in financial terms" },
-    { "value": "Multi-year", "label": "Roadmap tied to budget" }
+    {
+      "value": "NIST CSF 2.0",
+      "label": "Independent maturity benchmark"
+    },
+    {
+      "value": "Quantified",
+      "label": "Risk in financial terms"
+    },
+    {
+      "value": "Multi-year",
+      "label": "Roadmap tied to budget"
+    }
   ],
   "intro": {
     "heading": "Decisions First, Tools Later",
@@ -126,7 +139,19 @@
     {
       "question": "What stops the report becoming another document nobody acts on?",
       "answer": "Structure, mostly. Every roadmap line carries an owner inside your organisation, a target quarter, an effort estimate and the risk it closes, so it can be dropped straight into your existing planning cycle. We present to leadership rather than emailing a file, and the session ends with sequencing decisions recorded against names. If it helps, we return at agreed intervals to re-score progress against the same baseline, and that reassessment tends to keep attention on it after the initial urgency fades."
+    },
+    {
+      "question": "What does a cybersecurity consultant do?",
+      "answer": "A cybersecurity consultant reviews how well an organisation is protected, explains the risks in business terms and recommends what to change. Depending on the engagement, they may also design controls, help choose tools, prepare you for an audit or advise the board. A good consultant leaves you with decisions and owners, not just a report."
+    },
+    {
+      "question": "How often should we do a cyber risk assessment?",
+      "answer": "At least once a year, and again after a major change such as a cloud migration, an acquisition, a new product or a serious incident. ISO/IEC 27001 asks for risk assessments at planned intervals and when significant changes happen. The yearly review is usually quicker than the first one because the groundwork is already done."
     }
   ],
-  "related": ["vciso", "vapt", "incident-response"]
+  "related": [
+    "vciso",
+    "vapt",
+    "incident-response"
+  ]
 }

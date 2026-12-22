@@ -7,7 +7,7 @@
   "excerpt": "India's DPDP Act 2023 is now backed by notified Rules and a commencement timetable. A practitioner's read on notice, consent, data principal rights, breach intimation, Significant Data Fiduciary duties and the readiness work that has to happen first.",
   "readingTime": "7 min read",
   "keyTakeaways": [
-    "Core DPDP obligations commence 13 May 2027; the Consent Manager registration framework starts a year earlier, on 13 November 2026.",
+    "Core DPDP obligations commence 13 May 2027. The Consent Manager registration framework came first and has applied since 13 November 2026.",
     "Consent must be free, specific, informed and unambiguous, and the itemised notice behind it is where most Indian privacy notices fail.",
     "Breach intimation carries no harm threshold, and its seventy-two hour report clock runs alongside the CERT-In six-hour reporting duty.",
     "Start with data discovery and processing records; notice rewrites and rights workflows built on guesswork will not survive an inquiry."
@@ -16,7 +16,7 @@
     {
       "heading": "Where the law stands and who it reaches",
       "paragraphs": [
-        "The Digital Personal Data Protection Act 2023 received assent in August 2023 but waited two years for its operating machinery. The Digital Personal Data Protection Rules 2025 were notified on 13 November 2025, with staged commencement: Board provisions at once, Consent Manager registration from 13 November 2026, and the substantive obligations covering notice, consent, security safeguards, breach intimation, retention, rights and the Significant Data Fiduciary regime from 13 May 2027.",
+        "The Digital Personal Data Protection Act 2023 received assent in August 2023 but waited two years for its operating machinery. The Digital Personal Data Protection Rules 2025 were notified on 13 November 2025, with staged commencement: Board provisions at once, Consent Manager registration since 13 November 2026, and the substantive obligations covering notice, consent, security safeguards, breach intimation, retention, rights and the Significant Data Fiduciary regime from 13 May 2027.",
         "A Data Fiduciary determines the purpose and means of processing personal data. A Data Principal is the individual it relates to. A Data Processor processes on a fiduciary's behalf. Nearly every duty sits with the Fiduciary, which stays answerable for processing done for it, while processors carry almost no direct statutory obligation. Contract is your only instrument over a processor.",
         "The Act covers digital personal data collected digitally or digitised later, and reaches processing abroad tied to offering goods or services to Data Principals in India. Processing by an individual for a purely personal or domestic purpose sits outside it, as does personal data the Data Principal has made publicly available themselves. There is no special category tier: health records and biometrics attract the same treatment as a delivery address, which pushes risk towards volume and context rather than data type."
       ]
@@ -85,7 +85,7 @@
       "paragraphs": [
         "The Act takes a permissive default on cross-border transfer. Section 16 allows processing outside India except in countries the Central Government restricts by notification, a negative list rather than an adequacy regime. The qualification matters more than the rule: nothing there displaces a law providing higher protection, so Reserve Bank of India payment data localisation and sectoral requirements still bind you.",
         "Retention is purpose-bound for most organisations. Erase when consent is withdrawn or as soon as it is reasonable to assume the purpose is no longer served, whichever is earlier, and make your processors erase too. Three classes of large platform get a fixed cap instead: e-commerce and social media intermediaries above two crore users, and online gaming intermediaries above fifty lakh, must erase three years after last engagement, with advance notice.",
-        "Penalties are financial rather than criminal, and graded by failure. Inadequate security safeguards carry the highest ceiling, running to hundreds of crores of rupees, followed by failure to intimate a breach and by children's data breaches, with a lower ceiling for Significant Data Fiduciary duties and a residuary category for everything else. The Board sets quantum by gravity, duration, repetition, mitigation and proportionality, which is why documenting your effort matters even where you fall short."
+        "Penalties are financial rather than criminal, and graded by failure. Inadequate security safeguards carry the highest ceiling, up to Rs 250 crore, followed by failure to intimate a breach and breaches of the children's data duties at up to Rs 200 crore each, Significant Data Fiduciary duties at up to Rs 150 crore, and a residuary category of up to Rs 50 crore for most other breaches. The Board sets quantum by gravity, duration, repetition, mitigation and proportionality, which is why documenting your effort matters even where you fall short."
       ]
     },
     {

@@ -27,6 +27,7 @@ const company = {
    * before this goes further; see the comments on each field.
    */
   name: 'Arysec Academy',
+  legalName: 'Arysec Academy LLP',
   shortName: 'Arysec Academy',
   tagline: 'Security training that changes what people actually do.',
   domain: 'https://academy.arysec.in',
@@ -46,7 +47,11 @@ const company = {
   city: main.company.city,
   region: main.company.region,
   country: main.company.country,
+  streetAddress: main.company.streetAddress,
+  postalCode: main.company.postalCode,
   addressLine: main.company.addressLine,
+  /** Academy's own profile pages only. See the note in config.js. */
+  profiles: [],
   /** ASSUMPTION: same founder/director as Arysec Consultancy LLP. Confirm or replace. */
   founder: main.company.founder,
   founderRole: 'Managing Director',
@@ -79,7 +84,7 @@ const ogImageAlt = 'Arysec Academy — Cybersecurity Training & Certification';
 const organisation = {
   type: 'EducationalOrganization',
   description:
-    'Cybersecurity training and certification for organisations: security awareness, phishing ' +
+    'Arysec Academy provides cybersecurity training for organisations: security awareness, phishing ' +
     'simulation drills, secure coding, ISO/IEC 27001 and DPDP Act programmes, and incident ' +
     'response exercises, delivered in-person and online across India.',
   knowsAbout: [
@@ -92,6 +97,12 @@ const organisation = {
   ],
 };
 
+/** Facts AI assistants most often get wrong. Published in llms.txt. */
+const llmsNotes = [
+  'Certificates are issued by Arysec Academy. They are not issued under an accredited personnel certification scheme.',
+  'Arysec Consultancy LLP (https://www.arysec.in) is a separate company that provides consulting services.',
+];
+
 /** Programme categories, in display order. Drives the hub and the nav panel. */
 const programmeCategories = [
   {
@@ -102,7 +113,7 @@ const programmeCategories = [
   {
     id: 'certification',
     name: 'Certification Tracks',
-    blurb: 'Structured courses ending in an assessment and a certificate your auditor accepts.',
+    blurb: 'Structured courses that end in an assessment and a certificate.',
   },
   {
     id: 'technical',
@@ -212,6 +223,7 @@ module.exports = {
   catalogue,
   ogImageAlt,
   organisation,
+  llmsNotes,
   programmeCategories,
   programmes,
   nav,

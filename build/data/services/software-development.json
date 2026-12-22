@@ -8,6 +8,10 @@
   "cardSummary": "Custom applications, APIs and integrations built with threat modelling at design time, security scanning in the pipeline, penetration testing before release, and source code handed to you.",
   "heroHeadline": "Software Built to Survive a Penetration Test",
   "heroSub": "We build web applications, internal systems, APIs and integrations, and we treat security as a design decision rather than a pre-launch scramble. Threat models before code, scanning in every pipeline run, and an independent test before you go live.",
+  "definition": {
+    "question": "What is secure software development?",
+    "answer": "Secure software development means building security into every stage of a project instead of testing for it at the end. The team works out how the software could be attacked during design, follows safe coding practices, checks code and third-party components automatically, and tests the finished product before release. Problems found early are far cheaper to fix than those found after launch."
+  },
   "highlights": [
     {
       "value": "Secure SDLC",
@@ -135,6 +139,14 @@
     {
       "question": "What happens after go-live? We have been left with unsupported software before.",
       "answer": "Delivery includes a warranty period during which defects against the agreed specification are fixed at no charge. After that you choose. Some clients take a maintenance retainer covering dependency patching, security advisories, minor enhancements and a response commitment; others take the documentation and run it themselves, which is a reasonable outcome if you have the people. We will also run a paid handover to an internal team or another supplier, including pairing sessions, and we will not make departure difficult."
+    },
+    {
+      "question": "What is the difference between SAST, DAST and SCA?",
+      "answer": "SAST reads your source code and looks for insecure patterns. DAST tests the running application from outside, the way an attacker would see it. SCA checks the open source components you use for known vulnerabilities and licence issues. Each finds problems the others miss, so a sound pipeline uses all three, plus manual testing for business logic."
+    },
+    {
+      "question": "How long does it take to build a custom web application?",
+      "answer": "A focused first version often takes three to six months. The time depends on the number of user types, how many other systems it must connect to, how settled the requirements are and how quickly decisions get made on your side. We recommend releasing a small, useful version first and building on real feedback."
     }
   ],
   "related": [

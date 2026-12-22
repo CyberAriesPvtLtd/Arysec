@@ -141,7 +141,7 @@ server {
     ssl_protocols       TLSv1.2 TLSv1.3;
     ssl_prefer_server_ciphers off;
 
-    # Uploads are capped at 5 MB by the app; stop larger bodies at the edge.
+    # Uploads are capped at 4 MB by the app; stop larger bodies at the edge.
     client_max_body_size 6m;
 
     location / {
@@ -253,11 +253,20 @@ in a trailing slash. Verify after any change to these rules:
 curl -sI https://www.arysec.in/academy/programmes/ | grep -i location   # 308 to the subdomain
 ```
 
-Two things have to be done in the Vercel dashboard once, because they are not
+`middleware.js` also redirects `/about` to `/about/`, so each page has one address.
+
+Vercel serves the pages as static files, so the security headers set by the Express
+app never reach them. `vercel.json` repeats the policy, and `tests/hosting.test.js`
+fails if the two differ.
+
+Three things have to be done in the Vercel dashboard once, because they are not
 expressible in `vercel.json`:
 
 1. Add `academy.arysec.in` as a domain on the project.
 2. Point the DNS record for it at Vercel as the dashboard instructs.
+3. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `IP_HASH_SALT`, then
+   redeploy and send yourself a test enquiry. Email is the only record of a
+   submission on Vercel.
 
 Until the domain is attached, the rewrite has no host to match and the academy is
 only reachable through the redirect from the main domain.
@@ -266,7 +275,7 @@ only reachable through the redirect from the main domain.
 
 ## 5b. Asset caching
 
-`css/styles.css` and `js/main.js` are content-hashed at build time — the output
+`css/styles.css`, `js/main.js` and `js/onboarding.js` are content-hashed at build time — the output
 is `styles.<hash>.css` and `main.<hash>.js`, referenced from the always-revalidated
 HTML. A rebuild therefore takes effect the moment the HTML is refetched, and the
 assets themselves are served `immutable` for a year.
@@ -274,7 +283,7 @@ assets themselves are served `immutable` for a year.
 This matters: with fixed names, a visitor who had loaded the site kept serving
 the previous stylesheet from their own browser cache for hours after a deploy,
 so a redesign arrived as new markup styled by the old CSS. Do not reintroduce
-fixed names for these two files.
+fixed names for these files.
 
 ```bash
 curl -s https://www.arysec.in/ | grep -o 'href="/css/[^"]*"'    # a hashed name

@@ -8,10 +8,23 @@
   "cardSummary": "Configuration review and hardening across AWS, Azure and Google Cloud, covering identity, landing zones, key management, container workloads and infrastructure as code, mapped to CIS Benchmarks.",
   "heroHeadline": "Close the Gaps Your Cloud Provider Leaves You",
   "heroSub": "Your provider secures the data centres and the hypervisor. Everything above that line is yours. We find the misconfigurations, over-privileged roles and unwatched accounts across your AWS, Azure and Google Cloud estates, then fix them with your engineers.",
+  "definition": {
+    "question": "What is a cloud security assessment?",
+    "answer": "A cloud security assessment checks how your AWS, Azure or Google Cloud accounts are set up and used. It looks at who has access, what is exposed to the internet, whether data is encrypted, whether activity is logged and how settings compare with a benchmark such as CIS. You get a ranked list of fixes, starting with the settings most likely to lead to a breach."
+  },
   "highlights": [
-    { "value": "AWS, Azure, GCP", "label": "Assessed against each baseline" },
-    { "value": "CIS Benchmarks", "label": "Every finding mapped to control" },
-    { "value": "Continuous", "label": "Posture monitoring, not annual snapshots" }
+    {
+      "value": "AWS, Azure, GCP",
+      "label": "Assessed against each baseline"
+    },
+    {
+      "value": "CIS Benchmarks",
+      "label": "Every finding mapped to control"
+    },
+    {
+      "value": "Continuous",
+      "label": "Posture monitoring, not annual snapshots"
+    }
   ],
   "intro": {
     "heading": "Where Cloud Breaches Actually Come From",
@@ -126,7 +139,19 @@
     {
       "question": "What happens after the engagement ends, and does anything we build stay with us?",
       "answer": "Everything stays in your tenant and your name. Policy-as-code, IaC scanning rules, admission policies, landing zone templates and remediation runbooks are written into your repositories rather than ours, and licences for any tooling remain yours. Where clients want ongoing cover we move to a monitoring retainer scoped per engagement, with periodic re-testing and drift review. Where they do not, we hand over through a working session and documentation your team can maintain alone."
+    },
+    {
+      "question": "Who is responsible for security in the cloud?",
+      "answer": "Both sides. The provider secures the buildings, hardware and core platform. You are responsible for your data, user access, settings and anything you run on top. This is called the shared responsibility model. The split changes with the type of service, and most cloud breaches come from the customer's side of it, usually through a wrong setting or excess access."
+    },
+    {
+      "question": "What is CSPM?",
+      "answer": "CSPM stands for Cloud Security Posture Management. It is software that continuously checks your cloud accounts for risky settings, such as public storage or accounts without multi-factor authentication, and compares them with a benchmark. It finds problems quickly, but someone still has to decide which matter, fix them and stop them coming back."
     }
   ],
-  "related": ["vapt", "network-security", "data-protection"]
+  "related": [
+    "vapt",
+    "network-security",
+    "data-protection"
+  ]
 }

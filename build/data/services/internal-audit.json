@@ -8,10 +8,23 @@
   "cardSummary": "Independent testing of the controls your management says are working, planned against risk, reported to your audit committee, and followed up until findings genuinely close.",
   "heroHeadline": "Assurance Your Audit Committee Can Rely On",
   "heroSub": "We run or supplement your internal audit function: a risk-based plan agreed with your audit committee, controls tested against evidence rather than assertions, and every finding tracked to a documented closure.",
+  "definition": {
+    "question": "What is an outsourced internal audit?",
+    "answer": "An outsourced internal audit is when an outside firm runs some or all of your internal audit work. The auditors plan reviews around your biggest risks, test whether controls work in practice, report what they find to management and the audit committee, and check that problems are fixed. In a co-sourced arrangement, the same firm works alongside your own audit team."
+  },
   "highlights": [
-    { "value": "Risk-Based", "label": "Annual audit plan" },
-    { "value": "ITGC", "label": "Access, change and operations" },
-    { "value": "Tracked to closure", "label": "Findings closed on evidence" }
+    {
+      "value": "Risk-Based",
+      "label": "Annual audit plan"
+    },
+    {
+      "value": "ITGC",
+      "label": "Access, change and operations"
+    },
+    {
+      "value": "Tracked to closure",
+      "label": "Findings closed on evidence"
+    }
   ],
   "intro": {
     "heading": "What Internal Audit Actually Owes You",
@@ -126,7 +139,19 @@
     {
       "question": "Our last internal audit produced a long report and nothing changed. Why would this be different?",
       "answer": "Usually because the findings had no owner, no date, and no verification step. We agree management actions in the closing meeting with the person who controls the resource, not with whoever attends. The findings register ages every open item, and the quarterly audit committee pack shows overdue actions by owner, which changes behaviour faster than any report wording. Closure requires evidence we retest. If management accepts a risk instead of fixing it, that is a legitimate answer, but it gets recorded as an acceptance with a name against it."
+    },
+    {
+      "question": "What is the difference between an internal audit and an external audit?",
+      "answer": "An internal audit is done for your own management and audit committee, to find and fix weaknesses. An external audit is done by an independent party so that someone outside, such as a regulator, customer or certification body, can rely on the result. The two should not be done by the same firm on the same scope, because nobody should assess their own work."
+    },
+    {
+      "question": "How often should an IT internal audit be done?",
+      "answer": "Most organisations review high-risk areas every year and cover lower-risk areas over two to three years. ISO/IEC 27001 clause 9.2 requires internal audits at planned intervals, and certified organisations normally cover the full management system across the certificate cycle. If you are regulated, check your regulator's rules too, because some set a fixed frequency."
     }
   ],
-  "related": ["security-audit-compliance", "iso-27001", "vciso"]
+  "related": [
+    "security-audit-compliance",
+    "iso-27001",
+    "vciso"
+  ]
 }

@@ -8,10 +8,23 @@
   "cardSummary": "Discovery and classification, encryption with managed keys, tokenisation, DLP across endpoint, network and cloud, plus immutable backup and recovery tested against agreed RPO and RTO.",
   "heroHeadline": "Protection That Stays With the Data",
   "heroSub": "Controls follow your sensitive data wherever it moves: classified at source, encrypted with keys you control, watched as it leaves, and recoverable from copies an attacker cannot reach or alter.",
+  "definition": {
+    "question": "What is data loss prevention?",
+    "answer": "Data loss prevention, or DLP, is a mix of rules and software that stops sensitive information leaving your organisation by mistake or on purpose. It recognises data such as customer records, card numbers or source code, and can warn, block or record when someone emails, uploads or copies it. It works best after you have found and labelled the data that matters."
+  },
   "highlights": [
-    { "value": "Classified", "label": "Data found and labelled" },
-    { "value": "Keys You Hold", "label": "Customer-managed keys and HSM" },
-    { "value": "Immutable", "label": "Backups an attacker cannot alter" }
+    {
+      "value": "Classified",
+      "label": "Data found and labelled"
+    },
+    {
+      "value": "Keys You Hold",
+      "label": "Customer-managed keys and HSM"
+    },
+    {
+      "value": "Immutable",
+      "label": "Backups an attacker cannot alter"
+    }
   ],
   "intro": {
     "heading": "Find It, Then Protect It",
@@ -126,7 +139,19 @@
     {
       "question": "Is new software required, and what is left with us when you finish?",
       "answer": "Mostly you keep your tools, and you keep everything we produce. Discovery, labelling, DLP and backup capability often sit unused inside licences you already own. We configure what is there and say plainly when a gap needs a purchase rather than a project. A first discovery pass usually returns findings within a few weeks. At close, the classification scheme, cryptographic standard, key management procedure, DLP rulebase and restore evidence are documented so your team or another supplier can continue."
+    },
+    {
+      "question": "What is an immutable backup?",
+      "answer": "An immutable backup is a copy of your data that cannot be changed or deleted for a set period, even by an administrator. It matters because ransomware attackers usually try to destroy backups first. An immutable copy, kept separate from your main systems and regularly test-restored, is often what decides whether you can recover without paying."
+    },
+    {
+      "question": "Does the DPDP Act require encryption?",
+      "answer": "The Digital Personal Data Protection Rules, 2025 list encryption, obfuscation, masking and virtual tokens as examples of appropriate security measures, alongside access control, logging, monitoring and backups. They do not name one specific technology. These security duties apply from 13 May 2027. In practice, encrypting personal data is one of the simplest ways to show you took reasonable care."
     }
   ],
-  "related": ["incident-response", "dpo", "cloud-security"]
+  "related": [
+    "incident-response",
+    "dpo",
+    "cloud-security"
+  ]
 }
