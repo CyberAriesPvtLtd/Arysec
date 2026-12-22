@@ -190,3 +190,14 @@ test('static pages carry the same security policy as the server', () => {
   assert.equal(header('X-Frame-Options'), 'DENY');
   assert.equal(header('Referrer-Policy'), 'strict-origin-when-cross-origin');
 });
+
+test('an address that matches nothing gets the 404 page, not the home page', () => {
+  // Vercel sees Express in package.json and appends its own "/(.*)" -> "/" rule, which
+  // served the home page with a 200 for every mistyped address. These two rewrites must
+  // stay last so that they answer first.
+  const { rewrites } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'vercel.json'), 'utf8'));
+  assert.deepEqual(rewrites.slice(-2), [
+    { source: '/academy/(.*)', destination: '/academy/404.html', statusCode: 404 },
+    { source: '/((?!api/|_vercel/).*)', destination: '/404.html', statusCode: 404 },
+  ]);
+});

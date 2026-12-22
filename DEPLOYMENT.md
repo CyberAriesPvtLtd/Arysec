@@ -255,6 +255,10 @@ curl -sI https://www.arysec.in/academy/programmes/ | grep -i location   # 308 to
 
 `middleware.js` also redirects `/about` to `/about/`, so each page has one address.
 
+The last two rewrites in `vercel.json` return the 404 page. Vercel detects Express in
+`package.json` and adds a rule that answers every unknown address with the home page
+and a 200, so do not remove them or place anything after them.
+
 Vercel serves the pages as static files, so the security headers set by the Express
 app never reach them. `vercel.json` repeats the policy, and `tests/hosting.test.js`
 fails if the two differ.

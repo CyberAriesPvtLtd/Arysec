@@ -210,6 +210,16 @@
         }
       ],
       "destination": "/academy/contact/index.html"
+    },
+    {
+      "source": "/academy/(.*)",
+      "destination": "/academy/404.html",
+      "statusCode": 404
+    },
+    {
+      "source": "/((?!api/|_vercel/).*)",
+      "destination": "/404.html",
+      "statusCode": 404
     }
   ]
 }
