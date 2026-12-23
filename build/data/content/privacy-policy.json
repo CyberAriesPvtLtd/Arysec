@@ -27,11 +27,11 @@
         "The categories below describe everything we routinely collect through this website and through ordinary business contact."
       ],
       "list": [
-        "Enquiry form submissions: your name, work email address, phone number, organisation name, and whatever you choose to write in the message field.",
+        "Enquiry form submissions: your name, work email address, phone number, organisation name, the service or training programme you choose, the number of people to be trained if you tell us, and whatever you choose to write in the message field.",
         "Resource requests: the name, email address and organisation you give us when you ask for a whitepaper, checklist or similar document.",
         "Careers applications: your CV, contact details, work history, qualifications, and any covering note or portfolio link you send.",
         "Newsletter sign-ups: your email address, which is the only field the sign-up form has.",
-        "Staff joining forms: if you are joining us as an employee or intern, your contact details, date of birth, emergency contact, education and work history, bank account, PAN and statutory details, and copies of your identity, address and qualification documents. We use these only for HR, payroll and legal duties, and keep them in Google Sheets and Google Drive.",
+        "Staff joining forms: if you are joining us as an employee or intern, your contact details, date of birth, gender, photograph, emergency contact, education and work history, bank account, PAN and statutory details, and copies of your CV, bank proof, identity, address and qualification documents. We use these only for HR, payroll and legal duties, and keep them in Google Sheets and Google Drive.",
         "Correspondence: the content of emails, call notes and meeting notes created when you contact us directly.",
         "Server logs: your IP address, browser type and version, operating system, referring page, the pages you viewed, and the date and time of each request.",
         "Browser storage and visit counts: a note in your browser that you closed the cookie notice, and cookieless visit counts such as the page viewed, the referring site, the country and the type of device."
