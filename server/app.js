@@ -8,6 +8,7 @@ const compression = require('compression');
 const { config } = require('./config');
 const { securityHeaders, globalLimiter } = require('./middleware/security');
 const { log, hashIp } = require('./lib/logger');
+const { visitorAddress } = require('./lib/client-ip');
 const apiRoutes = require('./routes/api');
 
 /**
@@ -27,6 +28,7 @@ function createApp() {
   app.set('trust proxy', config.trustProxy);
   app.set('etag', 'strong');
 
+  app.use(visitorAddress);
   app.use(compression());
   securityHeaders().forEach((mw) => app.use(mw));
   app.use(globalLimiter());

@@ -289,6 +289,19 @@ does not update that project. Then choose Deploy > Manage deployments, edit the 
 deployment, set Version to "New version" and deploy. Do not choose "New deployment": it creates
 a different web address, and `HR_GOOGLE_SCRIPT_URL` would still point at the old code.
 
+### Cloudflare in front of Vercel
+
+Both domains pass through Cloudflare, which changes pages on their way out. The server already
+allows for this when it limits repeat requests (`server/lib/client-ip.js`). Three Cloudflare
+settings are worth changing for `arysec.in`. They sit under Security or AI settings, and
+Cloudflare renames them now and then.
+
+| Setting | What it does now | Suggested |
+| --- | --- | --- |
+| Managed `robots.txt` | Puts its own rules above ours and tells GPTBot, ClaudeBot, Google-Extended and other AI training crawlers to stay away | Off, if you want AI tools to learn about Arysec |
+| Email Address Obfuscation | Replaces every email address in the page with "[email protected]" until a script runs, so search and AI crawlers never see it | Off |
+| JavaScript Detections (part of the bot settings) | Adds an inline script, which our security policy blocks. Harmless, but it logs an error on every page | Off |
+
 Until the domain is attached, the rewrite has no host to match and the academy is
 only reachable through the redirect from the main domain.
 

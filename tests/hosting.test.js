@@ -208,3 +208,36 @@ test('an address that matches nothing gets the 404 page, not the home page', () 
     { source: '/((?!api/|_vercel/).*)', destination: '/404.html', statusCode: 404 },
   ]);
 });
+
+// --- Visitors behind Cloudflare --------------------------------------------------------
+
+test('visitors who arrive through one Cloudflare address are limited one by one', async () => {
+  const saved = config.rateLimit.globalMax;
+  config.rateLimit.globalMax = 2;
+  const app = createApp().listen(0, '127.0.0.1');
+  await new Promise((r) => app.once('listening', r));
+  const ask = async (via, visitor) => {
+    const headers = { 'X-Forwarded-For': via };
+    if (visitor) headers['CF-Connecting-IP'] = visitor;
+    return (await fetch(`http://127.0.0.1:${app.address().port}/api/health`, { headers })).status;
+  };
+  try {
+    // 162.158.0.0/15 is Cloudflare's. Vercel puts it in X-Forwarded-For.
+    assert.deepEqual([await ask('162.158.1.1', '203.0.113.1'), await ask('162.158.1.1', '203.0.113.1')], [200, 200]);
+    assert.equal(await ask('162.158.1.1', '203.0.113.1'), 429, 'the same visitor is limited');
+    assert.equal(await ask('162.158.1.1', '203.0.113.2'), 200, 'the next visitor is not');
+    assert.equal(await ask('2606:4700::1', '203.0.113.1'), 429, 'limited through any Cloudflare address');
+
+    // Someone who skips Cloudflare cannot pick a new address for each request.
+    await ask('198.51.100.9', '203.0.113.10');
+    await ask('198.51.100.9', '203.0.113.11');
+    assert.equal(await ask('198.51.100.9', '203.0.113.12'), 429, 'the header is ignored from anyone else');
+    // Nonsense in the header falls back to the address we can see.
+    await ask('162.158.7.7', 'not-an-address');
+    await ask('162.158.7.7');
+    assert.equal(await ask('162.158.7.7', 'x'), 429);
+  } finally {
+    config.rateLimit.globalMax = saved;
+    await new Promise((r) => app.close(r));
+  }
+});
