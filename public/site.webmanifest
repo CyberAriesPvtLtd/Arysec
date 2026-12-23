@@ -4,8 +4,8 @@
   "description": "Arysec Consultancy LLP is an information security and IT consultancy in Mumbai, India. It provides virtual CISO and Data Protection Officer services, internal audit, ISO 27001 implementation support, DPDP Act readiness, cloud security and managed IT.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#12100e",
-  "theme_color": "#b7410e",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/assets/icon-192.png",

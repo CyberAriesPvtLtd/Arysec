@@ -4,8 +4,8 @@
   "description": "Arysec Academy provides cybersecurity training for organisations: security awareness, phishing simulation drills, secure coding, ISO/IEC 27001 and DPDP Act programmes, and incident response exercises, delivered in-person and online across India.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#12100e",
-  "theme_color": "#b7410e",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/assets/icon-192.png",

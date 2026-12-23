@@ -46,6 +46,8 @@ build/                     Site generator — the source of truth
 ├── data/
 │   ├── CONTENT-SPEC.md    Authoring rules for all page content
 │   ├── company.js         Values, stats, process, engagement models, general FAQs
+│   ├── home.js            Home page wording
+│   ├── leaders.js         Leadership names, titles and wording for both sites
 │   ├── services/*.json    One file per service page (15)
 │   ├── content/*.json     Legal docs, industries, case studies, careers, articles
 │   └── academy/
@@ -57,12 +59,14 @@ build/                     Site generator — the source of truth
 │   ├── icons.js           Inline SVG icon set
 │   └── validate.js        Schema validation for all content data
 ├── templates/
-│   ├── layout.js          Page shell: head, nav, footer, JSON-LD, cookie banner
-│   ├── components.js      Reusable blocks (hero, cards, FAQ, CTA, breadcrumbs…)
+│   ├── layout.js          Page shell: head, metadata, JSON-LD
+│   ├── shell.js           Header, menu and footer for both sites
+│   ├── parts.js           Page parts: heads, sections, lists, forms, FAQs, closing call to action
+│   ├── components.js      Structured data and date helpers
 │   ├── pages/*.js         One module per main-site page type
 │   └── academy/*.js       One module per academy page type
 ├── static/                CSS, JS and assets copied into both sites
-│                          (styles.css and main.js are content-hashed on build)
+│                          (site.css and site.js are content-hashed on build)
 └── static-academy/        Academy-only asset overrides (its own social card)
 
 public/                    Generated output — do not edit by hand
@@ -158,8 +162,8 @@ The backend is written to the standard a security firm should hold itself to:
   outside the served directory.
 - **Analytics** — Vercel Web Analytics, served from our own origin (`/_vercel/insights/script.js`) so
   `script-src 'self'` still holds and no third-party CDN is introduced. It is cookieless: a visit is counted
-  from a hash of the incoming request, discarded after 24 hours, so it sets no device storage and is not
-  gated by the cookie notice. `build/data/content/cookie-policy.json` describes it.
+  from a hash of the incoming request, discarded after 24 hours, so it sets no device storage and
+  needs no consent. The site itself stores nothing in the browser. `build/data/content/cookie-policy.json` describes it.
 - **Spam** — honeypot field plus a minimum time-to-submit. Blocked submissions receive a normal
   success response so a bot cannot detect the filter.
 - **Rate limiting** — per-IP, per-endpoint, with the client IP resolved through a configured

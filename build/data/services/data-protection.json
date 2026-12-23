@@ -2,11 +2,11 @@
   "slug": "data-protection",
   "name": "Data Protection & Encryption",
   "shortName": "Data Protection",
-  "category": "Cybersecurity Services",
+  "category": "Cybersecurity services",
   "metaTitle": "Data Encryption, DLP, Key Management & Backup",
   "metaDescription": "Arysec secures the data itself: discovery and classification, encryption and key management, DLP, immutable backup and tested recovery for DPDP and GDPR.",
   "cardSummary": "Discovery and classification, encryption with managed keys, tokenisation, DLP across endpoint, network and cloud, plus immutable backup and recovery tested against agreed RPO and RTO.",
-  "heroHeadline": "Protection That Stays With the Data",
+  "heroHeadline": "Protection that stays with the data",
   "heroSub": "We find and label your sensitive data, encrypt it with keys you control, watch where it leaves, and keep separate backup copies that are much harder for an attacker to reach or change.",
   "definition": {
     "question": "What is data loss prevention?",
@@ -18,7 +18,7 @@
       "label": "Data found and labelled"
     },
     {
-      "value": "Keys You Hold",
+      "value": "Keys you hold",
       "label": "Customer-managed keys and HSM"
     },
     {
@@ -27,7 +27,7 @@
     }
   ],
   "intro": {
-    "heading": "Find It, Then Protect It",
+    "heading": "Find it, then protect it",
     "paragraphs": [
       "You cannot protect data you have not found. Many organisations discover during an audit that customer records also sit in a decade of exports, a reporting database nobody owns, several shadow spreadsheets and a support ticketing system that quietly stores identity documents as attachments. Discovery tooling scans structured stores, file shares, endpoints, mailboxes and cloud object storage, matching on pattern and context together, because an Aadhaar number, a PAN, a card primary account number or a health identifier only means something alongside the fields around it. What comes back is an inventory of where regulated data actually sits, who owns each store, and which copies have no business reason to exist. Classification then attaches a label to every set, and that label is what each later control reads. Retention schedules and disposal follow directly from it. Deleting data you were never required to keep remains the cheapest security control available.",
       "Encryption is where many programmes stop too early. Storage-level encryption protects against a stolen disk. It does nothing when an attacker has a valid application login, because the platform unlocks the data for them. So we start with the threat, then choose the layer: the whole database, the few fields that would cause real harm, or the connection between systems. Keys matter most. We plan who holds them, how often they change and how they are withdrawn, with root keys in a hardware security module validated to FIPS 140-3. Nobody who can read the data should also control the keys. Where a system never needs the real value, we replace it with a token. Test systems use masked or made-up data.",
@@ -35,36 +35,36 @@
     ]
   },
   "capabilities": {
-    "heading": "What We Put in Place",
+    "heading": "What we put in place",
     "items": [
       {
-        "title": "Data Discovery and Classification",
+        "title": "Data discovery and classification",
         "description": "Automated scanning across databases, file shares, endpoints, mailboxes and object storage finds regulated data, then a labelling scheme records sensitivity, owner and handling rules that every downstream control reads."
       },
       {
-        "title": "Encryption and Key Management",
+        "title": "Encryption and key management",
         "description": "Cryptographic standards set per data class: algorithms, key lengths, protocol versions and where each applies. Key hierarchies, hardware security modules, customer-managed keys, rotation schedules and separation of duties are designed and documented."
       },
       {
-        "title": "Tokenisation and Masking",
+        "title": "Tokenisation and masking",
         "description": "Card numbers, identifiers and account references are replaced with tokens so systems that never need the original value fall out of scope. Masking and synthetic data keep production records out of test environments."
       },
       {
-        "title": "Data Loss Prevention",
+        "title": "Data loss prevention",
         "description": "Policies enforced at the endpoint, on the network and inside sanctioned cloud services, tuned in monitor mode before anything blocks, with user coaching prompts and a documented exception route for legitimate business need."
       },
       {
-        "title": "Rights, Retention and Disposal",
+        "title": "Rights, retention and disposal",
         "description": "Information rights management keeps sensitive documents controlled after they leave your estate. Retention schedules define how long each class is kept, and disposal procedures cover cryptographic erasure, media destruction and destruction certificates."
       },
       {
-        "title": "Backup and Recovery Assurance",
+        "title": "Backup and recovery assurance",
         "description": "Backup architecture reviewed against the three-two-one rule, immutable and offline copies added, database and storage hardening applied, then restores are tested on schedule to check whether recovery point and recovery time objectives are met."
       }
     ]
   },
   "deliverables": {
-    "heading": "Standards, Policies and Proof",
+    "heading": "Standards, policies and proof",
     "intro": "Each item below is written to survive the engagement and to answer a specific question from an auditor, an enterprise customer or your own board.",
     "items": [
       "Sensitive data inventory mapped to systems, owners and jurisdictions",
@@ -97,19 +97,19 @@
   ],
   "benefits": [
     {
-      "title": "Protection Sized to Risk",
+      "title": "Protection sized to risk",
       "description": "Classification lets you spend heavy controls on the small share of data that warrants them, instead of applying the same expensive treatment to everything or to nothing."
     },
     {
-      "title": "Keys Kept Apart From Data",
+      "title": "Keys kept apart from data",
       "description": "Root keys sit in a hardware security module, and no one person controls both keys and data. A stolen disk or database copy is then unreadable without the keys."
     },
     {
-      "title": "Recovery You Have Proven",
+      "title": "Recovery you have proven",
       "description": "Restore tests measured against stated recovery point and recovery time objectives replace the assumption that backups work with evidence that they do, before the day you need them."
     },
     {
-      "title": "Evidence Buyers Ask For",
+      "title": "Evidence buyers ask for",
       "description": "Encryption standards, key custody records and restore results answer questions that appear in enterprise security questionnaires, ISO/IEC 27001 audits and regulator correspondence, without a scramble each time."
     }
   ],

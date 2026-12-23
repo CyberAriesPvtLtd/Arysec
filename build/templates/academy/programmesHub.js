@@ -1,8 +1,10 @@
 'use strict';
 
-const { esc, each } = require('../../lib/html');
-const { icon } = require('../../lib/icons');
+const P = require('../parts');
 const C = require('../components');
+const { programmeRow } = require('./shared');
+
+const TONES = ['mist', 'white', 'petrol', 'mist'];
 
 /** Programme index, grouped by track. */
 module.exports = function programmesHub(ctx) {
@@ -11,62 +13,31 @@ module.exports = function programmesHub(ctx) {
     { label: 'Home', href: '/' },
     { label: 'Programmes', href: '/programmes/' },
   ];
+  const groups = ctx.config.programmeCategories.map((cat) => ({
+    ...cat,
+    programmes: ctx.config.programmes.filter((p) => p.category === cat.name),
+  }));
 
-  const groups = ctx.config.programmeCategories.map((cat, gi) => {
-    const items = ctx.config.programmes.filter((p) => p.category === cat.name);
-    return `
-    <section class="section${gi % 2 ? ' section-alt' : ''}" id="${esc(cat.id)}">
-      <div class="container">
-        ${C.sectionHead({ eyebrow: cat.name, title: cat.blurb, align: 'left' })}
-        <div class="services-grid">
-          ${each(items, (p, i) => {
-            const d = ctx.programmes[p.slug];
-            return `<article class="service-card ${i === 0 ? 'reveal' : `reveal delay-${Math.min(i % 3, 3)}`}">
-            <a class="service-card-link" href="/programmes/${esc(p.slug)}/">
-              <span class="service-icon">${icon(p.icon)}</span>
-              <h3>${esc(d.name)}</h3>
-              <p>${esc(d.cardSummary)}</p>
-              <span class="chip-row">
-                <span class="chip">${esc(d.duration)}</span>
-                <span class="chip">${esc(d.level)}</span>
-              </span>
-            </a>
-          </article>`;
-          })}
-        </div>
-      </div>
-    </section>`;
-  });
-
-  const content = `
-${C.pageHero({
-  trail,
-  eyebrow: 'Programmes',
-  title: 'Cybersecurity Training,',
-  titleAccent: 'By Audience',
-  sub: 'Nine programmes across four tracks. Each one is taught by practitioners and tailored to your organisation.',
-  actions: C.btn('/contact/', 'Discuss a Programme', 'btn-primary') + C.btn('/certification/', 'How Certification Works', 'btn-outline'),
-})}
-
-    <section class="section-sm">
-      <div class="container">
-        <nav class="jump-nav reveal" aria-label="Programme tracks">
-          ${each(
-            ctx.config.programmeCategories,
-            (cat) => `<a class="jump-link" href="#${esc(cat.id)}">${esc(cat.name)}</a>`
-          )}
-        </nav>
-      </div>
-    </section>
-${groups.join('\n')}
-
-${C.ctaBanner({
-  title: 'Not Sure Which Track You Need?',
-  text: 'Describe the team and what prompted the question. We will recommend the smallest programme that addresses it — or tell you if training is not the answer.',
-  actions:
-    C.btn('/contact/', 'Ask Us', 'btn-light') +
-    C.btn('/for-organisations/', 'How Delivery Works', 'btn-outline'),
-})}`;
+  const content =
+    P.head({
+      trail,
+      title: 'Cybersecurity training programmes',
+      sub: 'Nine programmes across four tracks. Each one is taught by practitioners and tailored to your organisation.',
+      actions: `${P.bookBtn(ctx)} ${P.link('/certification/', 'How certification works')}`,
+      panel: P.board({
+        title: 'Find your track',
+        count: '9 programmes',
+        tone: 'orange',
+        rows: groups.map((g) => ({ label: g.name, href: `#${g.id}`, note: String(g.programmes.length) })),
+      }),
+    }) +
+    P.stack([
+      ...groups.map((g, i) => P.band(TONES[i], g.name, P.rows(g.programmes.map((p) => programmeRow(ctx, p.slug))), { id: g.id, intro: g.blurb })),
+      P.talk(ctx, {
+        title: 'Not sure which track you need?',
+        text: 'Describe the team and what prompted the question. We will recommend the smallest programme that answers it, or tell you if training is not the answer.',
+      }),
+    ]);
 
   return {
     path: '/programmes/',

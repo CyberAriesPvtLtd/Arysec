@@ -47,64 +47,51 @@ const academyFiles = {
   'og-image.svg': socialCard('academy'),
 };
 
-/** 1200x630 social card: lockup, headline, service line and an accent rule. */
+/**
+ * 1200x630 picture shown when someone shares a link: the logo and one plain headline on white,
+ * and the logo mark on a panel with the site's cut corner.
+ */
 function socialCard(site) {
   const academy = site === 'academy';
-  const scale = 0.66;
-  const wordWidth = brand.WORDMARK.width * scale;
   const copy = academy
     ? {
-        label: 'Academy',
-        aria: 'Arysec Academy: Cybersecurity Training for Organisations',
-        line1: 'Train the People.',
-        line2: 'Reduce the Risk.',
-        services:
-          'Security Awareness  ·  Phishing Drills  ·  ISO 27001  ·  DPDP  ·  Secure Coding  ·  IR Exercises',
-        footer: 'academy.arysec.in  ·  On-site across India and live online',
+        aria: 'Arysec Academy: cybersecurity training for organisations',
+        lines: ['Security training', 'that changes what', 'people actually do'],
+        size: 71,
+        top: 262,
+        about: ['Awareness, phishing drills and', 'certification courses'],
+        site: 'academy.arysec.in',
+        panel: '#fb6a16',
+        mark: '#0c2530',
       }
     : {
-        label: null,
-        aria: 'Arysec — IT and Cybersecurity Services',
-        line1: 'Secure Technology.',
-        line2: 'Confident Business.',
-        services: 'IT & Cybersecurity Services  ·  vCISO  ·  DPO  ·  Audit  ·  VAPT  ·  Managed IT',
-        footer: 'Mumbai, India  ·  Serving clients across India and worldwide',
+        aria: 'Arysec: cybersecurity, privacy and compliance consultancy',
+        lines: ['Security and', 'compliance, ready', 'before the', 'auditor asks'],
+        size: 66,
+        top: 236,
+        about: ['Security, privacy and', 'compliance consultancy, Mumbai'],
+        site: 'www.arysec.in',
+        panel: '#103845',
+        mark: '#fb6a16',
       };
+  const font = `font-family="'Anek Latin', 'Segoe UI', Arial, sans-serif"`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="${copy.aria}">
-  <defs>
-    <linearGradient id="ogAccent" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${brand.GRADIENT.from}"/><stop offset="1" stop-color="${brand.GRADIENT.to}"/>
-    </linearGradient>
-    <radialGradient id="ogGlow" cx="50%" cy="0%" r="75%">
-      <stop offset="0" stop-color="${brand.ACCENT}" stop-opacity="0.24"/>
-      <stop offset="1" stop-color="${brand.ACCENT}" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="ogGrid" width="56" height="56" patternUnits="userSpaceOnUse">
-      <path d="M56 0H0V56" fill="none" stroke="${brand.ACCENT}" stroke-opacity="0.07" stroke-width="1"/>
-    </pattern>
-  </defs>
-
-  <rect width="1200" height="630" fill="${SURFACE_DARK}"/>
-  <rect width="1200" height="630" fill="url(#ogGrid)"/>
-  <rect width="1200" height="630" fill="url(#ogGlow)"/>
-
-  <svg x="88" y="150" width="132" height="116" viewBox="${brand.MARK.viewBox}">${brand.markSvg('ogMark')}</svg>
-  <rect x="248" y="155" width="3" height="106" rx="1.5" fill="${brand.MUTED_LIGHT}" fill-opacity="0.32"/>
-  <g transform="translate(284 156) scale(${scale})">${brand.wordmarkSvg({ fill: brand.INK_LIGHT })}</g>
-  ${
-    copy.label
-      ? `<text x="${284 + wordWidth + 22}" y="222" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="5" fill="${brand.ACCENT}">${copy.label.toUpperCase()}</text>`
-      : ''
-  }
-  ${brand.straplineText({ x: 286, y: 260, size: 21, tracking: 2.4, fill: brand.MUTED_LIGHT, accent: brand.ACCENT })}
-
-  <text x="88" y="392" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="62" font-weight="800" fill="${brand.INK_LIGHT}">${copy.line1}</text>
-  <text x="88" y="466" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="62" font-weight="800" fill="url(#ogAccent)">${copy.line2}</text>
-
-  <text x="88" y="530" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="500" fill="${brand.MUTED_LIGHT}">${copy.services}</text>
-  <text x="88" y="572" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="500" fill="#968a82">${copy.footer}</text>
-
-  <rect x="0" y="618" width="1200" height="12" fill="url(#ogAccent)"/>
+  <defs><style>.h{font-size:${copy.size}px;font-weight:750;font-stretch:112%;letter-spacing:-0.8px}</style></defs>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <svg x="64" y="60" width="78" height="69" viewBox="${brand.MARK.viewBox}">${brand.markSvg('ogMark')}</svg>
+  <rect x="160" y="63" width="2" height="63" fill="#b9ccd2"/>
+  <g transform="translate(182 65) scale(0.42)">${brand.wordmarkSvg({ fill: '#0c2530' })}</g>
+  ${academy ? `<text x="${182 + brand.WORDMARK.width * 0.42 + 14}" y="105" ${font} font-size="36" font-weight="600" fill="#0c2530">Academy</text>` : ''}
+  <text x="182" y="128" ${font} font-size="17" font-weight="500" letter-spacing="0.8" fill="#47606a">Assess. Assure. Advance.</text>
+  <g ${font} fill="#0c2530">
+    ${copy.lines.map((l, i) => `<text class="h" x="62" y="${copy.top + Math.round(i * copy.size * 1.08)}">${l}</text>`).join('\n    ')}
+  </g>
+  <g ${font} font-size="31" fill="#47606a">
+    ${copy.about.map((l, i) => `<text x="64" y="${516 + i * 40}">${l}</text>`).join('\n    ')}
+  </g>
+  <path d="M790 0H1200V630H862L790 558Z" fill="${copy.panel}"/>
+  <svg x="872" y="166" width="246" height="218" viewBox="${brand.MARK.viewBox}"><path d="${brand.MARK.ring}" fill="none" stroke="${copy.mark}" stroke-width="15" stroke-linejoin="round"/><path d="${brand.MARK.inner}" fill="${copy.mark}"/></svg>
+  <text x="995" y="470" text-anchor="middle" ${font} font-size="31" font-weight="600" fill="${academy ? '#0c2530' : '#ffffff'}">${copy.site}</text>
 </svg>
 `;
 }
@@ -275,9 +262,11 @@ if (!chrome) {
   process.exit(0);
 }
 
-const fontUrl = 'file://' + path.join(ASSETS, 'fonts', 'inter-latin.woff2');
+const fontUrl = 'file://' + path.join(__dirname, '..', 'build', 'brand-fonts', 'inter-latin.woff2');
+const siteFontUrl = 'file://' + path.join(ASSETS, 'fonts', 'anek-latin.woff2');
 const page = (body, background) => `<!doctype html><html><head><style>
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:block;src:url('${fontUrl}') format('woff2');}
+@font-face{font-family:'Anek Latin';font-weight:100 800;font-stretch:75% 125%;font-display:block;src:url('${siteFontUrl}') format('woff2');}
 html,body{margin:0;padding:0;background:${background}}svg{display:block}
 </style></head><body>${body}</body></html>`;
 
@@ -289,7 +278,7 @@ shoot(chrome, page(brand.iconTile(192, 0, SURFACE_DARK), SURFACE_DARK),
 shoot(chrome, page(brand.iconTile(180, 0, SURFACE_DARK), SURFACE_DARK),
   path.join(ASSETS, 'apple-touch-icon.png'), 180, 180);
 writeFavicon(chrome);
-shoot(chrome, page(files['og-image.svg'], SURFACE_DARK),
+shoot(chrome, page(files['og-image.svg'], '#ffffff'),
   path.join(ASSETS, 'og-image.png'), 1200, 630);
-shoot(chrome, page(academyFiles['og-image.svg'], SURFACE_DARK),
+shoot(chrome, page(academyFiles['og-image.svg'], '#ffffff'),
   path.join(ACADEMY_ASSETS, 'og-image.png'), 1200, 630);

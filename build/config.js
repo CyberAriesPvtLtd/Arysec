@@ -33,7 +33,7 @@ const company = {
    * controls, e.g. 'https://www.linkedin.com/company/...'. Left empty until confirmed.
    */
   profiles: [],
-  /** Where the cookie banner links. Absolute on the academy, which has no copy of its own. */
+  /** Where the footer note about cookies links. Absolute on the academy, which has no copy of its own. */
   cookiePolicyHref: '/cookie-policy/',
 };
 
@@ -41,7 +41,7 @@ const company = {
 const brand = { sublabel: null };
 
 /** Alt text for the social card. */
-const ogImageAlt = 'Arysec Consultancy LLP — IT & Cybersecurity Services, Mumbai';
+const ogImageAlt = 'Arysec: security and compliance, ready before the auditor asks';
 
 /** Organisation-level JSON-LD, emitted on every page. */
 const organisation = {
@@ -89,22 +89,22 @@ const catalogue = {
 const serviceCategories = [
   {
     id: 'governance',
-    name: 'Governance & Advisory',
+    name: 'Governance & advisory',
     blurb: 'Senior security, privacy, and audit leadership delivered as a service.',
   },
   {
     id: 'audit',
-    name: 'Audit, Testing & Compliance',
+    name: 'Audit, testing & compliance',
     blurb: 'Security testing, audit preparation and certification support for the standards your clients expect.',
   },
   {
     id: 'security',
-    name: 'Cybersecurity Services',
+    name: 'Cybersecurity services',
     blurb: 'Practical defence across your network, cloud, data, and people.',
   },
   {
     id: 'it',
-    name: 'IT Services',
+    name: 'IT services',
     blurb: 'The everyday technology your business runs on, managed and secured.',
   },
 ];
@@ -114,21 +114,21 @@ const serviceCategories = [
  * services/<slug>.html. `icon` keys into build/lib/icons.js.
  */
 const services = [
-  { slug: 'vciso', icon: 'shield-check', category: 'Governance & Advisory', featured: true },
-  { slug: 'dpo', icon: 'user-lock', category: 'Governance & Advisory', featured: true },
-  { slug: 'internal-audit', icon: 'clipboard-check', category: 'Governance & Advisory', featured: true },
-  { slug: 'security-audit-compliance', icon: 'certificate', category: 'Audit, Testing & Compliance' },
-  { slug: 'iso-27001', icon: 'badge-check', category: 'Audit, Testing & Compliance' },
-  { slug: 'vapt', icon: 'bug', category: 'Audit, Testing & Compliance', featured: true },
-  { slug: 'cybersecurity-consulting', icon: 'shield-search', category: 'Cybersecurity Services' },
-  { slug: 'network-security', icon: 'network', category: 'Cybersecurity Services' },
-  { slug: 'cloud-security', icon: 'cloud', category: 'Cybersecurity Services' },
-  { slug: 'data-protection', icon: 'database-lock', category: 'Cybersecurity Services' },
-  { slug: 'incident-response', icon: 'siren', category: 'Cybersecurity Services', featured: true },
-  { slug: 'security-awareness-training', icon: 'users', category: 'Cybersecurity Services' },
-  { slug: 'managed-it', icon: 'monitor', category: 'IT Services', featured: true },
-  { slug: 'software-development', icon: 'code', category: 'IT Services' },
-  { slug: 'it-infrastructure', icon: 'server', category: 'IT Services' },
+  { slug: 'vciso', icon: 'shield-check', category: 'Governance & advisory', featured: true },
+  { slug: 'dpo', icon: 'user-lock', category: 'Governance & advisory', featured: true },
+  { slug: 'internal-audit', icon: 'clipboard-check', category: 'Governance & advisory', featured: true },
+  { slug: 'security-audit-compliance', icon: 'certificate', category: 'Audit, testing & compliance' },
+  { slug: 'iso-27001', icon: 'badge-check', category: 'Audit, testing & compliance' },
+  { slug: 'vapt', icon: 'bug', category: 'Audit, testing & compliance', featured: true },
+  { slug: 'cybersecurity-consulting', icon: 'shield-search', category: 'Cybersecurity services' },
+  { slug: 'network-security', icon: 'network', category: 'Cybersecurity services' },
+  { slug: 'cloud-security', icon: 'cloud', category: 'Cybersecurity services' },
+  { slug: 'data-protection', icon: 'database-lock', category: 'Cybersecurity services' },
+  { slug: 'incident-response', icon: 'siren', category: 'Cybersecurity services', featured: true },
+  { slug: 'security-awareness-training', icon: 'users', category: 'Cybersecurity services' },
+  { slug: 'managed-it', icon: 'monitor', category: 'IT services', featured: true },
+  { slug: 'software-development', icon: 'code', category: 'IT services' },
+  { slug: 'it-infrastructure', icon: 'server', category: 'IT services' },
 ];
 
 /** Insight articles, newest first. Slugs match build/data/content/article-<slug>.json. */
@@ -198,8 +198,8 @@ const nav = [
     label: 'Company',
     href: '/about/',
     children: [
-      { label: 'About Us', href: '/about/', desc: 'Who we are and how we work' },
-      { label: 'Case Studies', href: '/case-studies/', desc: 'How typical engagements run' },
+      { label: 'About us', href: '/about/', desc: 'Who we are and how we work' },
+      { label: 'Case studies', href: '/case-studies/', desc: 'How typical engagements run' },
       { label: 'Insights', href: '/insights/', desc: 'Articles from our practitioners' },
       { label: 'Resources', href: '/resources/', desc: 'Guides, checklists and FAQs' },
       { label: 'Careers', href: '/careers/', desc: 'Open roles and how we hire' },
@@ -211,7 +211,7 @@ const nav = [
 /** The primary call to action in the header. */
 /** Where every "Book a free consultation" button leads. */
 const bookingHref = '/book/';
-const navCta = { href: bookingHref, label: 'Get a Consultation' };
+const navCta = { href: bookingHref, label: 'Book a free consultation' };
 
 /** The separate training company's site. */
 const academyUrl = 'https://academy.arysec.in/';
@@ -223,19 +223,19 @@ const footerColumns = [
     links: [
       { label: 'vCISO as a Service', href: '/services/vciso/' },
       { label: 'DPO as a Service', href: '/services/dpo/' },
-      { label: 'Internal Audit', href: '/services/internal-audit/' },
+      { label: 'Internal audit', href: '/services/internal-audit/' },
       { label: 'VAPT', href: '/services/vapt/' },
       { label: 'ISO 27001', href: '/services/iso-27001/' },
-      { label: 'All Services', href: '/services/' },
+      { label: 'All services', href: '/services/' },
     ],
   },
   {
     heading: 'Company',
     links: [
-      { label: 'About Us', href: '/about/' },
+      { label: 'About us', href: '/about/' },
       { label: 'Solutions', href: '/solutions/' },
       { label: 'Industries', href: '/industries/' },
-      { label: 'Case Studies', href: '/case-studies/' },
+      { label: 'Case studies', href: '/case-studies/' },
       { label: 'Careers', href: '/careers/' },
     ],
   },
@@ -243,19 +243,19 @@ const footerColumns = [
     heading: 'Resources',
     links: [
       { label: 'Insights', href: '/insights/' },
-      { label: 'Guides & Checklists', href: '/resources/' },
+      { label: 'Guides & checklists', href: '/resources/' },
       { label: 'FAQs', href: '/resources/#faq' },
-      { label: 'Responsible Disclosure', href: '/responsible-disclosure/' },
+      { label: 'Responsible disclosure', href: '/responsible-disclosure/' },
       { label: 'Contact', href: '/contact/' },
     ],
   },
 ];
 
 const legalLinks = [
-  { label: 'Privacy Policy', href: '/privacy-policy/' },
-  { label: 'Terms of Service', href: '/terms-of-service/' },
-  { label: 'Cookie Policy', href: '/cookie-policy/' },
-  { label: 'Responsible Disclosure', href: '/responsible-disclosure/' },
+  { label: 'Privacy policy', href: '/privacy-policy/' },
+  { label: 'Terms of service', href: '/terms-of-service/' },
+  { label: 'Cookie policy', href: '/cookie-policy/' },
+  { label: 'Responsible disclosure', href: '/responsible-disclosure/' },
 ];
 
 /** Compliance frameworks shown on the solutions page and elsewhere. */

@@ -12,6 +12,7 @@ const register = {
   title: 'Readiness register',
   note: 'Sample data. A register like this shows everyone what is done and what is still open.',
   states: ['Open', 'Owner named', 'Evidence held'],
+  word: 'ready',
   rows: [
     'Access rights reviewed',
     'Backups restored and checked',

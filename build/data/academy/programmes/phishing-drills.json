@@ -2,14 +2,14 @@
   "slug": "phishing-drills",
   "name": "Phishing Simulation & Drills",
   "shortName": "Phishing Drills",
-  "category": "Workforce Awareness",
+  "category": "Workforce awareness",
   "format": "Managed simulation programme with quarterly campaigns",
   "duration": "Continuous, with a report after each campaign",
   "level": "Whole organisation, with targeted waves",
   "metaTitle": "Phishing Simulation & Drills for Organisations",
   "metaDescription": "Managed phishing simulation drills using pretexts drawn from live attacks on your sector. Baseline, targeted waves, teachable moments and board-ready reporting.",
   "cardSummary": "Realistic, safe phishing drills that measure both click rate and report rate, with a teachable moment instead of a telling-off.",
-  "heroHeadline": "Find Out How Your Staff Respond Before an Attacker Does",
+  "heroHeadline": "Find out how your staff respond before an attacker does",
   "heroSub": "We run controlled phishing drills using the pretexts your sector is actually seeing, then turn every click into a 30-second teaching moment. You get a measured baseline, a trend line, and a workforce that reports quickly instead of quietly deleting.",
   "definition": {
     "question": "What is a phishing simulation?",
@@ -30,7 +30,7 @@
     }
   ],
   "intro": {
-    "heading": "A Drill, Not a Trap",
+    "heading": "A drill, not a trap",
     "paragraphs": [
       "A phishing drill is a fire drill. Its purpose is to rehearse a response, find where the process breaks, and fix it before the real thing arrives. It is not there to catch people out, and a programme that produces a shame list will get you accurate numbers exactly once.",
       "We design each campaign around pretexts drawn from live attacks against organisations like yours: the payroll portal change during appraisal season, the courier delivery note in the run-up to a festival, the document share from a real supplier's compromised mailbox. Difficulty is chosen deliberately, and we tell you in advance what a realistic click rate looks like.",
@@ -38,7 +38,7 @@
     ]
   },
   "outcomes": {
-    "heading": "What Each Campaign Produces",
+    "heading": "What each campaign produces",
     "intro": "Every wave ends in a short report written for two audiences: the security owner who needs the detail, and the leadership team who need the trend in one page.",
     "items": [
       "Baseline and trend for click rate, credential submission and report rate",
@@ -51,67 +51,67 @@
     ]
   },
   "modules": {
-    "heading": "How the Programme Is Built",
+    "heading": "How the programme is built",
     "items": [
       {
-        "title": "Threat-Led Pretexts",
+        "title": "Threat-led pretexts",
         "description": "Lures are written from current campaigns against your sector and region, not a stock template library. Where you have had a real incident, we rebuild that scenario safely."
       },
       {
-        "title": "Graduated Difficulty",
+        "title": "Graduated difficulty",
         "description": "Early waves use recognisable lures to establish a floor. Later waves add lookalike domains, thread hijacking and internal-looking senders, so the trend measures growth rather than luck."
       },
       {
-        "title": "Teachable Moments",
+        "title": "Teachable moments",
         "description": "Clicking leads to a short page that replays the message and points out the three tells that gave it away. Thirty seconds at the moment of the mistake beats an hour of training in March."
       },
       {
-        "title": "Report-Button Testing",
+        "title": "Report-button testing",
         "description": "We test the reporting path end to end: does the button exist, where does the message land, who reads it, and how long before someone responds to the person who reported it."
       },
       {
-        "title": "Targeted Waves",
+        "title": "Targeted waves",
         "description": "Finance, executives and anyone able to move money or change bank details receive tailored scenarios, because that is what a real attacker will do."
       },
       {
-        "title": "Safe by Design",
+        "title": "Safe by design",
         "description": "No credentials are captured, no attachments execute anything, results are handled as personal data under a defined retention period, and individual results are never shared as a league table."
       }
     ]
   },
   "delivery": [
     {
-      "title": "Agree the Rules",
+      "title": "Agree the rules",
       "description": "Scope, exclusions, escalation contacts, what happens if a drill collides with a real incident, and a written no-blame commitment endorsed by leadership before anything is sent."
     },
     {
-      "title": "Baseline Wave",
+      "title": "Baseline wave",
       "description": "An unannounced campaign at moderate difficulty gives an honest starting point. Announcing it first produces a flattering number that tells you nothing."
     },
     {
-      "title": "Train and Reinforce",
+      "title": "Train and reinforce",
       "description": "Results feed straight into the awareness sessions, so the training answers questions people have just discovered they had."
     },
     {
-      "title": "Repeat and Report",
+      "title": "Repeat and report",
       "description": "Quarterly waves with rotating pretexts, a report after each, and a rolling twelve-month view for the board or audit committee."
     }
   ],
   "benefits": [
     {
-      "title": "Detection You Can Measure",
+      "title": "Detection you can measure",
       "description": "Time to first report is the one metric that predicts how a real phishing incident will go. Most organisations have never measured it."
     },
     {
-      "title": "Training Aimed Where It Is Needed",
+      "title": "Training aimed where it is needed",
       "description": "Results show which teams and which pretexts are the actual problem, so the next session is spent on the real gap rather than on general advice."
     },
     {
-      "title": "Evidence Enterprise Buyers Ask For",
+      "title": "Evidence enterprise buyers ask for",
       "description": "Security questionnaires increasingly ask whether you run simulated phishing and what your rates are. A twelve-month trend answers it in one line."
     },
     {
-      "title": "A Rehearsed Response",
+      "title": "A rehearsed response",
       "description": "By the time a real attack arrives, staff have used the reporting route and the security team has practised handling reports."
     }
   ],

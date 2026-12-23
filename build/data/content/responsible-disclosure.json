@@ -1,11 +1,11 @@
 {
-  "title": "Responsible Disclosure Policy",
+  "title": "Responsible disclosure policy",
   "metaTitle": "Responsible Disclosure Policy for Security Researchers",
   "metaDescription": "How to report a security vulnerability in an Arysec system: scope, what to include, the timelines we commit to, safe harbour and coordinated disclosure.",
   "intro": "This policy sets out how to report a security vulnerability you have found in an Arysec system. It covers what is in scope and what is not, how to reach our security team, the timelines we commit to, the safe harbour we offer good-faith researchers, and how we coordinate disclosure.",
   "sections": [
     {
-      "heading": "Our Commitment to Researchers",
+      "heading": "Our commitment to researchers",
       "paragraphs": [
         "Arysec Consultancy LLP is an information security firm. We spend our working days finding weaknesses in other organisations' systems, and we would be poor practitioners if we pretended our own were flawless. Software has defects, configurations drift, and dependencies age. When someone outside the company finds one of ours and takes the trouble to tell us, that is a service, and we treat it as one.",
         "This policy is our side of that exchange. It tells you what you may test, how to reach a person who will actually read your report, how quickly we will respond, and what protection you have if you follow the rules set out here. We would rather publish clear boundaries than rely on goodwill and hope that both sides guess the same ones.",
@@ -13,7 +13,7 @@
       ]
     },
     {
-      "heading": "Systems Covered by This Policy",
+      "heading": "Systems covered by this policy",
       "paragraphs": [
         "This policy applies to systems that Arysec Consultancy LLP owns or operates. In practice that means our website at www.arysec.in, the email systems for that domain, and any internet-facing service we run for our own business that clearly identifies itself as ours. academy.arysec.in is run by Arysec Academy LLP, a separate company. You can report a problem on that site to the same address, but please write to us before you test it.",
         "Our public site is a marketing and information site. It describes what we do, hosts a small number of enquiry forms, and runs no customer accounts, logged-in areas or payment flows. Weaknesses there tend to be configuration issues, ageing dependencies, or flaws in how form submissions are handled and stored. Those are exactly the reports we want.",
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "heading": "What Is Never in Scope",
+      "heading": "What is never in scope",
       "paragraphs": [
         "Some exclusions here are absolute rather than a matter of preference. The most important one concerns our clients.",
         "Client systems and client data are never in scope. When we test a client environment we do so under a signed contract and a specific rules-of-engagement document, and that authorisation comes from the client, not from us. No permission we could give you would be valid there. If your research touches a client system, you are acting without authorisation from the party that owns it, and this policy offers you nothing at all.",
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "heading": "How to Report a Vulnerability",
+      "heading": "How to report a vulnerability",
       "paragraphs": [
         "Send your report to security@arysec.in. That address reaches our security team, and it is the channel we monitor for vulnerability reports. Please do not use social media, our general contact form, a sales enquiry or an individual's personal address, because a report that arrives in the wrong place can sit unread while the weakness stays open.",
         "Write in English, keep the subject line specific enough to convey the nature of the issue, and put the detail in the body of the message or in an attachment. If you would prefer to encrypt the report, say so in your first message and we will agree a secure channel with you before you send anything sensitive.",
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "heading": "What to Include in a Report",
+      "heading": "What to include in a report",
       "paragraphs": [
         "Proof of concept code is welcome. Keep it minimal and non-destructive, and do not include data belonging to anyone else, even as an illustration. If you believe the only way to demonstrate the problem is to show us data that is not yours, stop and describe what you found instead. We will take your word for it and reproduce it ourselves under controlled conditions.",
         "A good report lets an engineer reproduce the issue without guessing. The more of the following you can give us, the faster it moves through triage."
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "heading": "Our Acknowledgement and Triage Commitments",
+      "heading": "Our acknowledgement and triage commitments",
       "paragraphs": [
         "Timelines matter to a researcher, and silence is the most common complaint made about disclosure programmes. We state ours as commitments rather than intentions, counted in business days at our Mumbai office.",
         "We triage by severity and by real exposure rather than by score alone. A moderate weakness that is trivially reachable from the internet will usually be fixed ahead of a theoretically severe one that depends on conditions we do not have. Where our assessment differs from yours, we will explain the reasoning instead of quietly closing the report.",
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "heading": "Safe Harbour for Good-Faith Research",
+      "heading": "Safe harbour for good-faith research",
       "paragraphs": [
         "If you follow this policy, we will treat your research as authorised conduct and as a contribution to our security rather than as an attack on it. That undertaking is specific, and we would rather write it down than leave you to infer it.",
         "For research that stays within scope and within the rules below, we will not bring a civil claim against you arising from it, we will not make a complaint under the Information Technology Act, 2000 or a comparable law in another jurisdiction, and we will not pursue you for breach of our website terms of use. Should a third party bring an action against you arising from research we authorised under this policy, we will make our authorisation clear to that party and, where appropriate, to a court.",
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "heading": "What Good-Faith Testing Looks Like",
+      "heading": "What good-faith testing looks like",
       "paragraphs": [
         "Good faith is easier to demonstrate than to define. We consider testing to be in good faith when it is proportionate, minimal, and aimed at establishing that a weakness exists rather than at finding out how far it can be taken.",
         "Stop as soon as you have established that a weakness exists. The moment a proof of concept works, you have what you need and so do we. Continuing in order to see how much access is available turns research into intrusion, and it is the single most common way a well-intentioned researcher loses the protection of this policy. Within scope, you may do the following:"
@@ -107,7 +107,7 @@
       ]
     },
     {
-      "heading": "Testing That Is Never Permitted",
+      "heading": "Testing that is never permitted",
       "paragraphs": [
         "The activities in this section are prohibited under this policy without exception, whether or not the asset is otherwise in scope. Carrying out any of them places you outside the safe harbour, and we will then treat the activity on its own merits.",
         "If you access data belonging to another person by accident, which does happen, stop immediately. Do not save it, share it or work with it further. Tell us in your report exactly what you saw and how you came to see it, and delete every copy once we confirm we have what we need. Handled that way, an accidental exposure costs you nothing. Concealing one costs you the safe harbour. The prohibited activities are these:"
@@ -127,7 +127,7 @@
       ]
     },
     {
-      "heading": "Reports We Are Unlikely to Action",
+      "heading": "Reports we are unlikely to action",
       "paragraphs": [
         "Some findings arrive often and rarely reflect a real risk to us or to anyone using our systems. We will still read and answer a report of this kind, but it will usually be closed as informational or as an accepted risk. Saying so in advance seems fairer than taking your time and then declining.",
         "None of this is a reason to stay quiet if you think we have judged it wrongly. Where you can show a chain that turns one of these into something genuinely exploitable, the chain itself is the finding, and we want to hear about it. The reports we usually close without action are these:"
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "heading": "Coordinated Disclosure and Public Discussion",
+      "heading": "Coordinated disclosure and public discussion",
       "paragraphs": [
         "We work to coordinated disclosure. That means we ask you not to publish, present or otherwise discuss a finding publicly until we have had the opportunity to fix it and have agreed timing with you. Until then, please keep the detail between you and us.",
         "Our default window is ninety days from the date we acknowledge your report. We aim to fix well inside that, and where a fix lands early we are glad to agree publication as soon as it is deployed and verified. Where the issue is complex, or where remediation depends on a third party, we may ask you for more time and we will explain exactly why.",
@@ -155,7 +155,7 @@
       ]
     },
     {
-      "heading": "Recognition and Our Position on Paid Bounties",
+      "heading": "Recognition and our position on paid bounties",
       "paragraphs": [
         "We do not currently operate a paid bug bounty programme, and we have no interest in implying otherwise. There is no reward pool, no severity payout table and no promise of money for a valid report. If that position changes, we will say so on this page.",
         "What we do offer is recognition and a straight answer. With your consent, we will credit you by the name or handle you choose in whatever we publish about the fix, and we will agree the wording with you before it goes out. Preferring to stay anonymous is equally fine, and it makes no difference to how your report is handled.",
@@ -164,7 +164,7 @@
       ]
     },
     {
-      "heading": "Legal Position, Contact and Changes to This Policy",
+      "heading": "Legal position, contact and changes to this policy",
       "paragraphs": [
         "Nothing in this policy limits an obligation that either of us may have under applicable law, including reporting duties attaching to certain categories of incident. The legal position is described here in general terms only and is not legal advice. If your research or your report raises a question about your own position, confirm it with your own adviser.",
         "Where this policy and our website terms of use appear to conflict on the subject of security testing, this policy governs research conducted within its scope and in line with its rules, and the terms of use apply as written to everything outside that. This policy is governed by the laws of India, and the courts at Mumbai, Maharashtra have jurisdiction over any dispute arising from it.",

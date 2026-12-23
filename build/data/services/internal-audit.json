@@ -2,11 +2,11 @@
   "slug": "internal-audit",
   "name": "Internal Audit & Assurance",
   "shortName": "Internal Audit",
-  "category": "Governance & Advisory",
+  "category": "Governance & advisory",
   "metaTitle": "Internal Audit & Assurance: Outsourced or Co-Sourced",
   "metaDescription": "Arysec runs internal audit outsourced or co-sourced: a risk-based annual plan, ITGC and process control testing, findings tracked to verified closure.",
   "cardSummary": "Testing of the controls your management relies on, by people who did not build them. Planned against risk, reported to your audit committee and followed up to closure.",
-  "heroHeadline": "Assurance Your Audit Committee Can Rely On",
+  "heroHeadline": "Assurance your audit committee can rely on",
   "heroSub": "We run or supplement your internal audit function: a risk-based plan agreed with your audit committee, controls tested against evidence rather than assertions, and every finding tracked to a documented closure.",
   "definition": {
     "question": "What is an outsourced internal audit?",
@@ -14,7 +14,7 @@
   },
   "highlights": [
     {
-      "value": "Risk-Based",
+      "value": "Risk-based",
       "label": "Annual audit plan"
     },
     {
@@ -27,7 +27,7 @@
     }
   ],
   "intro": {
-    "heading": "What Internal Audit Actually Owes You",
+    "heading": "What internal audit actually owes you",
     "paragraphs": [
       "Internal audit sits in a different place from the two things it is most often confused with. The statutory audit is bounded by company law and speaks to shareholders. A penetration test asks whether a particular system can be broken into on a particular day. Internal audit answers a broader question for your board: are the controls management says exist actually designed correctly and operating over a period, across finance, operations, technology and compliance.",
       "We provide that function on an outsourced basis, where we are your internal audit team, or co-sourced, where we work alongside your in-house auditors and bring the technology and analytics skills that are hardest to recruit. Either way, we do not audit controls that Arysec designed, set up or ran. If your plan includes any, we tell your audit committee so another firm can cover them. The plan follows risk rather than habit. The annual plan is built from your risk register, your regulatory obligations, prior findings and the places where the organisation has recently changed — a new ERP, an acquisition, a move to cloud hosting, a large outsourcing arrangement.",
@@ -35,36 +35,36 @@
     ]
   },
   "capabilities": {
-    "heading": "What the Function Covers",
+    "heading": "What the function covers",
     "items": [
       {
-        "title": "Risk-Based Annual Plan",
+        "title": "Risk-based annual plan",
         "description": "We map your audit universe, score each entity by inherent risk and control maturity, and agree a plan the audit committee approves, with capacity reserved for management requests and unplanned reviews."
       },
       {
-        "title": "ITGC Testing",
+        "title": "ITGC testing",
         "description": "Access, change and operations controls get tested across your ERP, operating systems and databases: joiner and leaver processing, privileged accounts, segregation of duties conflicts, change approval and migration, job scheduling, and backup restoration."
       },
       {
-        "title": "Information Security Controls",
+        "title": "Information security controls",
         "description": "Security controls are assessed against ISO/IEC 27001:2022 Annex A or NIST CSF 2.0: identity and access management, logging and monitoring, vulnerability management, cloud configuration, third-party assurance and incident handling."
       },
       {
-        "title": "Business Process Reviews",
+        "title": "Business process reviews",
         "description": "Procure to pay, order to cash, payroll and inventory are walked end to end. We test authorisation limits, three-way matching, master data changes and manual journals, then report control gaps alongside process inefficiency."
       },
       {
-        "title": "Data Analytics Testing",
+        "title": "Data analytics testing",
         "description": "Where the data supports it we test whole populations rather than samples: duplicate payments, vendor and employee bank account matches, journals posted outside working hours, and access combinations that breach segregation rules."
       },
       {
-        "title": "Findings and Follow-Up",
+        "title": "Findings and follow-up",
         "description": "Each issue is written with root cause, risk rating and a management action agreed with a named owner and a date. Follow-up testing verifies the fix before anything is marked closed."
       }
     ]
   },
   "deliverables": {
-    "heading": "Reports, Papers and Registers",
+    "heading": "Reports, papers and registers",
     "intro": "Every review produces a clear documented trail for your audit committee, your statutory auditor and your regulator.",
     "items": [
       "Internal audit charter and approved annual audit plan",
@@ -97,19 +97,19 @@
   ],
   "benefits": [
     {
-      "title": "A Smoother External Audit",
+      "title": "A smoother external audit",
       "description": "Statutory auditors can consider internal audit work when it meets the standards for objectivity and evidence quality. Well-documented testing can reduce duplicated requests on your finance and IT teams."
     },
     {
-      "title": "Findings That Actually Close",
+      "title": "Findings that actually close",
       "description": "Each issue carries a root cause, an owner and a date. We close it only on evidence we have retested, not on a status update."
     },
     {
-      "title": "Specialist Skills On Demand",
+      "title": "Specialist skills on demand",
       "description": "Cloud, ERP, application security and data analytics testing come from practitioners who do this work continuously, rather than from staff who touch it for two weeks a year."
     },
     {
-      "title": "Board-Level Visibility",
+      "title": "Board-level visibility",
       "description": "Directors see the same picture every quarter: what was planned, what was tested, what was found, what is overdue and which risks remain open with management's rationale."
     }
   ],

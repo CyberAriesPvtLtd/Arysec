@@ -2,14 +2,14 @@
   "slug": "incident-response-tabletop",
   "name": "Incident Response Tabletop Exercises",
   "shortName": "IR Tabletop",
-  "category": "Leadership & Response",
+  "category": "Leadership & response",
   "format": "Facilitated exercise, on-site or online",
   "duration": "Half day per scenario",
   "level": "Response team, leadership and communications together",
   "metaTitle": "Incident Response Tabletop Exercises",
   "metaDescription": "Facilitated cybersecurity tabletop exercises: ransomware, business email compromise and data breach scenarios run against your own plan, with a findings report.",
   "cardSummary": "Run your incident response plan against a realistic scenario and find out where it breaks while it is still a rehearsal.",
-  "heroHeadline": "Discover the Gaps in the Plan Before the Plan Matters",
+  "heroHeadline": "Discover the gaps in the plan before the plan matters",
   "heroSub": "A half-day facilitated exercise against your own plan and your own systems. Timed injects, real decision points, and an honest findings report on what worked, what stalled and who nobody could reach at nine on a Saturday night.",
   "definition": {
     "question": "What is an incident response tabletop exercise?",
@@ -30,7 +30,7 @@
     }
   ],
   "intro": {
-    "heading": "Plans Fail on Decisions, Not on Documents",
+    "heading": "Plans fail on decisions, not on documents",
     "paragraphs": [
       "Almost every organisation has an incident response plan. Very few have found out what happens when the person named in it is on leave, when the contact list lives on the file server that is now encrypted, or when legal and communications disagree about what to tell customers while the clock is running.",
       "A tabletop exercise puts your actual team in a room with a scenario that unfolds over time. Injects arrive on a schedule — a journalist calls, the backup restore fails, a regulator's deadline appears — and the group has to decide, out loud, with the information they actually have.",
@@ -38,7 +38,7 @@
     ]
   },
   "outcomes": {
-    "heading": "What the Exercise Produces",
+    "heading": "What the exercise produces",
     "intro": "Everything is written down as it happens, so the report reflects what the room actually did rather than what people remember doing.",
     "items": [
       "A timeline of decisions, delays and the points where the plan stalled",
@@ -51,67 +51,67 @@
     ]
   },
   "modules": {
-    "heading": "Scenarios We Run",
+    "heading": "Scenarios we run",
     "items": [
       {
-        "title": "Ransomware With Exfiltration",
+        "title": "Ransomware with exfiltration",
         "description": "Encryption across file servers and a backup estate, plus a double-extortion demand. Isolation, restore decisions, the ransom conversation, regulator notification and customer messaging."
       },
       {
-        "title": "Business Email Compromise",
+        "title": "Business email compromise",
         "description": "A finance mailbox is compromised and a supplier payment has already left. Recovery, forensics, insurer and bank contact, and the awkward call to the supplier."
       },
       {
-        "title": "Data Breach and DPDP Intimation",
+        "title": "Data breach and DPDP intimation",
         "description": "Personal data confirmed exposed. Assessment, the intimation clock, what the notice must contain, and coordinating legal, communications and support under a deadline."
       },
       {
-        "title": "Cloud Account Compromise",
+        "title": "Cloud account compromise",
         "description": "A privileged identity is abused in your cloud estate. Containment without destroying evidence, blast radius assessment, and rebuilding trust in the environment."
       },
       {
-        "title": "Third-Party and Supply Chain",
+        "title": "Third-party and supply chain",
         "description": "A supplier is breached and your data is in scope. Contractual levers, what you can and cannot compel, and communicating about an incident you do not control."
       },
       {
-        "title": "Insider Data Removal",
+        "title": "Insider data removal",
         "description": "A departing employee takes customer data. Evidence handling, HR and legal coordination, and the difference between a technical response and an employment process."
       }
     ]
   },
   "delivery": [
     {
-      "title": "Read the Plan",
+      "title": "Read the plan",
       "description": "We read your incident response plan, contact tree and any prior incident reports before designing the scenario, so the injects hit the assumptions you have actually made."
     },
     {
-      "title": "Design the Scenario",
+      "title": "Design the scenario",
       "description": "Injects are built around your systems, suppliers and regulatory position. A generic scenario produces generic findings that nobody acts on."
     },
     {
-      "title": "Run the Exercise",
+      "title": "Run the exercise",
       "description": "Half a day, facilitated, with a scribe recording decisions and timings. Leadership, technical responders, legal and communications all in the same room."
     },
     {
-      "title": "Report and Retest",
+      "title": "Report and retest",
       "description": "A findings report inside a week, then a shorter follow-up exercise later in the year that specifically retests what was supposed to have been fixed."
     }
   ],
   "benefits": [
     {
-      "title": "A Faster First Hour",
+      "title": "A faster first hour",
       "description": "The first hour sets the cost of the whole incident. Rehearsing it converts hesitation into a sequence people have already been through once."
     },
     {
-      "title": "Decisions Made in Advance",
+      "title": "Decisions made in advance",
       "description": "Whether you would ever pay, who can authorise emergency spend, and when customers get told are all much better decided on a Tuesday afternoon than at midnight."
     },
     {
-      "title": "Insurer and Board Assurance",
+      "title": "Insurer and board assurance",
       "description": "Cyber insurers increasingly ask whether the plan has been exercised and when. A dated report with tracked findings is a straight answer."
     },
     {
-      "title": "Cross-Team Familiarity",
+      "title": "Cross-team familiarity",
       "description": "Much of the delay in real incidents comes from people who have never worked together. The exercise is often the first time they meet."
     }
   ],

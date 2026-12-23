@@ -1,19 +1,19 @@
 {
-  "title": "Cookie Policy",
+  "title": "Cookie policy",
   "metaTitle": "Cookie Policy: What We Set and How to Control It",
   "metaDescription": "What the Arysec website stores in your browser, how our cookieless visitor count works, what we do not use, and how to clear stored data in your own browser.",
   "intro": "This policy explains how the Arysec website uses cookies and similar storage technologies. It sets out the categories we rely on, what each one does, how long they stay on your device, what we deliberately do not do, and how you can clear it at any time.",
   "sections": [
     {
-      "heading": "What This Policy Covers",
+      "heading": "What this policy covers",
       "paragraphs": [
-        "This policy covers www.arysec.in, run by Arysec Consultancy LLP, and academy.arysec.in, run by Arysec Academy LLP, a separate company. It explains the small amount of information these websites store on, or read from, the device you are browsing with, and the notice you see when you first arrive.",
+        "This policy covers www.arysec.in, run by Arysec Consultancy LLP, and academy.arysec.in, run by Arysec Academy LLP, a separate company. It explains what these websites store on, or read from, the device you are browsing with. The short answer is that our own pages store nothing.",
         "Our site is largely a static marketing site. It publishes information about our services, hosts a handful of forms, and runs no accounts, baskets or logged-in areas. A site of that shape needs very little storage, and this policy describes what it actually uses rather than every technology a cookie policy could theoretically mention.",
         "Read this alongside our Privacy Policy, which covers personal data more broadly, including form submissions, server logs and the rights you can exercise over your own data. Where the two overlap, the Privacy Policy governs how we treat the underlying personal data, and this policy governs the storage mechanism itself."
       ]
     },
     {
-      "heading": "What Cookies and Similar Technologies Are",
+      "heading": "What cookies and similar technologies are",
       "paragraphs": [
         "A cookie is a small text file that a website asks your browser to store, and that your browser sends back on later requests to the same site. Cookies exist because the web is otherwise stateless: without them a site cannot tell that two page requests came from the same visitor, so it cannot remember a preference you set a moment earlier.",
         "Similar technologies do comparable jobs by other means. Local storage and session storage hold small values inside the browser without attaching them to every request. Pixels, sometimes called web beacons, are tiny images or scripts whose loading records that a page or message was opened. Fingerprinting methods infer a device from the combination of its settings rather than storing anything at all.",
@@ -21,18 +21,18 @@
       ]
     },
     {
-      "heading": "The Categories We Use",
+      "heading": "The categories we use",
       "paragraphs": [
-        "We use one kind of storage: strictly necessary. The notice on our site does not ask you to choose, because there is nothing optional to accept or refuse.",
+        "Our own pages store nothing in your browser. The only storage that can happen is strictly necessary: a security cookie from one of the two companies that host and protect this site.",
         "We also count visits. The counting tool is supplied by our hosting provider and runs from our own web address. It sets no cookie and stores nothing on your device. Each visit is counted using a code worked out from the request itself, which is discarded after 24 hours. We do not combine it with the messages you send us. It runs on every visit."
       ],
       "list": [
-        "Strictly necessary: one item in your browser's local storage, named arysec.cookieNotice, that records you have closed the notice. Cloudflare, the service that protects this site, or our hosting provider may also set a security cookie when it has to tell a real visitor from an attack.",
+        "Strictly necessary: Cloudflare, the service that protects this site, or our hosting provider, Vercel, may set a security cookie when it has to tell a real visitor from an attack.",
         "Analytics and performance: optional storage that would let us recognise a returning device over time. We do not currently set anything in this category. Our visitor measurement does not need it, and if we ever adopt a tool that does, we will ask before it is set."
       ]
     },
     {
-      "heading": "What We Do Not Use",
+      "heading": "What we do not use",
       "paragraphs": [
         "We do not set advertising cookies. There are no ad network tags on this site, no remarketing or retargeting pixels, no conversion trackers placed on our behalf by an advertising platform, and nothing that follows you across other websites so that our name can be shown to you again.",
         "The information our measurement produces is read in aggregate to improve what we publish, and for nothing else. It is not sold, rented or shared with data brokers or advertising exchanges, we do not build profiles of individual visitors, and it carries nothing that would let us reconstruct one person's path across other websites.",
@@ -41,31 +41,31 @@
       ]
     },
     {
-      "heading": "First-Party and Third-Party Cookies",
+      "heading": "First-party and third-party cookies",
       "paragraphs": [
         "A first-party cookie is set by the site you are visiting. A third-party cookie is set by another organisation whose code runs inside the page, such as an analytics provider, an embedded video player or a map. The distinction matters because a third party can, in principle, observe activity across every site that includes its code.",
-        "The only item our site stores is first-party. The only outside code in our pages is the visit counter supplied by our hosting provider, Vercel, and a small script from Cloudflare that makes our email address readable. Both store nothing on your device. Vercel or Cloudflare may set a security cookie when it has to block an attack.",
+        "Our site sets no cookie of its own. The only outside code in our pages is the visit counter supplied by our hosting provider, Vercel, and a small script from Cloudflare that makes our email address readable. Both store nothing on your device. Vercel or Cloudflare may set a security cookie when it has to block an attack.",
         "We do not embed videos, maps or other outside content on this site."
       ]
     },
     {
-      "heading": "How Long Cookies Stay on Your Device",
+      "heading": "How long cookies stay on your device",
       "paragraphs": [
         "Cookies fall into two groups by lifetime. Session cookies exist only while your browser is open and vanish when you close it. Persistent cookies carry an expiry date and survive until that date passes or until you delete them yourself.",
-        "The note that you closed the notice is kept in your browser's local storage. It has no expiry date and stays until you clear this site's stored data. A security cookie, if one is set, expires by itself within a year at most.",
+        "Our own pages leave nothing behind, so there is nothing of ours to expire. A security cookie, if one is set, expires by itself within a year at most.",
         "Rather than print a table of durations that would drift out of date, we suggest you check directly. Every modern browser has a storage inspector that lists the name, origin and exact expiry of every cookie currently set for a site. That view is always accurate, and it covers anything a page has stored, not only what we anticipated when writing this."
       ]
     },
     {
-      "heading": "The Notice on Our Site, and What It Governs",
+      "heading": "Why there is no cookie notice",
       "paragraphs": [
-        "A notice appears when you first visit, explaining what the site stores and pointing here. Dismissing it records that you have seen it, and that record is the storage the notice is describing. There is no optional category to accept or decline at present, so we do not present a choice that would decide nothing.",
-        "That record is saved in your browser, so clearing this site's stored data through your browser settings removes it, and the notice appears again on your next visit. If you would rather not work out what to clear, write to info@arysec.in and we will tell you exactly.",
-        "Strictly necessary storage is not offered as a toggle, because it only records that you closed the notice, or helps block an attack, and consent is not required for it. That is not a way of smuggling anything past you: the category holds the record of the notice and the protection sitting in front of the site, and nothing that describes you. Our visitor measurement sits outside these categories entirely, because it places nothing on your device; it is described in the section above, and you can stop it at the browser level as set out below."
+        "We do not show a cookie notice, because there is nothing for you to accept or refuse. A notice that asks a question with only one answer would waste your time.",
+        "Earlier versions of this site showed a notice and saved one item in your browser, named arysec.cookieNotice, to remember that you had closed it. We no longer read or write that item. If you visited before, it may still be in your browser. It holds nothing about you, and clearing this site's stored data removes it.",
+        "A security cookie is not offered as a choice, because it helps block an attack and consent is not required for it. Our visitor measurement places nothing on your device. It is described in the section above, and you can stop it in your browser as set out below."
       ]
     },
     {
-      "heading": "Managing Cookies in Your Browser",
+      "heading": "Managing cookies in your browser",
       "paragraphs": [
         "Your browser is the stronger control, because it applies to every site rather than only to ours. All major browsers let you view stored cookies, delete them individually or in bulk, block third-party cookies, block all cookies for a chosen site, and clear everything automatically when you close the window.",
         "Private or incognito windows discard cookies when the window closes, which is a quick way to browse without leaving anything behind, though storage still operates while the window is open. Menu names move between versions, so treat the pointers below as a direction rather than as exact steps:"
@@ -79,18 +79,18 @@
       ]
     },
     {
-      "heading": "What Happens If You Turn Storage Off",
+      "heading": "What happens if you turn storage off",
       "paragraphs": [
-        "None of our content sits behind a consent wall. Dismissing or ignoring the notice still gives you the whole site, at the same speed and with the same material.",
-        "Switching storage off does have consequences, and they are worth stating rather than implying:"
+        "None of our content sits behind a consent wall. You get the whole site whether or not your browser allows storage.",
+        "Here is what changes if you turn things off:"
       ],
       "list": [
-        "If you block storage for this site, the cookie notice will appear on every visit because we cannot record that you closed it. Pages and forms will still work.",
+        "If you block storage for this site, pages and forms still work. If a security check is running because of an attack, it may ask you to prove you are a person more often.",
         "Blocking our visitor measurement, which you can do with a browser setting or extension, has no effect on you at all. Every page behaves exactly as it otherwise would. The cost falls on us: we see less about which material is useful, and we decide what to publish next with less information to go on."
       ]
     },
     {
-      "heading": "Do Not Track and Similar Browser Signals",
+      "heading": "Do Not Track and similar browser signals",
       "paragraphs": [
         "Do Not Track is a header a browser can send to say that the person using it does not wish to be tracked. It was never finished as a standard, and no common agreement exists on what a site must do when it receives one, so most sites ignore it and several browsers have removed the setting.",
         "Our position is simple. We do not carry out the cross-site tracking that Do Not Track was designed to stop, so on our site the signal asks us to stop something we were not doing. Our visitor measurement counts visits from a value derived from the request and discards it after twenty-four hours; it cannot follow you to another site, because there is nothing persistent to follow you with.",
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "heading": "Questions and Changes to This Policy",
+      "heading": "Questions and changes to this policy",
       "paragraphs": [
         "We review this policy when the site changes, when we adopt or drop a service that sets storage, and when the law that applies to us moves. The version published on this page is always the current one.",
         "Small corrections take effect as soon as they appear here. If we ever want to use optional storage, we will ask for your consent before it is set. Notice of a material change is given on the website, and we would rather over-explain such a change than let it pass quietly.",

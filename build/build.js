@@ -216,16 +216,15 @@ function loadAcademyData() {
  * and the files themselves can be cached indefinitely.
  */
 const FINGERPRINTED = [
-  { dir: 'css', file: 'styles.css', key: 'css' },
-  { dir: 'js', file: 'main.js', key: 'js' },
-  { dir: 'css', file: 'site.css', key: 'siteCss' },
-  { dir: 'js', file: 'site.js', key: 'siteJs' },
+  { dir: 'css', file: 'site.css', key: 'css' },
+  { dir: 'js', file: 'site.js', key: 'js' },
+  { dir: 'css', file: 'onboarding.css', key: 'onboardingCss' },
   { dir: 'js', file: 'onboarding.js', key: 'onboardingJs' },
   { dir: 'js', file: 'book.js', key: 'bookJs' },
 ];
 
-/** Files the academy site does not use: the HR form's script, and the new design for now. */
-const MAIN_ONLY = ['onboarding.js', 'book.js', 'site.css', 'site.js', 'anek-latin.woff2', 'ANEK-LICENSE.txt'];
+/** Files the academy site does not use: the HR form and the booking page. */
+const MAIN_ONLY = ['onboarding.js', 'onboarding.css', 'book.js'];
 
 function fingerprintAssets() {
   const assets = {};
@@ -361,8 +360,8 @@ function writeManifest(root, siteConfig) {
         description: siteConfig.organisation.description,
         start_url: '/',
         display: 'standalone',
-        background_color: '#12100e',
-        theme_color: '#b7410e',
+        background_color: '#ffffff',
+        theme_color: '#ffffff',
         icons: [
           { src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: '/assets/logo-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

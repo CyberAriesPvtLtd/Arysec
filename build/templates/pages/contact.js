@@ -1,19 +1,9 @@
 'use strict';
 
-const { esc, each } = require('../../lib/html');
-const { icon } = require('../../lib/icons');
+const { esc } = require('../../lib/html');
+const P = require('../parts');
 const C = require('../components');
 const schema = require('../../lib/schema');
-
-/** Shared markup for the honeypot + timing anti-spam fields every form carries. */
-function antiSpamFields() {
-  return `
-              <div class="hp-field" aria-hidden="true">
-                <label for="website">Website (leave this field empty)</label>
-                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-              </div>
-              <input type="hidden" name="formLoadedAt" value="">`;
-}
 
 module.exports = function contactPage(ctx) {
   const company = ctx.config.company;
@@ -22,115 +12,66 @@ module.exports = function contactPage(ctx) {
     { label: 'Contact', href: '/contact/' },
   ];
 
-  const serviceOptions = ctx.config.services
-    .map((s) => `<option value="${esc(ctx.services[s.slug].name)}">${esc(ctx.services[s.slug].name)}</option>`)
-    .join('\n                  ');
+  const enquiry = P.form({
+    id: 'contactForm',
+    endpoint: '/api/contact',
+    success: 'Thank you. We have received your enquiry and aim to reply within one business day.',
+    label: 'Send an enquiry',
+    submit: 'Send enquiry',
+    fields: [
+      P.field('name', 'Your name', P.NAME),
+      P.field('email', 'Work email', P.EMAIL),
+      P.field('company', 'Organisation', P.COMPANY),
+      P.field('phone', 'Phone number', P.PHONE),
+      P.field('service', 'What is it about?', {
+        optional: true,
+        wide: true,
+        options: ctx.config.services.map((s) => ctx.services[s.slug].name).concat('Other / Not sure yet'),
+      }),
+      P.field('message', 'How can we help?', {
+        wide: true,
+        rows: 6,
+        attrs: 'minlength="10" maxlength="4000"',
+        hint: 'What you need, what you have in place, and any deadline. Please leave out passwords and other confidential details.',
+      }),
+      P.consent(
+        'consent',
+        `${esc(company.name)} may store and use these details to reply to my enquiry, as the <a href="/privacy-policy/">privacy policy</a> explains.`
+      ),
+    ],
+  });
 
-  const content = `
-${C.pageHero({
-  trail,
-  kicker: `Contact ${company.name}`,
-  title: "Let's",
-  titleAccent: 'Talk',
-  sub: 'Tell us about your environment and what you are trying to achieve. We aim to reply within one business day.',
-})}
-
-    <section class="section-sm">
-      <div class="container">${C.contactStrip(company)}</div>
-    </section>
-
-    <section class="section section-tight-top">
-      <div class="container">
-        <div class="contact-grid">
-          <div class="contact-info reveal">
-            <div class="contact-item">
-              <span class="contact-icon">${icon('mail')}</span>
-              <div><h2>Email</h2><p><a href="mailto:${esc(company.email)}">${esc(company.email)}</a></p></div>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon">${icon('phone')}</span>
-              <div><h2>Phone</h2><p><a href="${esc(company.phoneHref)}">${esc(company.phoneDisplay)}</a></p></div>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon">${icon('pin')}</span>
-              <div><h2>Head Office</h2><p>${esc(company.name)}<br>${esc(company.addressLine)}</p></div>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon">${icon('clock')}</span>
-              <div><h2>Support Hours</h2><p>24/7 for retainer &amp; managed clients<br>Mon–Fri, 09:00–18:00 IST otherwise</p></div>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon">${icon('globe')}</span>
-              <div><h2>Coverage</h2><p>Clients across India and international markets, delivered remotely and on site.</p></div>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon">${icon('shield-check')}</span>
-              <div><h2>Security Reports</h2><p>Found a vulnerability in our systems? See our <a href="/responsible-disclosure/">responsible disclosure policy</a>.</p></div>
-            </div>
-          </div>
-
-          <form class="contact-form reveal delay-1" id="contactForm" novalidate
-                method="post" action="/api/contact" data-endpoint="/api/contact" data-success="Thank you. We have received your enquiry and aim to reply within one business day.">
-            <h2 class="form-title">Send an Enquiry</h2>
-            <div class="form-row">
-              <div class="form-field">
-                <label for="name">Full Name <span class="req" aria-hidden="true">*</span></label>
-                <input type="text" id="name" name="name" placeholder="Your name" required maxlength="100" autocomplete="name">
-                <span class="field-error" data-error-for="name"></span>
-              </div>
-              <div class="form-field">
-                <label for="email">Work Email <span class="req" aria-hidden="true">*</span></label>
-                <input type="email" id="email" name="email" placeholder="you@company.com" required maxlength="254" autocomplete="email">
-                <span class="field-error" data-error-for="email"></span>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-field">
-                <label for="company">Company</label>
-                <input type="text" id="company" name="company" placeholder="Company name" maxlength="120" autocomplete="organization">
-                <span class="field-error" data-error-for="company"></span>
-              </div>
-              <div class="form-field">
-                <label for="phone">Phone</label>
-                <input type="tel" id="phone" name="phone" placeholder="+91 00000 00000" maxlength="32" autocomplete="tel">
-                <span class="field-error" data-error-for="phone"></span>
-              </div>
-            </div>
-            <div class="form-field">
-              <label for="service">Service of Interest</label>
-              <select id="service" name="service">
-                  <option value="">Select a service</option>
-                  ${serviceOptions}
-                  <option value="Other / Not sure yet">Other / Not sure yet</option>
-              </select>
-            </div>
-            <div class="form-field">
-              <label for="message">How Can We Help? <span class="req" aria-hidden="true">*</span></label>
-              <textarea id="message" name="message" rows="6" required minlength="10" maxlength="4000"
-                        placeholder="Briefly describe your needs, environment, or compliance obligations"></textarea>
-              <span class="field-error" data-error-for="message"></span>
-            </div>
-            <div class="form-field form-consent">
-              <label class="checkbox-label">
-                <input type="checkbox" id="consent" name="consent" value="yes" required>
-                <span>I consent to Arysec Consultancy LLP storing and using these details to respond to my
-                enquiry, as described in the <a href="/privacy-policy/">Privacy Policy</a>. <span class="req" aria-hidden="true">*</span></span>
-              </label>
-              <span class="field-error" data-error-for="consent"></span>
-            </div>
-${antiSpamFields()}
-            <button type="submit" class="btn btn-primary btn-block">Send Enquiry</button>
-            <p class="form-status" data-form-status role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </div>
-    </section>
-
-${C.ctaBanner({
-  title: 'Dealing With a Live Incident?',
-  text: 'If you are responding to an active security incident right now, call us directly rather than using the form.',
-  actions: C.btn(company.phoneHref, `Call ${company.phoneDisplay}`, 'btn-light'),
-})}`;
+  const content =
+    P.head({
+      trail,
+      title: `Contact ${company.name}`,
+      sub: 'Tell us about your systems and what you are trying to achieve. We aim to reply within one business day.',
+      actions: `${P.bookBtn(ctx)} ${P.link('#enquiry', 'Send an enquiry')}`,
+      panel: P.board({
+        title: 'Reach us directly',
+        facts: [
+          ['Phone', `<a href="${esc(company.phoneHref)}">${esc(company.phoneDisplay)}</a>`],
+          ['Email', `<a href="mailto:${esc(company.email)}">${esc(company.email)}</a>`],
+          ['Office', `${esc(company.streetAddress)}, ${esc(company.city)} ${esc(company.postalCode)}`],
+          ['Hours', 'Monday to Friday, 9:00 am to 6:00 pm India time'],
+        ],
+        note: 'Retainer and managed clients can reach us at any hour.',
+      }),
+    }) +
+    P.stack([
+      P.band('mist', 'Send an enquiry', enquiry, {
+        id: 'enquiry',
+        side: true,
+        under: `<p>Would you rather talk? ${P.link('/book/', 'Pick a time for a call')}</p>
+          <p>Found a weakness in our systems? Read our <a href="/responsible-disclosure/">responsible disclosure policy</a>.</p>
+          <p>We work with clients across India and abroad, on site and remotely.</p>`,
+      }),
+      P.talk(ctx, {
+        title: 'Dealing with a live incident?',
+        text: 'If you are under attack right now, call us instead of using the form.',
+        actions: P.btn(company.phoneHref, `Call ${company.phoneDisplay}`),
+      }),
+    ]);
 
   return {
     path: '/contact/',
@@ -149,5 +90,3 @@ ${C.ctaBanner({
     ],
   };
 };
-
-module.exports.antiSpamFields = antiSpamFields;

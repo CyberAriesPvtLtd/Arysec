@@ -2,11 +2,11 @@
   "slug": "cloud-security",
   "name": "Cloud Security Solutions",
   "shortName": "Cloud Security",
-  "category": "Cybersecurity Services",
+  "category": "Cybersecurity services",
   "metaTitle": "Cloud Security for AWS, Azure & Google Cloud",
   "metaDescription": "Arysec secures AWS, Azure and Google Cloud: CSPM, least-privilege IAM, landing zones, Kubernetes hardening and CIS Benchmark remediation for your estate.",
   "cardSummary": "Configuration review and hardening across AWS, Azure and Google Cloud, covering identity, landing zones, key management, container workloads and infrastructure as code, mapped to CIS Benchmarks.",
-  "heroHeadline": "Close the Gaps Your Cloud Provider Leaves You",
+  "heroHeadline": "Close the gaps your cloud provider leaves you",
   "heroSub": "Your provider secures the data centres and the hypervisor. Everything above that line is yours. We find the misconfigurations, over-privileged roles and unwatched accounts across your AWS, Azure and Google Cloud estates, then fix them with your engineers.",
   "definition": {
     "question": "What is a cloud security assessment?",
@@ -18,7 +18,7 @@
       "label": "Assessed against each baseline"
     },
     {
-      "value": "CIS Benchmarks",
+      "value": "CIS benchmarks",
       "label": "Every finding mapped to control"
     },
     {
@@ -27,7 +27,7 @@
     }
   ],
   "intro": {
-    "heading": "Where Cloud Breaches Actually Come From",
+    "heading": "Where cloud breaches actually come from",
     "paragraphs": [
       "Almost nothing that goes wrong in public cloud is a failure of the provider's infrastructure. AWS, Microsoft Azure and Google Cloud each publish a shared responsibility model that draws a line: they secure the physical facilities, the hardware and the virtualisation layer, and you secure everything you place on top. That line moves with what you buy. Run a virtual machine and the guest operating system, its patching and its network exposure are yours. Use a managed database and the provider patches the engine while you still own access control, encryption keys and who is allowed to read the data. Adopt managed Kubernetes and the control plane is theirs, while node configuration, workload permissions and admission policy stay with you. Many cloud incidents trace back to something on your side of that line that nobody noticed, and the cost goes beyond the cloud bill. Exposed personal data can bring contract claims from enterprise customers, awkward questions in security reviews and, from 13 May 2027, breach notification duties under the DPDP Act 2023.",
       "The same few mistakes turn up in estates of every size. Storage is left open to the public. Remote access ports are open to the whole internet because a rule added during a migration was never removed. Permissions are far wider than needed because working out the right ones took too long. Access keys sit on laptops and in code for years. Main administrator accounts run without multi-factor authentication. Activity logs are switched off, or on in one region only, so nobody can answer the questions that matter after an incident. Backups and machine images get shared by accident. None of this is unusual, and none of it needs an attack to find. You can see it by reading the configuration.",
@@ -35,36 +35,36 @@
     ]
   },
   "capabilities": {
-    "heading": "What We Assess and Fix",
+    "heading": "What we assess and fix",
     "items": [
       {
-        "title": "Posture Assessment and CSPM",
+        "title": "Posture assessment and CSPM",
         "description": "We assess every subscription, project and account against CIS Benchmarks and provider baselines, then stand up continuous posture management so risky changes are flagged between audits, not only at the next one."
       },
       {
-        "title": "Identity and Least Privilege",
+        "title": "Identity and least privilege",
         "description": "Roles, policies and trust relationships are rebuilt around what workloads actually call. We remove wildcard permissions, replace static keys with federated short-lived credentials, and apply permissions boundaries, conditional access and just-in-time elevation."
       },
       {
-        "title": "Landing Zones and Guardrails",
+        "title": "Landing zones and guardrails",
         "description": "Account and subscription hierarchies are designed with logging, network topology and baseline policy built in, using Control Tower, Azure landing zones or Google Cloud folder structures so new environments start from an agreed secure baseline."
       },
       {
-        "title": "Container and Kubernetes Security",
+        "title": "Container and Kubernetes security",
         "description": "Cluster configuration is reviewed against the CIS Kubernetes Benchmark and NIST SP 800-190: pod security standards, admission control with OPA Gatekeeper or Kyverno, network policy, image signing and registry scanning."
       },
       {
-        "title": "Workload and Pipeline Scanning",
+        "title": "Workload and pipeline scanning",
         "description": "Virtual machines, containers and serverless functions are scanned for vulnerabilities and runtime drift, while Terraform and CloudFormation are checked before merge so faulty modules can be stopped before they reach production."
       },
       {
-        "title": "Encryption and Key Management",
+        "title": "Encryption and key management",
         "description": "Data at rest and in transit is mapped to keys you control, using customer-managed keys in KMS, Key Vault or Cloud KMS, with rotation, separation of duties and secrets moved out of code."
       }
     ]
   },
   "deliverables": {
-    "heading": "Findings, Designs and Guardrails",
+    "heading": "Findings, designs and guardrails",
     "intro": "Cloud work produces a great deal of dashboard output. What follows is the written record that outlives it, and what your auditors and engineers will actually open.",
     "items": [
       "Full asset and account inventory across every cloud",
@@ -97,19 +97,19 @@
   ],
   "benefits": [
     {
-      "title": "Misconfiguration Caught Early",
+      "title": "Misconfiguration caught early",
       "description": "Public storage, open management ports and wildcard permissions are found by reading configuration, long before anyone has to find them by responding to an incident."
     },
     {
-      "title": "Speed Without Sprawl",
+      "title": "Speed without sprawl",
       "description": "Guardrails and a designed landing zone let teams build quickly inside safe boundaries, so security stops being the step everyone routes around near a release date."
     },
     {
-      "title": "Ready for the Assessor",
+      "title": "Ready for the assessor",
       "description": "Findings mapped to CIS Benchmarks, ISO/IEC 27001:2022 and PCI DSS 4.0.1 give you configuration evidence in the form assessors ask for, rather than screenshots gathered late."
     },
     {
-      "title": "One View Across Clouds",
+      "title": "One view across clouds",
       "description": "Multi-cloud and hybrid estates are assessed against a single control set, so you compare AWS, Azure and Google Cloud risk on the same terms."
     }
   ],

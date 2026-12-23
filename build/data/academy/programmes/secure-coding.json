@@ -2,14 +2,14 @@
   "slug": "secure-coding",
   "name": "Secure Coding for Developers",
   "shortName": "Secure Coding",
-  "category": "Technical Skills",
+  "category": "Technical skills",
   "format": "Hands-on labs, live online or on-site",
   "duration": "2 days, language-specific",
   "level": "Working developers — no security background needed",
   "metaTitle": "Secure Coding Training for Developers",
   "metaDescription": "Two-day hands-on secure coding training in your language and framework. Exploit deliberately vulnerable code, fix it, then write the test that keeps it fixed.",
   "cardSummary": "Developers exploit real vulnerabilities in your language, then fix them and write the test that keeps them fixed.",
-  "heroHeadline": "Break It, Fix It, Then Write the Test",
+  "heroHeadline": "Break it, fix it, then write the test",
   "heroSub": "Secure coding sticks when a developer has personally exploited the bug. Two days of labs in your own language and framework, working through the vulnerability classes that actually reach production, ending with fixes and regression tests.",
   "definition": {
     "question": "What is secure coding training?",
@@ -30,7 +30,7 @@
     }
   ],
   "intro": {
-    "heading": "A Vulnerability You Have Exploited Is One You Stop Writing",
+    "heading": "A vulnerability you have exploited is one you stop writing",
     "paragraphs": [
       "Developers already know SQL injection is bad. What they usually have not done is take a query built from raw user input, extract a table, and then see how the ORM they use every day quietly reintroduces the same hole when someone builds a dynamic filter. Ten minutes of that changes code review habits more than an hour of guidance.",
       "Every lab runs in the language and framework your team actually ships. A Spring Boot team works in Spring Boot; a Django team works in Django. The vulnerability classes are the same, but the idioms, the safe APIs and the traps differ, and the traps are the point.",
@@ -38,7 +38,7 @@
     ]
   },
   "outcomes": {
-    "heading": "What Your Engineering Team Gains",
+    "heading": "What your engineering team gains",
     "intro": "The aim is fewer findings of the same type in your next penetration test, and quicker fixes when findings do appear.",
     "items": [
       "Working knowledge of the OWASP Top 10 in your own framework's idioms",
@@ -51,63 +51,63 @@
     ]
   },
   "modules": {
-    "heading": "Lab Modules",
+    "heading": "Lab modules",
     "items": [
       {
-        "title": "Injection, Old and New",
+        "title": "Injection, old and new",
         "description": "SQL, NoSQL, command and template injection. Where ORMs help, where they stop helping, and why string concatenation keeps coming back through dynamic filters and search."
       },
       {
-        "title": "Authentication and Session Handling",
+        "title": "Authentication and session handling",
         "description": "Token lifetimes, refresh flows, session fixation, password storage, and the MFA bypasses that come from resets and account recovery rather than from the login form."
       },
       {
-        "title": "Access Control",
+        "title": "Access control",
         "description": "Broken object-level authorisation — the most common serious API finding by a distance. Enforcing at the data layer instead of the route, and testing for it automatically."
       },
       {
-        "title": "API and Integration Risks",
+        "title": "API and integration risks",
         "description": "Mass assignment, excessive data exposure, rate limiting, server-side request forgery, and webhook endpoints that trust whatever posts to them."
       },
       {
-        "title": "Dependencies and Supply Chain",
+        "title": "Dependencies and supply chain",
         "description": "Reading advisories without drowning, transitive risk, lockfile discipline, build provenance, and deciding when a CVE actually matters for your usage."
       },
       {
-        "title": "Secrets, Config and Deployment",
+        "title": "Secrets, config and deployment",
         "description": "Keys in repositories and images, environment handling, rotation that does not require downtime, and the logging that quietly writes tokens to disk."
       }
     ]
   },
   "delivery": [
     {
-      "title": "Stack Confirmation",
+      "title": "Stack confirmation",
       "description": "We confirm language, framework and deployment model, and where possible take an anonymised sample of your own code patterns to build labs around."
     },
     {
-      "title": "Environment Setup",
+      "title": "Environment setup",
       "description": "Lab environments are provisioned ahead of time and tested. Delegates need a browser and an editor; nothing has to be installed on a locked-down laptop."
     },
     {
-      "title": "Two Lab Days",
+      "title": "Two lab days",
       "description": "Short framing, then hands-on work, in cohorts of up to 16 so an instructor can look over a shoulder when someone gets stuck."
     },
     {
-      "title": "Take-Home Artefacts",
+      "title": "Take-home artefacts",
       "description": "The review checklist, the regression tests and the lab environment stay available for 30 days so the material can be shared with the wider team."
     }
   ],
   "benefits": [
     {
-      "title": "Less Time Spent Fixing Findings",
+      "title": "Less time spent fixing findings",
       "description": "A report full of injection and access control findings costs the same to produce as a clean one, but the remediation cycle is where the money and the delay go."
     },
     {
-      "title": "Faster Security Review",
+      "title": "Faster security review",
       "description": "Teams that know what reviewers look for stop submitting pull requests that will bounce, which shortens the loop for everyone."
     },
     {
-      "title": "Tests That Outlive the Training",
+      "title": "Tests that outlive the training",
       "description": "Regression tests in CI keep enforcing the lesson long after the room has emptied and the team has changed."
     },
     {

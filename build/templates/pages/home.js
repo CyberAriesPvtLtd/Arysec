@@ -2,28 +2,11 @@
 
 const { esc, each } = require('../../lib/html');
 const U = require('../shell');
+const P = require('../parts');
 const C = require('../components');
 const schema = require('../../lib/schema');
 const co = require('../../data/company');
 const H = require('../../data/home');
-
-/** Sample register: starts complete in the HTML, and site.js plays it from "Open". */
-function registerBoard() {
-  const r = H.register;
-  const done = r.states[r.states.length - 1];
-  return `
-        <figure class="board" data-register data-states="${esc(r.states.join('|'))}">
-          <div class="board-top">
-            <p class="board-title">${esc(r.title)}</p>
-            <p class="board-count"><span data-ready>${r.rows.length}</span> of ${r.rows.length} ready</p>
-          </div>
-          <div class="board-bar"><span data-bar></span></div>
-          <ul class="board-rows">
-            ${each(r.rows, (row) => `<li data-state="2">${U.marker()}<span class="board-what">${esc(row)}</span><span class="board-state" data-label>${esc(done)}</span></li>`)}
-          </ul>
-          <figcaption>${esc(r.note)}</figcaption>
-        </figure>`;
-}
 
 function situation(ctx, s) {
   const c = ctx.config.company;
@@ -36,13 +19,6 @@ function situation(ctx, s) {
               <p class="ask-go">${s.call ? U.btn(c.phoneHref, `Call ${c.phoneDisplay}`) + ' ' : ''}<a class="link" href="/services/${esc(s.service)}/">${esc(s.link)}</a></p>
             </div>
           </details>`;
-}
-
-/** The logo, one side further along at each step. */
-function stepMark(n) {
-  return `<svg class="step-mark" data-step="${n}" viewBox="${U.MARK.viewBox}" width="96" height="85" aria-hidden="true" focusable="false">
-              <path class="step-track" d="${U.MARK.ring}"/><path class="step-line" d="${U.MARK.ring}" pathLength="3"/><path class="step-core" d="${U.MARK.inner}"/>
-            </svg>`;
 }
 
 /** "banks and lenders, insurers, ... and professional firms", each one linked. */
@@ -69,7 +45,7 @@ module.exports = function homePage(ctx) {
           <p class="lead">Arysec is a cybersecurity consultancy in Mumbai. We find the gaps in your security, privacy and IT, help you close them, and leave you with the evidence to prove it.</p>
           <p class="hero-go">${U.btn(book, 'Book a free consultation')} <a class="link" href="#services">See what we do</a></p>
         </div>
-${registerBoard()}
+${P.register(H.register)}
       </div>
     </section>
 
@@ -131,7 +107,7 @@ ${registerBoard()}
           ${each(
             H.steps,
             (s, i) => `<li class="step" data-draw>
-            ${stepMark(i + 1)}
+            ${P.stepMark(i + 1)}
             <div>
               <h3>${esc(s.title)}</h3>
               <p>${esc(s.text)}</p>
@@ -242,7 +218,6 @@ ${registerBoard()}
 
   return {
     path: '/',
-    design: 'site',
     title: 'Arysec Consultancy LLP | Cybersecurity Consultancy in Mumbai',
     description:
       'Arysec Consultancy LLP is a cybersecurity and IT consultancy in Mumbai: virtual CISO, DPO as a Service, internal audit, ISO 27001, DPDP readiness and managed IT.',

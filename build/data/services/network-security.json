@@ -2,11 +2,11 @@
   "slug": "network-security",
   "name": "Network Security & Monitoring",
   "shortName": "Network Security",
-  "category": "Cybersecurity Services",
+  "category": "Cybersecurity services",
   "metaTitle": "24/7 SOC Monitoring, SIEM Tuning & Network Defence",
   "metaDescription": "Arysec runs 24/7 security monitoring: SIEM tuning, EDR and XDR, analyst-led triage, threat hunting mapped to MITRE ATT&CK and firewall policy review.",
   "cardSummary": "Round-the-clock monitoring with a tuned SIEM and EDR/XDR, analyst-led triage, threat hunting mapped to MITRE ATT&CK, plus firewall, segmentation and zero-trust design.",
-  "heroHeadline": "Alerts That Get Answered, Not Just Logged",
+  "heroHeadline": "Alerts that get answered, not just logged",
   "heroSub": "We run detection and response around the clock alongside your team: a tuned SIEM, endpoint agents that see process activity, named analysts on every escalation, and agreed response times you can hold us to.",
   "definition": {
     "question": "What is a managed SOC?",
@@ -27,7 +27,7 @@
     }
   ],
   "intro": {
-    "heading": "From Raw Logs to Answered Alerts",
+    "heading": "From raw logs to answered alerts",
     "paragraphs": [
       "Most organisations that buy monitoring already own the tools. The gap is rarely the platform; it is the operating discipline around it. A security operations centre is people, use cases, runbooks and shift handovers as much as it is a console. Where that discipline is missing, the queue fills with thousands of events a day, the same benign pattern fires dozens of times a week, and analysts learn to close alerts quickly rather than read them. That is alert fatigue, and it is how a genuine intrusion gets dismissed as noise. Our first job on any monitoring engagement is to make the queue small enough that every item in it deserves a human.",
       "Detection begins with what we can actually see. We inventory log sources against the events that matter: authentication, endpoint process execution, DNS, proxy and firewall traffic, cloud control plane activity, identity provider records and the applications holding your sensitive data. Gaps are closed before a single rule is written. Ingestion is normalised to a common schema so that a username means the same thing whether it arrived from Active Directory, Entra ID or a Linux host. Detection content is then engineered use case by use case and mapped to MITRE ATT&CK techniques, which gives you a coverage picture instead of a rule count. You can see that credential access is well covered, that lateral movement is thin, and decide where the next month of engineering effort should go.",
@@ -35,36 +35,36 @@
     ]
   },
   "capabilities": {
-    "heading": "How We Run Detection",
+    "heading": "How we run detection",
     "items": [
       {
-        "title": "SIEM Deployment and Tuning",
+        "title": "SIEM deployment and tuning",
         "description": "We deploy or take over your SIEM, whether that is Microsoft Sentinel, Splunk, Elastic, Wazuh or QRadar, then spend the first weeks suppressing known-benign patterns and rewriting rules that fire without cause."
       },
       {
-        "title": "Log Ingestion and Use Cases",
+        "title": "Log ingestion and use cases",
         "description": "Sources are onboarded, parsed and normalised, then detection use cases are written for the threats relevant to your sector and estate, each documented with its logic, data dependency and expected analyst action."
       },
       {
-        "title": "Endpoint Detection and Response",
+        "title": "Endpoint detection and response",
         "description": "EDR and XDR agents are deployed, policy-tuned and monitored so that process, registry and memory activity is visible. Containment actions such as host isolation are pre-agreed, so nobody waits for permission at 3am."
       },
       {
-        "title": "Analyst-Led Alert Triage",
+        "title": "Analyst-led alert triage",
         "description": "Every alert reaching the queue is investigated by an analyst against a documented runbook, enriched with asset and identity context, then closed with a recorded reason or escalated to your named contact."
       },
       {
-        "title": "Threat Hunting",
+        "title": "Threat hunting",
         "description": "Hypothesis-led hunts run on a scheduled cadence against MITRE ATT&CK techniques your detections do not yet cover, using current threat intelligence and behaviours seen in your own environment rather than indicator lists alone."
       },
       {
-        "title": "Firewall and Segmentation Review",
+        "title": "Firewall and segmentation review",
         "description": "Rule bases are audited for shadowed, permissive and unused entries, then segmentation is designed and tested: VLAN and zone boundaries, micro-segmentation for critical workloads, and zero-trust access replacing broad VPN reachability."
       }
     ]
   },
   "deliverables": {
-    "heading": "What You Actually Receive",
+    "heading": "What you actually receive",
     "intro": "Monitoring is easy to buy and hard to inspect. Each item below exists so you can check, month by month, what the service is actually doing.",
     "items": [
       "Log source inventory with coverage gaps identified",
@@ -79,7 +79,7 @@
   },
   "process": [
     {
-      "title": "Map Coverage",
+      "title": "Map coverage",
       "description": "We review your current tooling, log coverage, alert volumes and existing rules, then interview the people who handle alerts today. The output is an honest picture of what is monitored and what is not."
     },
     {
@@ -91,25 +91,25 @@
       "description": "Analysts work the queue continuously, triaging, enriching and escalating against the agreed response times. Hunts run on cadence, and every noisy rule goes onto a tuning backlog that is worked weekly, not annually."
     },
     {
-      "title": "Report and Improve",
+      "title": "Report and improve",
       "description": "Each month you get a written report and a review call covering what fired, what was escalated, what was tuned and where detection coverage still has holes, with the next quarter's priorities agreed."
     }
   ],
   "benefits": [
     {
-      "title": "Fewer Alerts, Better Ones",
+      "title": "Fewer alerts, better ones",
       "description": "Tuning is treated as continuous work rather than a one-off project, so the queue shrinks towards alerts that genuinely warrant investigation and your analysts stop skimming."
     },
     {
-      "title": "Nights and Weekends Covered",
+      "title": "Nights and weekends covered",
       "description": "You get continuous watch without recruiting for a three-shift rota. Night-shift analyst posts are among the hardest security roles to fill, and among the hardest to keep filled once hired."
     },
     {
-      "title": "Coverage You Can See",
+      "title": "Coverage you can see",
       "description": "Detections mapped to MITRE ATT&CK turn a vague sense of readiness into a grid your board and your auditors can read, showing which techniques your detections are built to spot."
     },
     {
-      "title": "Contained, Not Just Detected",
+      "title": "Contained, not just detected",
       "description": "Segmentation, zero-trust access and pre-agreed containment actions make it harder for an intruder to move across your network while your team and ours respond."
     }
   ],

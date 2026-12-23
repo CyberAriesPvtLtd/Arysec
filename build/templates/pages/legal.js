@@ -1,11 +1,12 @@
 'use strict';
 
 const { esc } = require('../../lib/html');
+const P = require('../parts');
 const C = require('../components');
 
 /**
- * Generic long-form document page — privacy policy, terms, cookie policy,
- * responsible disclosure. Renders a table of contents plus numbered sections.
+ * Generic long-form document page: privacy policy, terms, cookie policy,
+ * responsible disclosure. Renders a table of contents plus the sections.
  *
  * @param {object} ctx
  * @param {string} key   content file key, e.g. 'privacy-policy'
@@ -20,29 +21,29 @@ module.exports = function legalPage(ctx, key, updated) {
     { label: d.title, href: path },
   ];
 
-  const content = `
-    <section class="page-hero page-hero-doc">
-      <div class="container-narrow">
-        ${C.breadcrumbs(trail)}
-        <h1>${esc(d.title)}</h1>
-        <p class="page-hero-sub">${esc(d.intro)}</p>
-        <p class="doc-updated">Last updated: <time datetime="${esc(updated)}">${esc(C.longDate(updated))}</time></p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container-narrow">
-        ${C.docToc(d.sections)}
-        ${C.documentSections(d.sections)}
-        <div class="article-foot reveal">
-          <p>
-            Questions about this document? Contact us at
-            <a href="mailto:${esc(company.email)}">${esc(company.email)}</a> or
-            <a href="${esc(company.phoneHref)}">${esc(company.phoneDisplay)}</a>.
-          </p>
-        </div>
-      </div>
-    </section>`;
+  const content =
+    P.docHead({
+      trail,
+      title: d.title,
+      sub: d.intro,
+      meta: `Last updated: <time datetime="${esc(updated)}">${esc(C.longDate(updated))}</time>`,
+    }) +
+    P.stack(
+      [
+        P.band(
+          'white',
+          null,
+          `<div class="reading">
+          ${P.contents(d.sections)}
+          <div>
+            ${P.documentBody(d.sections)}
+            <div class="doc-end"><p>Questions about this document? Email <a href="mailto:${esc(company.email)}">${esc(company.email)}</a> or call <a href="${esc(company.phoneHref)}">${esc(company.phoneDisplay)}</a>.</p></div>
+          </div>
+        </div>`
+        ),
+      ],
+      'mist'
+    );
 
   return {
     path,

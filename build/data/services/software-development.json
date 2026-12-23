@@ -2,11 +2,11 @@
   "slug": "software-development",
   "name": "Software Development & Integration",
   "shortName": "Software Development",
-  "category": "IT Services",
+  "category": "IT services",
   "metaTitle": "Secure Custom Software Development & API Integration",
   "metaDescription": "Arysec builds custom web applications, APIs and integrations with threat modelling, SAST, DAST and SCA in the pipeline, and security testing before release.",
   "cardSummary": "Custom applications, APIs and integrations built with threat modelling at design time, security scanning in the pipeline, penetration testing before release, and source code handed to you.",
-  "heroHeadline": "Software With Security Built In From the Start",
+  "heroHeadline": "Software with security built in from the start",
   "heroSub": "We build web applications, internal systems, APIs and integrations, and we treat security as a design decision rather than a pre-launch scramble. Threat models before code, automated scanning in every pipeline run, and a pre-launch test by someone who did not write the code.",
   "definition": {
     "question": "What is secure software development?",
@@ -27,7 +27,7 @@
     }
   ],
   "intro": {
-    "heading": "Security Is a Design Decision",
+    "heading": "Security is a design decision",
     "paragraphs": [
       "We build the software a business depends on every day: the customer portal that carries your revenue, the internal system your operations team lives in for eight hours a day, the API a partner integrates against, the integration layer keeping a twelve-year-old ERP talking to everything bought since. We work in mainstream stacks, not fashionable ones, because you have to hire for this codebase after we leave. In practice that usually means TypeScript and React on the front end, Node.js, Python, Java or .NET services behind it, PostgreSQL or SQL Server where the data matters, and deployment onto AWS, Azure or your own servers depending on where your obligations sit.",
       "The difference between us and a general development firm is when security enters the project. It often arrives at the end, as a test three weeks before launch with findings nobody has time to fix. We put it at the start. Before writing code we draw how data moves through the system, work out how each part could be attacked, and write security requirements from OWASP ASVS to match the level of risk. Logins, permissions, input checks, encryption and logging are designed in, not added later. Passwords and keys are kept in a managed vault rather than in the code, and we scan the code history for any added by mistake. Our build process follows the NIST Secure Software Development Framework, SP 800-218.",
@@ -35,36 +35,36 @@
     ]
   },
   "capabilities": {
-    "heading": "What We Build and Secure",
+    "heading": "What we build and secure",
     "items": [
       {
-        "title": "Custom Web Applications",
+        "title": "Custom web applications",
         "description": "Customer portals, dashboards and line-of-business systems built to your workflow, not configured around a product's assumptions. Access control, audit trails and tenancy separation are designed in from the first sprint."
       },
       {
-        "title": "API Design and Integration",
+        "title": "API design and integration",
         "description": "Interfaces specified in OpenAPI before implementation, secured with OAuth 2.0 and OpenID Connect, rate limited and versioned. Integration work covers message queues, webhooks, file transfers and the retry logic that keeps them honest."
       },
       {
-        "title": "Legacy Modernisation",
+        "title": "Legacy modernisation",
         "description": "Ageing systems are replaced incrementally using the strangler fig pattern: new functionality moves behind a facade while the old system keeps running, so you avoid the rewrite that never ships."
       },
       {
-        "title": "Threat Modelling and Design Review",
+        "title": "Threat modelling and design review",
         "description": "Data flow diagrams, trust boundary analysis and STRIDE sessions run before code, producing security requirements traceable to OWASP ASVS controls and a record of the risks you knowingly accepted."
       },
       {
-        "title": "DevSecOps Pipelines",
+        "title": "DevSecOps pipelines",
         "description": "Build pipelines run static analysis, dependency scanning, secret detection, container image checks and infrastructure-as-code review on every merge request, with thresholds that fail the build rather than filing a ticket nobody reads."
       },
       {
-        "title": "Support and Maintenance",
+        "title": "Support and maintenance",
         "description": "Warranty on delivered work, then an optional retainer covering dependency patching, security advisories affecting your stack, small enhancements and a named engineer who already knows the codebase."
       }
     ]
   },
   "deliverables": {
-    "heading": "What You Take Away",
+    "heading": "What you take away",
     "intro": "Delivery is not just working software. You get the artefacts that let another team maintain, audit and extend the system without calling us.",
     "items": [
       "Working software in your own source repositories",
@@ -79,37 +79,37 @@
   },
   "process": [
     {
-      "title": "Discover and Model",
+      "title": "Discover and model",
       "description": "We work through requirements, data classification and integration points, then build the threat model and agree the security requirements. Scope, architecture and acceptance criteria are written down before anyone opens an editor."
     },
     {
-      "title": "Build in Sprints",
+      "title": "Build in sprints",
       "description": "Development runs in two-week iterations with a demonstrable increment at the end of each. Every merge request gets peer review, a security-focused check against the ASVS requirements, and an automated scan set."
     },
     {
-      "title": "Test and Harden",
+      "title": "Test and harden",
       "description": "Functional tests run throughout. Before launch, someone who did not write the code runs a security test and serious findings are fixed. If you need an independent test, use a separate firm."
     },
     {
-      "title": "Release and Support",
+      "title": "Release and support",
       "description": "Deployment follows a rehearsed runbook with a rollback path. Documentation and credentials transfer to your team, warranty covers defects for an agreed period, and you choose whether we stay on retainer."
     }
   ],
   "benefits": [
     {
-      "title": "Fewer Findings at Launch",
+      "title": "Fewer findings at launch",
       "description": "Security requirements written at design time cost hours. The same defects found in a pre-launch test cost redesign, and the ones found after launch cost disclosure."
     },
     {
-      "title": "Audit Evidence as You Build",
+      "title": "Audit evidence as you build",
       "description": "Change records, code reviews, scan results and the software bill of materials can serve as evidence for secure development controls in ISO/IEC 27001:2022 and SOC 2."
     },
     {
-      "title": "No Vendor Lock-In",
+      "title": "No vendor lock-in",
       "description": "Your repositories, your cloud accounts, mainstream frameworks and documented decisions. Another team can pick the system up, and we would rather earn the renewal than trap you into it."
     },
     {
-      "title": "One Team, Both Disciplines",
+      "title": "One team, both disciplines",
       "description": "The engineers writing the code sit alongside people who test systems for a living, so security advice arrives during design reviews, not in a report written after the fact."
     }
   ],

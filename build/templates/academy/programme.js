@@ -1,35 +1,10 @@
 'use strict';
 
-const { esc, each, list } = require('../../lib/html');
-const { icon } = require('../../lib/icons');
+const { esc } = require('../../lib/html');
+const P = require('../parts');
 const C = require('../components');
 const schema = require('../../lib/schema');
-
-/** Cards linking to sibling programmes, mirroring relatedServices for this site. */
-function relatedProgrammes(ctx, slugs) {
-  const items = (slugs || []).filter((slug) => ctx.programmes[slug]);
-  if (!items.length) return '';
-  return `
-    <section class="section section-alt">
-      <div class="container">
-        ${C.sectionHead({ eyebrow: 'Related', title: 'Often Run Alongside This' })}
-        <div class="services-grid">
-          ${each(items, (slug, i) => {
-            const entry = ctx.config.programmes.find((p) => p.slug === slug);
-            const data = ctx.programmes[slug];
-            return `<article class="service-card ${i === 0 ? 'reveal' : `reveal delay-${i}`}">
-            <a class="service-card-link" href="/programmes/${esc(slug)}/">
-              <span class="service-icon">${icon(entry.icon)}</span>
-              <h3>${esc(data.name)}</h3>
-              <p>${esc(data.cardSummary)}</p>
-              <span class="text-link">Programme detail <span aria-hidden="true">&rarr;</span></span>
-            </a>
-          </article>`;
-          })}
-        </div>
-      </div>
-    </section>`;
-}
+const { programmeRow } = require('./shared');
 
 /**
  * Render one programme page from build/data/academy/programmes/<slug>.json.
@@ -48,106 +23,42 @@ module.exports = function programmePage(ctx, entry) {
     { label: d.shortName, href: path },
   ];
 
-  const content = `
-${C.pageHero({
-  trail,
-  kicker: d.name,
-  title: d.heroHeadline,
-  sub: d.heroSub,
-  actions:
-    C.btn('/contact/', 'Enquire About This Programme', 'btn-primary') +
-    C.btn('/for-organisations/', 'How Delivery Works', 'btn-outline'),
-  highlights: d.highlights,
-})}
-${C.answerBlock(d.definition)}
+  const facts = P.pillars([
+    { title: 'How long', text: d.duration },
+    { title: 'How it is taught', text: d.format },
+    { title: 'Who it is for', text: d.level },
+  ]);
+  const ownCertificate =
+    entry.category === 'Certification tracks'
+      ? `<p class="band-end">The certificate for this course is issued by ${esc(company.legalName)}. It is our own certificate. It is not an accredited personnel certification, and it is not issued by or for a scheme such as IRCA, PECB or Exemplar Global.</p>`
+      : '';
 
-    <section class="section-sm">
-      <div class="container">
-        <div class="chip-row">
-          <span class="chip">Format: ${esc(d.format)}</span>
-          <span class="chip">Duration: ${esc(d.duration)}</span>
-          <span class="chip">Audience: ${esc(d.level)}</span>
-        </div>${
-          entry.category === 'Certification Tracks'
-            ? `
-        <div class="note-panel"><p>The certificate for this course is issued by ${esc(company.legalName)}. It is our own certificate. It is not an accredited personnel certification, and it is not issued by or for a scheme such as IRCA, PECB or Exemplar Global.</p></div>`
-            : ''
-        }
-      </div>
-    </section>
-
-    <section class="section section-tight-top">
-      <div class="container">
-        <div class="split-grid">
-          <div class="split-main reveal">
-            <span class="service-icon service-icon-lg">${icon(entry.icon)}</span>
-            <h2>${esc(d.intro.heading)}</h2>
-            ${d.intro.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n            ')}
-            <a href="/contact/" class="text-link">Talk to us about ${esc(d.shortName)} <span aria-hidden="true">&rarr;</span></a>
-          </div>
-          <aside class="split-aside">
-            ${C.checklistPanel(d.outcomes.heading, d.outcomes.intro, d.outcomes.items)}
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="container">
-        ${C.sectionHead({ eyebrow: 'Content', title: d.modules.heading })}
-        ${C.capabilityGrid(d.modules.items)}
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        ${C.sectionHead({
-          eyebrow: 'How It Runs',
-          title: 'From Scoping to Delivery',
-          sub: `How a ${d.shortName} engagement runs, start to finish.`,
-        })}
-        ${C.processSteps(d.delivery)}
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="container">
-        <div class="split-grid split-grid-even">
-          <div>
-            ${C.sectionHead({ eyebrow: 'Benefits', title: 'What Changes Afterwards', align: 'left' })}
-            <div class="benefit-stack">${each(
-              d.benefits,
-              (b, i) => `<div class="benefit-item ${i === 0 ? 'reveal' : `reveal delay-${Math.min(i, 3)}`}">
-                <span class="benefit-marker" aria-hidden="true">${icon('check-square')}</span>
-                <div><h3>${esc(b.title)}</h3><p>${esc(b.description)}</p></div>
-              </div>`
-            )}</div>
-          </div>
-          <div class="who-panel reveal delay-1">
-            <h3>Who This Is For</h3>
-            ${list(d.whoItsFor, 'service-list')}
-            <a href="/contact/" class="btn btn-primary btn-block">Check if this fits your team</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container-narrow">
-        ${C.sectionHead({ eyebrow: 'FAQ', title: `${esc(d.shortName)} — Common Questions` })}
-        ${C.faqList(d.faqs, 'prog')}
-      </div>
-    </section>
-
-${relatedProgrammes(ctx, d.related)}
-
-${C.ctaBanner({
-  title: `Ready to Schedule ${d.shortName}?`,
-  text: 'Tell us the audience, the timescale and what prompted the question. We will come back with a scoped cohort or an honest reason not to run one.',
-  actions:
-    C.btn('/contact/', 'Enquire Now', 'btn-light') +
-    C.btn(`mailto:${company.email}`, company.email, 'btn-outline'),
-})}`;
+  const content =
+    P.head({
+      trail,
+      title: d.name,
+      line: d.heroHeadline,
+      sub: d.heroSub,
+      actions: `${P.btn('/contact/', 'Ask about this programme')} ${P.link('/for-organisations/', 'How delivery works')}`,
+      panel: P.board({ title: d.outcomes.heading, rows: d.outcomes.items, note: d.outcomes.intro, tone: 'orange' }),
+    }) +
+    P.stack([
+      P.band('petrol', d.definition.question, `<p class="answer">${esc(d.definition.answer)}</p>`, { side: true, after: facts + ownCertificate }),
+      P.band('white', d.intro.heading, `${P.paras(d.intro.paragraphs)}\n            ${P.link('/contact/', `Ask us about ${d.shortName}`)}`, { side: true }),
+      P.band('orange', d.modules.heading, P.items(d.modules.items)),
+      P.band('mist', 'From first call to delivery', P.steps(d.delivery)),
+      P.band(
+        'white',
+        'What changes afterwards',
+        P.items(d.benefits) + P.callout('Who this is for', P.ticks(d.whoItsFor), P.link('/contact/', 'Check if this fits your team'))
+      ),
+      P.band('mist', 'Common questions', P.faqs(d.faqs), { side: true }),
+      d.related && d.related.length ? P.band('white', 'Often run alongside this', P.rows(d.related.filter((s) => ctx.programmes[s]).map((s) => programmeRow(ctx, s)))) : null,
+      P.talk(ctx, {
+        title: 'Plan this programme for your team',
+        text: 'Tell us who it is for, when you need it and what prompted the question. We will come back with a plan, or an honest reason not to run one.',
+      }),
+    ]);
 
   return {
     path,

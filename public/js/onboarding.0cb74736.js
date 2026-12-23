@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', function () {
               el.value = '';
               const err = form.querySelector('[data-error-for="' + fId + '"]');
               if (err) err.textContent = '';
-              const wrp = el.closest('.form-field');
+              const wrp = el.closest('.field');
               if (wrp) wrp.classList.remove('has-error');
             }
           });
@@ -152,7 +152,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const fieldName = input.name;
       const errorSlot = form.querySelector('[data-error-for="' + fieldName + '"]');
       if (errorSlot) errorSlot.textContent = msg;
-      const wrapper = input.closest('.form-field') || input.closest('.hr-declaration-card');
+      const wrapper = input.closest('.field') || input.closest('.hr-declaration-card');
       if (wrapper) wrapper.classList.add('has-error');
       isValid = false;
       clientErrors.push(msg);
@@ -166,7 +166,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const errorSlot = form.querySelector('[data-error-for="' + fieldName + '"]');
       if (errorSlot) errorSlot.textContent = '';
 
-      const wrapper = input.closest('.form-field') || input.closest('.hr-declaration-card');
+      const wrapper = input.closest('.field') || input.closest('.hr-declaration-card');
       if (wrapper) wrapper.classList.remove('has-error');
 
       if (input.type === 'file') {
@@ -314,7 +314,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // View option
     const viewBtn = document.createElement('button');
     viewBtn.type = 'button';
-    viewBtn.className = 'hr-preview-btn btn btn-secondary hr-file-preview-btn-adj';
+    viewBtn.className = 'hr-view-btn';
     viewBtn.textContent = 'View';
     viewBtn.addEventListener('click', function () {
       const url = URL.createObjectURL(file);
@@ -390,8 +390,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!validateAllFields()) {
       const statusEl = form.querySelector('[data-form-status]');
       if (statusEl) {
-        const detail = clientErrors.length > 0 ? ': ' + clientErrors.slice(0, 3).join(', ') + (clientErrors.length > 3 ? '...' : '') : '';
-        statusEl.textContent = 'Please correct the highlighted fields' + detail;
+        const n = clientErrors.length;
+        statusEl.textContent = n === 1
+          ? 'One field needs your attention. It is marked above.'
+          : `${n} fields need your attention. They are marked above.`;
         statusEl.className = 'form-status is-error';
       }
       return;
@@ -407,7 +409,7 @@ document.addEventListener('DOMContentLoaded', function () {
       return;
     }
 
-    submitBtn.textContent = 'Submitting...';
+    submitBtn.textContent = 'Sending';
     
     const statusEl = form.querySelector('[data-form-status]');
     if (statusEl) {
@@ -465,7 +467,7 @@ document.addEventListener('DOMContentLoaded', function () {
               if (errSlot) errSlot.textContent = errMsg;
               const inputEl = form.querySelector('[name="' + errField + '"]');
               if (inputEl) {
-                const wrp = inputEl.closest('.form-field') || inputEl.closest('.hr-declaration-card');
+                const wrp = inputEl.closest('.field') || inputEl.closest('.hr-declaration-card');
                 if (wrp) wrp.classList.add('has-error');
                 if (!firstErrEl) firstErrEl = inputEl;
               }
@@ -500,12 +502,12 @@ document.addEventListener('DOMContentLoaded', function () {
           statusEl.className = 'form-status is-error';
         }
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit Information';
+        submitBtn.textContent = 'Submit information';
       }
     })
     .catch(err => {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Submit Information';
+      submitBtn.textContent = 'Submit information';
       if (statusEl) {
         statusEl.textContent = err.message || 'Server error. Please verify input details and try again.';
         statusEl.className = 'form-status is-error';
@@ -531,7 +533,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const statusEl = form.querySelector('[data-form-status]');
     const submitBtn = document.getElementById('hrSubmitBtn');
     
-    submitBtn.textContent = 'Submitting...';
+    submitBtn.textContent = 'Sending';
     if (statusEl) {
       statusEl.textContent = 'Uploading documents to secure folders. Please do not close this window...';
       statusEl.className = 'form-status';
@@ -570,7 +572,7 @@ document.addEventListener('DOMContentLoaded', function () {
     })
     .catch(err => {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Submit Information';
+      submitBtn.textContent = 'Submit information';
       alert("Document upload failed: " + err.message);
       if (statusEl) {
         statusEl.textContent = 'Upload failed: ' + err.message + '. Please check your connection and click Submit again to retry.';
@@ -588,7 +590,7 @@ document.addEventListener('DOMContentLoaded', function () {
         throw new Error('onboardingContainer element not found in DOM.');
       }
       container.innerHTML = 
-        '<div class="contact-form hr-success-screen">' +
+        '<div class="hr-success-screen">' +
           '<div class="hr-success-icon-wrap">' +
             '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
           '</div>' +
@@ -615,7 +617,7 @@ document.addEventListener('DOMContentLoaded', function () {
         throw new Error('onboardingContainer element not found in DOM.');
       }
       container.innerHTML = 
-        '<div class="contact-form hr-success-screen">' +
+        '<div class="hr-success-screen">' +
           '<div class="hr-duplicate-icon-wrap">' +
             '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>' +
           '</div>' +

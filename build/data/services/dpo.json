@@ -2,11 +2,11 @@
   "slug": "dpo",
   "name": "DPO as a Service",
   "shortName": "DPO",
-  "category": "Governance & Advisory",
+  "category": "Governance & advisory",
   "metaTitle": "Outsourced DPO as a Service | DPDP Act 2023 & GDPR",
   "metaDescription": "Arysec provides an outsourced Data Protection Officer for DPDP Act 2023 and EU GDPR duties: RoPA, DPIAs, consent, rights requests and breach notification.",
   "cardSummary": "An appointed Data Protection Officer, delivered as a service: privacy governance, records of processing, impact assessments, rights requests and breach notification under the DPDP Act and GDPR.",
-  "heroHeadline": "A Named DPO for Your Privacy Programme",
+  "heroHeadline": "A named DPO for your privacy programme",
   "heroSub": "We fill the Data Protection Officer role for your organisation under both Indian and European privacy law. You get a named, qualified point of contact for regulators, data principals and your own board.",
   "definition": {
     "question": "What is DPO as a Service?",
@@ -27,7 +27,7 @@
     }
   ],
   "intro": {
-    "heading": "The Role, Filled Properly",
+    "heading": "The role, filled properly",
     "paragraphs": [
       "From 13 May 2027, the DPDP Act 2023 places its main duties on every Data Fiduciary, meaning any organisation that decides how and why personal data is used. Those the Central Government names as Significant Data Fiduciaries must also appoint a Data Protection Officer based in India. That officer answers to the board and is the contact point for complaints. Under the EU GDPR, Article 37 requires a DPO for public bodies, for large-scale regular monitoring of individuals, and for large-scale processing of sensitive or criminal records data. Whether either rule applies to you is a question of fact, so please confirm your position with your lawyer.",
       "The work is continuous rather than occasional. Someone has to keep the record of processing activities current, decide when a data protection impact assessment is required, test the lawful basis behind each purpose, answer access and erasure requests inside statutory deadlines, judge whether an incident meets a notification threshold, and stay across cross-border transfer arrangements as products and vendors change. Article 39 of the GDPR sets out those tasks in list form; the DPDP Act reaches similar ground through fiduciary duties and the additional obligations placed on Significant Data Fiduciaries.",
@@ -35,36 +35,36 @@
     ]
   },
   "capabilities": {
-    "heading": "What The Role Covers",
+    "heading": "What the role covers",
     "items": [
       {
-        "title": "Appointment And Contact Point",
+        "title": "Appointment and contact point",
         "description": "We name a qualified officer, publish the contact details your privacy notice must carry, and act as the point of contact for regulators, data principals and grievance escalations."
       },
       {
-        "title": "Data Mapping And RoPA",
+        "title": "Data mapping and RoPA",
         "description": "Interviews with process owners, system inventories and discovery tooling produce a record of processing activities per Article 30: purposes, categories, recipients, retention periods, transfers and safeguards, maintained as a living register."
       },
       {
-        "title": "Consent And Lawful Basis",
+        "title": "Consent and lawful basis",
         "description": "Every processing purpose gets a documented basis. We review notice wording, consent capture and withdrawal journeys, children's data handling, and the record you would need to show an adjudicating authority."
       },
       {
-        "title": "Impact Assessments",
+        "title": "Impact assessments",
         "description": "Screening criteria decide which projects need a DPIA. We run the assessment against ISO/IEC 29134 structure, document residual risk, and advise when prior consultation with a supervisory authority is warranted."
       },
       {
-        "title": "Rights And Grievance Handling",
+        "title": "Rights and grievance handling",
         "description": "A workflow for access, correction, erasure, portability and objection: identity verification, search across systems, exemption analysis, redaction of third-party data, and a documented reply tracked against the legal deadline."
       },
       {
-        "title": "Breach Assessment And Notification",
+        "title": "Breach assessment and notification",
         "description": "When an incident touches personal data we assess severity, decide whether thresholds are met, draft the regulator filing and the notice to affected individuals, and keep the internal breach register."
       }
     ]
   },
   "deliverables": {
-    "heading": "The Privacy Record Set",
+    "heading": "The privacy record set",
     "intro": "Documents you can hand to a regulator, an auditor or an enterprise customer's privacy team, kept current rather than written once and filed.",
     "items": [
       "Record of processing activities, maintained per business function",
@@ -91,25 +91,25 @@
       "description": "Gaps get owners and dates. Typical work includes rewriting notices, fixing consent capture, tightening processor contracts, building the rights request workflow, and running the first round of privacy training."
     },
     {
-      "title": "Standing Duty",
+      "title": "Standing duty",
       "description": "From then on the officer is on call: DPIAs for new projects, rights requests, incident assessment, vendor reviews, regulator correspondence, and a quarterly report to your board or audit committee."
     }
   ],
   "benefits": [
     {
-      "title": "Independence You Can Show",
+      "title": "Independence you can show",
       "description": "An external officer does not decide how you use personal data, which helps you meet Article 38(6) of the GDPR. We disclose any other work Arysec does for you."
     },
     {
-      "title": "Depth Without A Headcount",
+      "title": "Depth without a headcount",
       "description": "You get privacy, security and engineering perspectives from a team rather than one hire, at a fixed monthly fee scoped to your processing footprint."
     },
     {
-      "title": "Easier Customer Privacy Reviews",
+      "title": "Easier customer privacy reviews",
       "description": "Procurement and vendor security questionnaires ask who your DPO is and to see your RoPA. Having named answers and current documents can shorten the review."
     },
     {
-      "title": "Continuity Through Change",
+      "title": "Continuity through change",
       "description": "If your officer leaves or is away, a second person already briefed on your organisation covers while a replacement is agreed. The documentation stays with you either way."
     }
   ],

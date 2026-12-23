@@ -158,7 +158,6 @@ module.exports = function bookPage(ctx) {
 
   return {
     path: '/book/',
-    design: 'site',
     title: 'Book a Free Cybersecurity Consultation | Arysec',
     description:
       'Pick a time for a free call with an Arysec consultant, by phone or Google Meet. Talk through ISO 27001, the DPDP Act, vCISO or internal audit.',

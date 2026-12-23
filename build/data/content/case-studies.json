@@ -1,99 +1,99 @@
 {
   "metaTitle": "Case Studies: Example Security Engagements",
   "metaDescription": "Example engagements from Arysec: ISO 27001 readiness, outsourced DPO, internal audit, VAPT, ransomware recovery and cloud security. No real client is described.",
-  "heroHeadline": "How Our Engagements Usually Run",
+  "heroHeadline": "How our engagements usually run",
   "heroSub": "Six examples of the kind of work we do. Each one sets out a common problem, how we would approach it and what a good result looks like.",
   "disclaimer": "These are representative examples of how this kind of work usually runs. They are not reports on a named client, and the results described are not a promise.",
   "caseStudies": [
     {
       "slug": "saas-iso-27001-certification",
-      "title": "Preparing a B2B SaaS Provider for ISO 27001 Certification",
+      "title": "Preparing a B2B SaaS provider for ISO 27001 certification",
       "sector": "B2B SaaS",
       "profile": "A Pune-headquartered B2B SaaS provider of mid-market size, selling a subscription platform to enterprise buyers in India, the United Kingdom and Singapore.",
       "services": ["iso-27001", "vciso"],
-      "challenge": "Enterprise deals were stalling in security review, and prospects had begun making ISO/IEC 27001 certification a condition of signing. The company had scattered policies, no risk register anyone maintained, and a security questionnaire process that consumed engineering time every month. Leadership wanted certification within the financial year without pulling the product team off the roadmap.",
+      "challenge": "Enterprise deals are stalling in security review, and prospects have begun making ISO/IEC 27001 certification a condition of signing. The company has scattered policies, no risk register that anyone maintains, and security questionnaires that take up engineering time every month. Leadership wants certification within the financial year without pulling the product team off its work.",
       "approach": [
-        "We drew the scope around the production platform and the teams that support it, with exclusions justified in writing.",
-        "A risk assessment method was agreed with the leadership team, then applied to produce owned risks and treatment decisions.",
-        "Annex A controls were selected against that register, and the Statement of Applicability recorded a reason for every inclusion and exclusion.",
-        "Someone who had not built the system carried out the internal audit before the certification body arrived. We supported the team through Stage 2."
+        "We draw the scope around the production platform and the teams that support it, with exclusions justified in writing.",
+        "We agree a risk assessment method with the leadership team, then use it to produce risks with owners and treatment decisions.",
+        "Annex A controls are selected against that register, and the Statement of Applicability records a reason for every inclusion and exclusion.",
+        "Someone who did not build the system carries out the internal audit before the certification body arrives. We support the team through Stage 2."
       ],
-      "outcome": "The company went into Stage 2 with a working system and the records to prove it. The certification body made the decision. Sales now answers most security questionnaires from a maintained control set rather than a fresh drafting exercise. The risk register, management review and internal audit programme have carried on running since handover."
+      "outcome": "The company goes into Stage 2 with a working system and the records to prove it. The certification body makes the decision. Sales can answer most security questionnaires from a maintained control set instead of drafting each one afresh. The risk register, management review and internal audit programme carry on after handover."
     },
     {
       "slug": "diagnostics-dpo-dpdp-act",
-      "title": "A Named DPO for a Diagnostics Network",
-      "sector": "Healthcare & Diagnostics",
+      "title": "A named DPO for a diagnostics network",
+      "sector": "Healthcare & diagnostics",
       "profile": "A Bengaluru-based diagnostics chain running collection centres across several southern states, with a consumer app patients use to book tests and read reports.",
       "services": ["dpo", "data-protection", "security-awareness-training"],
-      "challenge": "Health data moved between collection centres, a laboratory information system, a consumer app and several pathology partners, and nobody could describe the full picture in one document. The board had read enough about the DPDP Act 2023 to be uneasy about consent, retention and grievance handling, but there was no privacy owner and no process for answering a data principal who wrote in.",
+      "challenge": "Health data moves between collection centres, a laboratory information system, a consumer app and several pathology partners, and nobody can describe the full picture in one document. The board has read enough about the DPDP Act 2023 to be uneasy about consent, retention and grievance handling, but there is no privacy owner and no process for answering a data principal who writes in.",
       "approach": [
-        "We took the appointed DPO role, reporting to the board, and built a record of processing activities from system interviews.",
-        "Consent notices and the app's collection flows were rewritten with the product team so purpose and withdrawal were plainly stated.",
-        "Data principal requests got a published channel, a triage runbook and defined timelines, with the grievance route tested before launch.",
-        "Retention schedules, processor contract clauses and a breach notification playbook followed, backed by training for centre staff who handle reports."
+        "We take the appointed DPO role, reporting to the board, and build a record of processing activities from system interviews.",
+        "We rewrite consent notices and the app's collection flows with the product team, so purpose and withdrawal are plainly stated.",
+        "Data principal requests get a published channel, a triage runbook and defined timelines, with the grievance route tested before launch.",
+        "Retention schedules, processor contract clauses and a breach notification playbook follow, backed by training for centre staff who handle reports."
       ],
-      "outcome": "The organisation now has a standing DPO, a maintained record of processing and an answer it can give a regulator or a customer about where health data sits and how long it is kept. Rights requests are logged and closed on a defined clock. We recommend they confirm with counsel whether the Significant Data Fiduciary obligations reach them, as the DPDP framework's phased requirements take effect."
+      "outcome": "The organisation has a standing DPO, a maintained record of processing and an answer it can give a regulator or a customer about where health data sits and how long it is kept. Rights requests are logged and closed on a defined clock. We recommend that a client like this confirms with its lawyer whether the Significant Data Fiduciary duties reach it."
     },
     {
       "slug": "nbfc-internal-audit-programme",
-      "title": "Building an IT Internal Audit Programme at an NBFC",
-      "sector": "NBFC & Digital Lending",
+      "title": "Building an IT internal audit programme at an NBFC",
+      "sector": "NBFC & digital lending",
       "profile": "A Mumbai-headquartered NBFC lending through its own app and a set of sourcing partners across western India.",
       "services": ["internal-audit"],
-      "challenge": "Internal audit existed on paper but ran as an annual scramble ahead of the board meeting, with findings written broadly enough that nobody had to own them. IT and information security were barely covered. The audit committee wanted a programme with real coverage of access management, change control, outsourcing and the lending application, and evidence that issues actually closed.",
+      "challenge": "Internal audit exists on paper but runs as an annual scramble ahead of the board meeting, with findings written so broadly that nobody has to own them. IT and information security are barely covered. The audit committee wants a programme with real coverage of access management, change control, outsourcing and the lending application, and evidence that issues actually close.",
       "approach": [
-        "We built a risk-based audit universe covering the lending stack, core systems, vendor chain and the controls behind regulatory reporting.",
-        "Each audit ran to a written programme with sampling stated up front, so findings rested on evidence rather than opinion.",
-        "Reports were written to a single format: condition, criteria, cause, effect, named owner and a date the fix is due.",
-        "Follow-up testing became part of the cycle, and the audit committee received a standing view of open and overdue items."
+        "We build a risk-based audit universe covering the lending stack, core systems, vendor chain and the controls behind regulatory reporting.",
+        "Each audit runs to a written programme with sampling stated up front, so findings rest on evidence rather than opinion.",
+        "Reports are written to a single format: condition, criteria, cause, effect, named owner and a date the fix is due.",
+        "Follow-up testing is part of the cycle, and the audit committee gets a standing view of open and overdue items."
       ],
-      "outcome": "The audit committee now sees IT and information security coverage spread across the year instead of a single pre-board push. Findings carry an owner and a due date, and closure is tested rather than asserted. Management stopped arguing about whether an issue was real and started arguing about how quickly it could be fixed."
+      "outcome": "The audit committee sees IT and information security coverage spread across the year instead of a single push before the board meets. Findings carry an owner and a due date, and closure is tested rather than asserted. Management stops arguing about whether an issue is real and starts arguing about how quickly it can be fixed."
     },
     {
       "slug": "payments-vapt-critical-finding",
-      "title": "A VAPT That Found a Broken Authorisation Path",
-      "sector": "Payments & Fintech",
+      "title": "A VAPT that found a broken authorisation path",
+      "sector": "Payments & fintech",
       "profile": "A Gurugram-based payment aggregator serving online merchants across India, processing card and UPI transactions.",
       "services": ["vapt", "cybersecurity-consulting", "network-security"],
-      "challenge": "The company wanted a thorough test of its merchant onboarding APIs, which had grown quickly over several releases. This was separate from any audit a regulator requires, which may need a CERT-In empanelled auditor. Scope covered the merchant dashboard, the partner-facing APIs, the internal admin console and the network segments around them. The brief was to test properly rather than confirm that last year's report still held.",
+      "challenge": "The company wants a thorough test of its merchant onboarding APIs, which have grown quickly over several releases. This is separate from any audit a regulator requires, which may need a CERT-In empanelled auditor. Scope covers the merchant dashboard, the partner-facing APIs, the internal admin console and the network segments around them. The brief is to test properly, not to confirm that last year's report still holds.",
       "approach": [
-        "Testing followed OWASP ASVS and the OWASP Top 10 for the web tier, with authenticated runs from every merchant role.",
-        "Object-level authorisation was probed by hand across the onboarding APIs, replaying identifiers between two merchant accounts we controlled.",
-        "Our escalation path moved the critical finding to their security lead immediately, ahead of the report, with a temporary mitigation suggested.",
-        "Network testing then traced what the flaw could reach, checking segmentation between the merchant tier and the cardholder data environment."
+        "Testing follows OWASP ASVS and the OWASP Top 10 for the web tier, with authenticated runs from every merchant role.",
+        "Object-level authorisation is probed by hand across the onboarding APIs, replaying identifiers between two merchant accounts we control.",
+        "A critical finding goes to their security lead immediately, ahead of the report, with a temporary fix suggested.",
+        "Network testing then traces what the flaw could reach, checking segmentation between the merchant tier and the cardholder data environment."
       ],
-      "outcome": "The broken object-level authorisation let one merchant read another merchant's settlement records through a predictable identifier. We reported it by phone before the day's testing finished, and a gateway rule blocked the pattern while engineering shipped the real fix. Segmentation testing showed the path stopped short of the cardholder data environment. Our retest confirmed the correction held."
+      "outcome": "Say the flaw lets one merchant read another merchant's settlement records through a predictable identifier. We report it by phone before the day's testing finishes, and a gateway rule blocks the pattern while engineering ships the real fix. Segmentation testing shows whether the path stops short of the cardholder data environment. Our retest confirms that the correction holds."
     },
     {
       "slug": "logistics-ransomware-response",
-      "title": "Ransomware Response at a Freight and Logistics Operator",
-      "sector": "Logistics & Freight",
+      "title": "Ransomware response at a freight and logistics operator",
+      "sector": "Logistics & freight",
       "profile": "A Navi Mumbai freight and warehousing operator running branch offices and depots across several Indian states.",
       "services": ["incident-response", "it-infrastructure", "network-security"],
-      "challenge": "A Saturday morning call: file shares were encrypted, the transport management system would not start, and a ransom note sat on several desktops. Depots had moved to paper. The operator had backups, but nobody had tested a restore, and the first instinct in the room was to wipe machines and get moving again.",
+      "challenge": "A Saturday morning call: file shares are encrypted, the transport management system will not start, and a ransom note sits on several desktops. Depots have moved to paper. The operator has backups, but nobody has tested a restore, and the first instinct in the room is to wipe machines and get moving again.",
       "approach": [
-        "Containment came first: we isolated affected segments, disabled the compromised service accounts and preserved disk and memory images before anything was rebuilt.",
-        "Investigation traced entry to an exposed remote access service and mapped the intruder's movement against MITRE ATT&CK techniques.",
-        "Recovery ran to a sequenced plan, restoring the transport management system into a clean network segment and validating data before reconnecting depots.",
-        "Hardening followed the restore: multi-factor authentication on remote access, tiered administrative accounts, EDR across the estate and immutable backup copies."
+        "Containment comes first: we isolate affected segments, disable the compromised service accounts and preserve disk and memory images before anything is rebuilt.",
+        "Investigation traces how the intruder got in, such as an exposed remote access service, and maps their movement against MITRE ATT&CK techniques.",
+        "Recovery runs to a sequenced plan, restoring the transport management system into a clean network segment and validating data before reconnecting depots.",
+        "Hardening follows the restore: multi-factor authentication on remote access, tiered administrative accounts, EDR across the estate and immutable backup copies."
       ],
-      "outcome": "No ransom was paid. Core dispatch came back on clean infrastructure, then the wider estate, in an order the business agreed rather than the order things happened to break. The forensic account of entry and movement gave the board something to act on, and the immutable backup and remote access changes closed the route the intruder had used."
+      "outcome": "Core dispatch comes back on clean infrastructure, then the wider estate, in an order the business has agreed and without paying a ransom. The forensic account of entry and movement gives the board something to act on, and the backup and remote access changes close the route the intruder used."
     },
     {
       "slug": "engineering-firm-managed-it-cloud",
-      "title": "Managed IT and a Move to Cloud Security",
-      "sector": "Engineering Consultancy",
+      "title": "Managed IT and a move to cloud security",
+      "sector": "Engineering consultancy",
       "profile": "An Ahmedabad-headquartered engineering consultancy running several offices, plus site teams working from client locations.",
       "services": ["managed-it", "cloud-security", "it-infrastructure"],
-      "challenge": "IT was one overloaded manager and a break-fix vendor. Ageing servers sat in a room behind reception, design files were copied to personal drives so site teams could work, and nobody could say who held administrative rights. A lost laptop had already caused an uncomfortable conversation with a client. The firm wanted to move to the cloud without a bad month.",
+      "challenge": "IT is one overloaded manager and a break-fix vendor. Ageing servers sit in a room behind reception, design files are copied to personal drives so site teams can work, and nobody can say who holds administrative rights. A lost laptop has already caused an uncomfortable conversation with a client. The firm wants to move to the cloud without a bad month.",
       "approach": [
-        "We inventoried the estate first, then agreed what moved, what was retired and what stayed on site for licensing reasons.",
-        "Identity came before workloads: single sign-on, conditional access, multi-factor authentication and administrative roles separated from everyday accounts.",
-        "File and project data migrated in waves by office, each wave rehearsed on a Friday and cut over across the weekend.",
-        "Cloud posture management, device compliance policies and a service desk with defined response times took over once the migration settled."
+        "We list everything in use first, then agree what moves, what is retired and what stays on site for licensing reasons.",
+        "Identity comes before workloads: single sign-on, conditional access, multi-factor authentication and administrative roles separated from everyday accounts.",
+        "File and project data moves in waves by office, each wave rehearsed on a Friday and switched over across the weekend.",
+        "Cloud posture management, device compliance policies and a service desk with defined response times take over once the migration settles."
       ],
-      "outcome": "Site teams reach project data over managed identities instead of copying it to personal drives, and a lost device can now be wiped from the console. Administrative rights are named and reviewed. The firm runs on a single service desk with agreed response times, and CSPM findings on the cloud tenancy land with an owner rather than sitting unread."
+      "outcome": "Site teams reach project data over managed identities instead of copying it to personal drives, and a lost device can be wiped from the console. Administrative rights are named and reviewed. The firm runs on a single service desk with agreed response times, and CSPM findings on the cloud tenancy land with an owner rather than sitting unread."
     }
   ]
 }

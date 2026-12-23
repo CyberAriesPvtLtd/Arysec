@@ -2,14 +2,14 @@
   "slug": "cloud-security-essentials",
   "name": "Cloud Security Essentials",
   "shortName": "Cloud Security",
-  "category": "Technical Skills",
+  "category": "Technical skills",
   "format": "Hands-on labs in a sandbox account, live online or on-site",
   "duration": "2 days, per cloud platform",
   "level": "Engineers and platform teams",
   "metaTitle": "Cloud Security Training for AWS, Azure and GCP",
   "metaDescription": "Two-day hands-on cloud security training for AWS, Azure or Google Cloud: identity, network boundaries, storage exposure, logging and common wrong settings.",
   "cardSummary": "The identity, storage and logging mistakes behind most cloud incidents, found and fixed in a live sandbox account.",
-  "heroHeadline": "Most Cloud Breaches Are a Configuration, Not an Exploit",
+  "heroHeadline": "Most cloud breaches are a configuration, not an exploit",
   "heroSub": "Two days in a sandbox account finding the things that actually cause incidents: over-broad roles, a storage bucket someone opened for a demo, keys in a build log, and logging that was never switched on in the region where it mattered.",
   "definition": {
     "question": "What is cloud security training?",
@@ -30,7 +30,7 @@
     }
   ],
   "intro": {
-    "heading": "The Misconfiguration Is the Attack",
+    "heading": "The misconfiguration is the attack",
     "paragraphs": [
       "Cloud incidents rarely start with a novel exploit. They start with an identity that can do more than anyone realised, a storage object made public for a quick demo, or an access key committed to a repository two years ago and never rotated. None of that is exotic, and all of it is findable before an attacker finds it.",
       "The course runs in a sandbox account deliberately built with those problems in it. Delegates enumerate permissions the way an attacker would, follow a privilege escalation path, find exposed data, and then close each gap and verify the fix.",
@@ -38,7 +38,7 @@
     ]
   },
   "outcomes": {
-    "heading": "What Your Platform Team Gains",
+    "heading": "What your platform team gains",
     "intro": "The point is a shorter list at the next cloud configuration review, and detection that fires before a customer notices.",
     "items": [
       "A hardening baseline for your platform, aligned to the CIS Benchmark",
@@ -51,67 +51,67 @@
     ]
   },
   "modules": {
-    "heading": "Lab Modules",
+    "heading": "Lab modules",
     "items": [
       {
-        "title": "Identity and Privilege",
+        "title": "Identity and privilege",
         "description": "Roles, policies and trust relationships. Enumerating effective permissions, finding escalation paths through pass-role and assume-role chains, and cutting privilege without breaking deployments."
       },
       {
-        "title": "Storage and Data Exposure",
+        "title": "Storage and data exposure",
         "description": "Buckets, blobs, snapshots and managed database endpoints. Finding what is reachable from the internet, what is reachable from any authenticated account, and what encryption actually protects."
       },
       {
-        "title": "Network Boundaries",
+        "title": "Network boundaries",
         "description": "Security groups, network security groups and firewall rules, private endpoints, egress control, and the management interfaces that quietly stay open to the world."
       },
       {
-        "title": "Secrets and Keys",
+        "title": "Secrets and keys",
         "description": "Managed secret stores, workload identity instead of long-lived keys, rotation, and finding credentials already leaked into images, build logs and repositories."
       },
       {
-        "title": "Logging and Detection",
+        "title": "Logging and detection",
         "description": "Audit logs across every region and subscription, log integrity, retention that meets your obligations, and alerting on the small set of events that reliably precede an incident."
       },
       {
-        "title": "Guardrails and Drift",
+        "title": "Guardrails and drift",
         "description": "Preventive policy, infrastructure-as-code scanning in the pipeline, and detecting configuration drift when someone fixes production by hand at midnight."
       }
     ]
   },
   "delivery": [
     {
-      "title": "Platform Selection",
+      "title": "Platform selection",
       "description": "One cloud per cohort. Multi-cloud teams run consecutive cohorts — a combined session covers three consoles badly rather than one well."
     },
     {
-      "title": "Sandbox Provisioning",
+      "title": "Sandbox provisioning",
       "description": "We provision isolated accounts with the misconfigurations pre-planted, so nothing touches your production estate and everyone starts from the same state."
     },
     {
-      "title": "Two Lab Days",
+      "title": "Two lab days",
       "description": "Day one attacks and fixes identity, storage and network. Day two builds the detection and guardrails that stop the same problems returning."
     },
     {
-      "title": "Baseline Handover",
+      "title": "Baseline handover",
       "description": "The hardening baseline, detection rules and policy examples are handed over as code, so they can go straight into your own repositories."
     }
   ],
   "benefits": [
     {
-      "title": "Fewer Findings at the Next Review",
+      "title": "Fewer findings at the next review",
       "description": "Cloud configuration reviews repeat the same findings year after year in most organisations. Teams that have fixed them by hand once stop creating them."
     },
     {
-      "title": "Detection Where There Was None",
+      "title": "Detection where there was none",
       "description": "Audit logging is often left off in regions nobody checks. The labs show your team how to find those gaps in your own accounts."
     },
     {
-      "title": "Least Privilege That Ships",
+      "title": "Least privilege that ships",
       "description": "Privilege reduction usually stalls because nobody knows what will break. The enumeration method taught here makes the change measurable rather than a gamble."
     },
     {
-      "title": "Guardrails Instead of Nagging",
+      "title": "Guardrails instead of nagging",
       "description": "Preventive policy in the pipeline removes a whole class of review comments and stops the argument being had again next quarter."
     }
   ],

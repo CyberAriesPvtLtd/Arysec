@@ -1,8 +1,11 @@
 'use strict';
 
-const { esc, each, list } = require('../../lib/html');
-const { icon } = require('../../lib/icons');
+const { esc, each } = require('../../lib/html');
+const P = require('../parts');
 const C = require('../components');
+
+/** Backgrounds in turn, so eight long sections stay easy to tell apart. */
+const TONES = ['mist', 'white', 'petrol'];
 
 module.exports = function industriesPage(ctx) {
   const company = ctx.config.company;
@@ -12,61 +15,38 @@ module.exports = function industriesPage(ctx) {
     { label: 'Industries', href: '/industries/' },
   ];
 
-  const blocks = d.industries.map(
-    (ind, i) => `
-        <article class="industry-block${i % 2 === 1 ? ' reverse' : ''}" id="${esc(ind.slug)}">
-          <div class="reveal">
-            <h2>${esc(ind.name)}</h2>
-            <p class="industry-summary">${esc(ind.summary)}</p>
-            <h3 class="industry-subhead">What we see in this sector</h3>
-            ${list(ind.challenges, 'service-list')}
-            <div class="chip-row">
-              ${each(ind.regulations, (r) => `<span class="chip">${esc(r)}</span>`)}
-            </div>
+  const content =
+    P.head({
+      trail,
+      title: 'Cybersecurity by industry',
+      line: d.heroHeadline,
+      sub: d.heroSub,
+      actions: `${P.bookBtn(ctx)} ${P.link('/services/', 'Browse services')}`,
+      panel: P.board({ title: 'Find your industry', rows: d.industries.map((i) => ({ label: i.name, href: `#${i.slug}` })) }),
+    }) +
+    P.stack([
+      ...d.industries.map((ind, i) =>
+        P.band(
+          TONES[i % 3],
+          ind.name,
+          `
+        <div class="pair pair-rules">
+          <div><h3>What we see</h3>${P.ticks(ind.challenges, true)}</div>
+          <div><h3>How we help</h3><ul class="ticks">${each(ind.howWeHelp, (h) => `<li>${P.marker('is-done')}<span><strong>${esc(h.title)}</strong>${esc(h.description)}</span></li>`, '')}</ul></div>
+          <div class="pair-low">
+            <h3>Rules and standards that often apply</h3>
+            <ul class="tags">${each(ind.regulations, (r) => `<li>${esc(r)}</li>`, '')}</ul>
           </div>
-          <div class="feature-visual reveal delay-1">
-            <h3>How we help</h3>
-            <div class="benefit-stack">
-              ${each(
-                ind.howWeHelp,
-                (h) => `<div class="benefit-item">
-                <span class="benefit-marker" aria-hidden="true">${icon('check-square')}</span>
-                <div><h4>${esc(h.title)}</h4><p>${esc(h.description)}</p></div>
-              </div>`
-              )}
-            </div>
-          </div>
-        </article>`
-  );
-
-  const content = `
-${C.pageHero({
-  trail,
-  kicker: 'Cybersecurity by Industry',
-  title: d.heroHeadline,
-  sub: d.heroSub,
-  actions: C.btn('/contact/', 'Discuss Your Sector', 'btn-primary') + C.btn('/services/', 'Browse Services', 'btn-outline'),
-})}
-
-    <section class="section-sm">
-      <div class="container">
-        <nav class="jump-nav reveal" aria-label="Industries">
-          ${each(d.industries, (ind) => `<a class="jump-link" href="#${esc(ind.slug)}">${esc(ind.name)}</a>`)}
-        </nav>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-${C.join(blocks)}
-      </div>
-    </section>
-
-${C.ctaBanner({
-  title: 'Every Sector Has Its Own Threat Model',
-  text: 'Tell us what you do and who regulates you. We will bring the sector context to the first conversation.',
-  actions: C.btn('/book/', 'Book a Free Consultation', 'btn-light') + C.btn(company.phoneHref, company.phoneDisplay, 'btn-outline'),
-})}`;
+        </div>`,
+          { id: ind.slug, intro: ind.summary }
+        )
+      ),
+      P.talk(ctx, {
+        title: 'Tell us what you do and who regulates you',
+        text: 'We will bring what we know of your sector to the first conversation.',
+        tone: 'petrol',
+      }),
+    ]);
 
   return {
     path: '/industries/',

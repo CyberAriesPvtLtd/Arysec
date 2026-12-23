@@ -1,8 +1,11 @@
 'use strict';
 
-const { esc, each } = require('../../lib/html');
+const { esc } = require('../../lib/html');
+const P = require('../parts');
 const C = require('../components');
 const schema = require('../../lib/schema');
+
+const row = (a) => ({ href: `/insights/${a.slug}/`, title: a.title, text: a.excerpt, meta: `${a.category}, ${a.readingTime}` });
 
 /** Insights index page. */
 function insightsIndex(ctx) {
@@ -13,41 +16,22 @@ function insightsIndex(ctx) {
   ];
   const articles = ctx.config.articles.map((slug) => ctx.content[`article-${slug}`]);
 
-  const content = `
-${C.pageHero({
-  trail,
-  kicker: 'Cybersecurity & Compliance Insights',
-  title: 'Writing From Our',
-  titleAccent: 'Practitioners',
-  sub: 'Practical, specific writing on the standards, threats, and decisions our clients are working through. No gated forms, no sales sequences.',
-})}
-
-    <section class="section">
-      <div class="container">
-        <div class="grid-3">
-          ${each(
-            articles,
-            (a, i) => `<article class="article-card ${i % 3 === 0 ? 'reveal' : `reveal delay-${i % 3}`}">
-            <a href="/insights/${esc(a.slug)}/">
-              <span class="article-meta">
-                <span class="resource-type">${esc(a.category)}</span>
-                <span class="article-time">${esc(a.readingTime)}</span>
-              </span>
-              <h2>${esc(a.title)}</h2>
-              <p>${esc(a.excerpt)}</p>
-              <span class="text-link">Read article <span aria-hidden="true">&rarr;</span></span>
-            </a>
-          </article>`
-          )}
-        </div>
-      </div>
-    </section>
-
-${C.ctaBanner({
-  title: 'Have a Question These Do Not Answer?',
-  text: 'Our consultants are happy to talk through your situation, whether or not it leads to an engagement.',
-  actions: C.btn('/contact/', 'Get in Touch', 'btn-light') + C.btn(`mailto:${company.email}`, company.email, 'btn-outline'),
-})}`;
+  const content =
+    P.docHead({
+      trail,
+      title: 'Cybersecurity and compliance guides',
+      sub: 'Practical writing on the standards, threats and decisions our clients are working through. Free to read, with no form to fill in.',
+    }) +
+    P.stack(
+      [
+        P.band('white', null, P.rows(articles.map(row), 'h2')),
+        P.talk(ctx, {
+          title: 'Have a question these do not answer?',
+          text: 'Our consultants are happy to talk through your situation, whether or not it leads to any work.',
+        }),
+      ],
+      'mist'
+    );
 
   return {
     path: '/insights/',
@@ -83,73 +67,44 @@ function articlePage(ctx, slug) {
   // The next three in the list, wrapping round, so every article is linked from others.
   const all = ctx.config.articles;
   const at = all.indexOf(slug);
-  const others = [1, 2, 3]
-    .map((n) => all[(at + n) % all.length])
-    .map((s) => ctx.content[`article-${s}`]);
+  const others = [1, 2, 3].map((n) => all[(at + n) % all.length]).map((s) => ctx.content[`article-${s}`]);
 
-  const content = `
-    <section class="page-hero page-hero-article">
-      <div class="container-narrow">
-        ${C.breadcrumbs(trail)}
-        <span class="article-meta">
-          <span class="resource-type">${esc(a.category)}</span>
-          <span class="article-time">${esc(a.readingTime)}</span>
-          <span class="article-time">Updated <time datetime="${esc(dates.modified)}">${esc(C.longDate(dates.modified))}</time></span>
-        </span>
-        <h1>${esc(a.title)}</h1>
-        <p class="page-hero-sub">${esc(a.excerpt)}</p>
-      </div>
-    </section>
+  const services = ctx.config.articleServices[slug]
+    .map((s) => `<a href="/services/${esc(s)}/">${esc(ctx.services[s].name)}</a>`)
+    .join(', ');
 
-    <section class="section">
-      <div class="container-narrow">
-        <div class="takeaways reveal">
-          <h2>Key takeaways</h2>
-          <ul class="service-list">${a.keyTakeaways.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-        </div>
-        ${C.docToc(a.sections)}
-        ${C.documentSections(a.sections)}
-        <p class="related-links">Related services:
-          ${ctx.config.articleServices[slug]
-            .map((s) => `<a href="/services/${esc(s)}/">${esc(ctx.services[s].name)}</a>`)
-            .join(', ')}.
-        </p>
-        <div class="article-foot reveal">
-          <p>
-            Written by the ${esc(company.name)} team. If this raised a question about your own environment,
-            <a href="/contact/">get in touch</a> — we are happy to talk it through.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="container">
-        ${C.sectionHead({ eyebrow: 'More Insights', title: 'Related Reading' })}
-        <div class="grid-3">
-          ${each(
-            others,
-            (o, i) => `<article class="article-card ${i === 0 ? 'reveal' : `reveal delay-${i}`}">
-            <a href="/insights/${esc(o.slug)}/">
-              <span class="article-meta">
-                <span class="resource-type">${esc(o.category)}</span>
-                <span class="article-time">${esc(o.readingTime)}</span>
-              </span>
-              <h3>${esc(o.title)}</h3>
-              <p>${esc(o.excerpt)}</p>
-              <span class="text-link">Read article <span aria-hidden="true">&rarr;</span></span>
-            </a>
-          </article>`
-          )}
-        </div>
-      </div>
-    </section>
-
-${C.ctaBanner({
-  title: 'Need Help Applying This?',
-  text: 'Our consultants can help you apply this to your own organisation.',
-  actions: C.btn('/book/', 'Book a Free Consultation', 'btn-light') + C.btn('/services/', 'Browse Services', 'btn-outline'),
-})}`;
+  const content =
+    P.docHead({
+      trail,
+      title: a.title,
+      sub: a.excerpt,
+      meta: `${esc(a.category)}, ${esc(a.readingTime)}. Updated <time datetime="${esc(dates.modified)}">${esc(C.longDate(dates.modified))}</time>`,
+    }) +
+    P.stack(
+      [
+        P.band(
+          'white',
+          null,
+          `<div class="reading">
+          ${P.contents(a.sections)}
+          <article>
+            <aside class="takeaways on-dark" aria-labelledby="take-h"><h2 id="take-h">The short version</h2>${P.ticks(a.keyTakeaways)}</aside>
+            ${P.documentBody(a.sections)}
+            <div class="doc-end">
+              <p>Written by the ${esc(company.name)} team.</p>
+              <p>Services that cover this: ${services}.</p>
+            </div>
+          </article>
+        </div>`
+        ),
+        P.band('mist', 'Read next', P.rows(others.map(row))),
+        P.talk(ctx, {
+          title: 'Need help applying this?',
+          text: 'Tell us how it affects your organisation, and we will tell you what we would do first.',
+        }),
+      ],
+      'mist'
+    );
 
   return {
     path,

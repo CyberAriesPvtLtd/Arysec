@@ -2,11 +2,11 @@
   "slug": "it-infrastructure",
   "name": "IT Infrastructure Management",
   "shortName": "IT Infrastructure",
-  "category": "IT Services",
+  "category": "IT services",
   "metaTitle": "Infrastructure Design, Build & Lifecycle Management",
   "metaDescription": "Arysec designs, builds and refreshes server, network, storage and virtualisation infrastructure, hardened to CIS Benchmarks with resilience and runbooks.",
   "cardSummary": "Design, build and lifecycle management for server, network, storage and virtualisation estates, including hybrid cloud, high availability architecture, CIS hardening and documented failover procedures.",
-  "heroHeadline": "Infrastructure Designed for the Next Five Years",
+  "heroHeadline": "Infrastructure designed for the next five years",
   "heroSub": "We design, build and refresh the servers, networks, storage and virtualisation your applications sit on, harden it to published benchmarks, and hand over documentation and runbooks so the design does not live in one engineer's memory.",
   "definition": {
     "question": "What is IT infrastructure management?",
@@ -22,12 +22,12 @@
       "label": "Redundancy where it counts"
     },
     {
-      "value": "Five-Year",
+      "value": "Five-year",
       "label": "Refresh and capacity roadmap"
     }
   ],
   "intro": {
-    "heading": "Design Decisions You Live With",
+    "heading": "Design decisions you live with",
     "paragraphs": [
       "Most infrastructure is not designed. It builds up piece by piece. A hypervisor host bought for one project, a switch stack extended twice because a port ran out, a storage array sized for the data volumes of four years ago, a domain controller nobody has rebooted since the last power cut because nobody is quite sure what still authenticates against it. Each decision was reasonable on the day it was made. The compound result is an estate where no one can say which workloads survive the loss of a single rack, where a firmware upgrade is deferred indefinitely because the maintenance window was never agreed, and where the recovery plan assumes a restore that has not been tested end to end. The failure, when it comes, is rarely exotic. A power supply dies in a host that has only one. A certificate expires on a service nobody documented. Virtual machine sprawl quietly consumes the headroom you were relying on for failover.",
       "We design infrastructure to written requirements and then build it. That starts with what the platform has to do: how many users, how much traffic, which applications are critical, how quickly each must recover and how much it will grow over three to five years. The detailed work follows from there. We size servers and virtual machines from measured use, not a vendor's rule of thumb. We choose storage by how the data is used and how fast it must be restored. We plan the office network, the links between sites and the directory that controls logins. Where private or hybrid cloud fits, we decide what goes where, and set out data location, speed and licence costs before anything moves.",
@@ -35,36 +35,36 @@
     ]
   },
   "capabilities": {
-    "heading": "What We Design and Build",
+    "heading": "What we design and build",
     "items": [
       {
-        "title": "Compute and Virtualisation",
+        "title": "Compute and virtualisation",
         "description": "Host sizing and hypervisor design on VMware vSphere, Hyper-V or KVM, with cluster layout, resource pools, affinity rules and failover capacity calculated from the peaks your own monitoring recorded."
       },
       {
-        "title": "Network Architecture",
+        "title": "Network architecture",
         "description": "Campus and data centre switching, routing, VLAN segmentation, wireless coverage, WAN circuits and SD-WAN overlays, designed for resilience, quality of service and clear separation between user, server and management traffic."
       },
       {
-        "title": "Storage and Data Services",
+        "title": "Storage and data services",
         "description": "Tiered storage design across SAN, NAS and hyperconverged platforms, with capacity modelling, snapshot and replication policy, and backup architecture written to the recovery time and recovery point targets you signed off."
       },
       {
-        "title": "Directory and Identity Services",
+        "title": "Directory and identity services",
         "description": "Active Directory, Entra ID and hybrid identity design covering forest and domain structure, group policy, DNS and DHCP, certificate services, privileged account separation and replication topology across your sites."
       },
       {
-        "title": "Hybrid and Private Cloud",
+        "title": "Hybrid and private cloud",
         "description": "Workload placement between on-premises platforms, colocation and public cloud, with connectivity design, data residency assessment, licence implications and a frank view of what should not move at all."
       },
       {
-        "title": "Resilience and Continuity",
+        "title": "Resilience and continuity",
         "description": "High availability at each tier, clustering and replication between sites, rehearsed failover procedures, and a disaster recovery design mapped to the business impact analysis rather than assumed from the hardware."
       }
     ]
   },
   "deliverables": {
-    "heading": "Drawings, Baselines and Runbooks",
+    "heading": "Drawings, baselines and runbooks",
     "intro": "A rack full of correctly configured equipment is worth little if nobody can explain it. These documents carry the reasoning, the topology and the operating detail.",
     "items": [
       "High-level and low-level infrastructure design documents",
@@ -87,29 +87,29 @@
       "description": "Requirements become a written design: topology, sizing, resilience targets, hardening standard, migration approach and a bill of materials. You review and approve it before anything is ordered or racked."
     },
     {
-      "title": "Build and Migrate",
+      "title": "Build and migrate",
       "description": "Kit is staged and configured to the agreed baseline, then workloads move in waves with a tested rollback at each step. Cutovers run in agreed windows, and the old platform is held until acceptance."
     },
     {
-      "title": "Operate and Refresh",
+      "title": "Operate and refresh",
       "description": "Documentation and operating procedures are handed over, monitoring thresholds set, and the refresh calendar published. Capacity and support expiry are reviewed each quarter so the next investment is planned, not forced."
     }
   ],
   "benefits": [
     {
-      "title": "Failure Modes You Know",
+      "title": "Failure modes you know",
       "description": "Single points of failure are identified during design and either removed or accepted in writing, so an outage becomes a known scenario with a rehearsed response."
     },
     {
-      "title": "Spend That Is Planned",
+      "title": "Spend that is planned",
       "description": "Capacity thresholds and support expiry dates drive a refresh calendar, so hardware investment lands in next year's capital plan instead of an emergency order after something fails."
     },
     {
-      "title": "Hardening You Can Show",
+      "title": "Hardening you can show",
       "description": "Builds follow CIS Benchmarks with every deviation recorded, so a PCI DSS 4.0.1 or ISO/IEC 27001:2022 assessor reads the configuration record instead of taking your word for it."
     },
     {
-      "title": "Documented Design Rationale",
+      "title": "Documented design rationale",
       "description": "Every sizing calculation, topology choice and accepted deviation is written down with the reason behind it, so the next change starts from evidence and not from guesswork."
     }
   ],

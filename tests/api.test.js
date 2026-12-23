@@ -92,29 +92,27 @@ const validContact = () => ({
 test('pages reference content-hashed assets, so a rebuild is never served stale', async () => {
   // Fixed asset names meant a browser kept the previous stylesheet from its own
   // cache for hours after a deploy — new markup styled by the old CSS.
-  // Home uses the new design's files; the other pages still use the first set.
-  const pages = [['/', 'site', 'site'], ['/about/', 'styles', 'main']];
-  for (const [url, css, js] of pages) {
+  for (const url of ['/', '/about/', '/services/vciso/']) {
     const res = await get(url);
     assert.equal(res.status, 200);
-    assert.match(res.body, new RegExp(`<link rel="stylesheet" href="/css/${css}\\.[0-9a-f]{8}\\.css">`));
-    assert.match(res.body, new RegExp(`<script src="/js/${js}\\.[0-9a-f]{8}\\.js" defer></script>`));
+    assert.match(res.body, new RegExp(`<link rel="stylesheet" href="/css/site\\.[0-9a-f]{8}\\.css">`));
+    assert.match(res.body, new RegExp(`<script src="/js/site\\.[0-9a-f]{8}\\.js" defer></script>`));
   }
 });
 
 test('a fingerprinted asset is served immutable', async () => {
-  for (const [url, css] of [['/', /--orange: #fb6a16/], ['/about/', /--accent: #b7410e/]]) {
+  for (const url of ['/', '/about/']) {
     const page = await get(url);
     const href = page.body.match(/href="(\/css\/[a-z]+\.[0-9a-f]{8}\.css)"/)[1];
     const res = await get(href);
     assert.equal(res.status, 200);
     assert.match(res.headers['cache-control'], /immutable/);
-    assert.match(res.body, css);
+    assert.match(res.body, /--orange: #fb6a16/);
   }
 });
 
 test('visitor measurement loads from our own origin, not a CDN', async () => {
-  // Vercel Web Analytics is cookieless — it is not gated by the cookie notice —
+  // Vercel Web Analytics is cookieless, so it needs no consent —
   // but it must stay same-origin so script-src 'self' allows it.
   for (const url of ['/', '/about/']) {
     const page = await get(url);
@@ -177,11 +175,11 @@ test('the main host cannot reach academy files by path', async () => {
 test('each host serves its own 404 page', async () => {
   const academy = await get('/no-such-page/', 'academy.arysec.in');
   assert.equal(academy.status, 404);
-  assert.match(academy.body, /Academy Home/);
+  assert.match(academy.body, /Go to the Academy home page/);
 
   const main = await get('/no-such-page/');
   assert.equal(main.status, 404);
-  assert.match(main.body, /All Services/);
+  assert.match(main.body, /All services/);
 });
 
 test('health endpoint responds', async () => {
