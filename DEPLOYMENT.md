@@ -268,9 +268,23 @@ expressible in `vercel.json`:
 
 1. Add `academy.arysec.in` as a domain on the project.
 2. Point the DNS record for it at Vercel as the dashboard instructs.
-3. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `IP_HASH_SALT`, then
-   redeploy and send yourself a test enquiry. Email is the only record of a
-   submission on Vercel.
+3. Set the mail variables below, then redeploy and send one test through each form.
+   Email is the only record of a submission on Vercel.
+
+| Variable | What to put there |
+| --- | --- |
+| `SMTP_HOST` | Your mail provider's sending server |
+| `SMTP_PORT` | `587`, or `465` if your provider asks for it. Port 465 is treated as secure automatically |
+| `SMTP_USER`, `SMTP_PASS` | The mailbox that sends the messages, and its app password. Mark the password as Sensitive |
+| `MAIL_FROM` | Optional. Leave it out to send from `SMTP_USER`. Most providers refuse any other address |
+| `MAIL_TO` | The inbox for enquiries, resource requests and newsletter sign-ups. Default `info@arysec.in` |
+| `MAIL_CAREERS_TO` | The inbox for job applications. Default `careers@arysec.in` |
+| `MAIL_ACADEMY_TO` | The inbox for Academy enquiries. Default: the same as `MAIL_TO` |
+| `IP_HASH_SALT` | Any long random text |
+
+`DB_FILE` and `UPLOAD_DIR` do nothing on Vercel. If the staff onboarding form is in use and
+`server/AppsScript.gs` has changed, paste the new version into the Apps Script project and
+deploy it again. Merging does not update it.
 
 Until the domain is attached, the rewrite has no host to match and the academy is
 only reachable through the redirect from the main domain.

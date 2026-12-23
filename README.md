@@ -98,7 +98,7 @@ markdown syntax, or HTML entities before a page is generated.
 - **`llms.txt`** is generated for both sites from the same data as the pages.
 - **`build/data/page-dates.json`** gives each page a real "last changed" date for the sitemap. The build
   updates it; commit it with your content change.
-- **Profiles**: add real social and directory URLs to `organisation.profiles` in the config files.
+- **Profiles**: add real social and directory URLs to `company.profiles` in the config files.
 
 ### Editing content
 
@@ -137,7 +137,7 @@ stored and the failure is logged — an email outage never loses an enquiry.
 **On Vercel this is different.** Functions there have no permanent disk, so a stored submission is
 gone when the instance is recycled and email is the only copy. If the email cannot be sent, the API
 returns a 503 and the form offers the visitor a pre-filled email instead of a false "received".
-Set the `SMTP_*` variables in the Vercel project, or no enquiry will arrive.
+Set the mail variables in the Vercel project (`DEPLOYMENT.md`, section 5a), or no enquiry will arrive.
 
 ### Security controls
 
@@ -236,8 +236,8 @@ These need a decision or a real value from Arysec — the site is otherwise comp
 3. **Confirm the founder bio and team claims** in `build/templates/pages/about.js` — the sector
    experience, the 50+ team size, and the certification list in `build/data/company.js` are stated as
    fact and should be verified by the company before publication.
-4. **Confirm the headline statistics** in `build/data/company.js` (`stats`): 250+ engagements and
-   15+ industries are placeholders that should reflect real figures.
+4. **Confirm the headline statistics** in `build/data/company.js` (`stats`), especially the 50+
+   team size.
 5. **Set up the mailboxes** `info@`, `careers@`, and `security@` at arysec.in, and configure SMTP
    in the Vercel project's environment variables (or `.env` on your own server). The responsible disclosure policy publishes `security@arysec.in` as a commitment.
 6. **Set `IP_HASH_SALT`** to a long random value so log correlation survives restarts.
