@@ -40,7 +40,7 @@
       ]
     },
     {
-      "source": "/(css/site\\.c889a59c\\.css|js/site\\.596464e4\\.js|css/onboarding\\.9e021db8\\.css|js/onboarding\\.0102e223\\.js|js/book\\.404afe85\\.js|assets/fonts/anek-latin\\.woff2)",
+      "source": "/(css/site\\.17078d2a\\.css|js/site\\.c0438de5\\.js|css/onboarding\\.1735d05a\\.css|js/onboarding\\.4de772af\\.js|js/book\\.5464196d\\.js|assets/fonts/anek-latin\\.woff2)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -49,7 +49,7 @@
       ]
     },
     {
-      "source": "/((?!css/site\\.c889a59c\\.css|js/site\\.596464e4\\.js|css/onboarding\\.9e021db8\\.css|js/onboarding\\.0102e223\\.js|js/book\\.404afe85\\.js|assets/fonts/anek-latin\\.woff2)(?:css|js|assets/fonts)/.*)",
+      "source": "/((?!css/site\\.17078d2a\\.css|js/site\\.c0438de5\\.js|css/onboarding\\.1735d05a\\.css|js/onboarding\\.4de772af\\.js|js/book\\.5464196d\\.js|assets/fonts/anek-latin\\.woff2)(?:css|js|assets/fonts)/.*)",
       "headers": [
         {
           "key": "Cache-Control",
