@@ -76,7 +76,7 @@ module.exports = function bookPage(ctx) {
             <dl>
               ${each(summary, ([key, label]) => `<div data-slip="${key}">${U.marker()}<dt>${label}</dt><dd>${key === 'name' ? 'Not filled in yet' : 'Not chosen yet'}</dd></div>`)}
             </dl>
-            <p class="slip-note">Would you rather talk now? Call <a href="${esc(company.phoneHref)}">${esc(company.phoneDisplay)}</a>, Monday to Friday, 9:00 am to 6:00 pm India time.</p>
+            <p class="slip-note">Would you rather talk now? Call <a href="${esc(company.phoneHref)}">${esc(company.phoneDisplay)}</a>, ${esc(company.hours)}.</p>
           </aside>
 
           <fieldset class="pick details">
@@ -103,7 +103,7 @@ module.exports = function bookPage(ctx) {
             )}
             </div>
             <div class="field consent" data-field="consent">
-              <label><input id="consent" name="consent" type="checkbox" value="yes" required aria-describedby="consent-error"><span>${esc(company.name)} may use these details to arrange and hold this call, as the <a href="/privacy-policy/">privacy policy</a> explains.</span></label>
+              <label><input id="consent" name="consent" type="checkbox" value="yes" required aria-describedby="consent-error"><span>I agree that ${esc(company.name)} may use these details to arrange and hold this call, as the <a href="/privacy-policy/">privacy policy</a> explains.</span></label>
               <p class="field-error" id="consent-error" hidden></p>
             </div>
             <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>

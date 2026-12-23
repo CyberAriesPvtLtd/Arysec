@@ -41,7 +41,7 @@ module.exports = function careersPage(ctx) {
   ];
   const mail = `<a href="mailto:${esc(company.careersEmail)}">${esc(company.careersEmail)}</a>`;
 
-  const role = (r) => `<details class="role" id="${esc(r.slug)}" name="role">
+  const role = (r) => `<details class="role" id="${esc(r.slug)}">
             <summary><h3>${esc(r.title)}</h3><span class="role-meta">${esc(r.team)}. ${esc(r.location)}, ${esc(r.type.toLowerCase())}, ${esc(r.experience)}</span></summary>
             <div class="role-body">
               <p>${esc(r.summary)}</p>
@@ -77,7 +77,7 @@ module.exports = function careersPage(ctx) {
       P.field('message', 'Why does this role interest you?', { id: 'c-message', wide: true, rows: 5, attrs: 'minlength="10" maxlength="4000"' }),
       P.consent(
         'c-consent',
-        `${esc(company.name)} may use my application details as the <a href="/privacy-policy/">privacy policy</a> explains.`
+        `I agree that ${esc(company.name)} may use my application details as the <a href="/privacy-policy/">privacy policy</a> explains.`
       ),
     ],
   });

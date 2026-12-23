@@ -64,7 +64,7 @@ module.exports = function aboutPage(ctx) {
         `${P.pillars(co.teamGroups)}
         <h3 class="list-title">Certifications held across our team</h3>
         <ul class="tags">${each(co.certifications, (c) => `<li>${esc(c)}</li>`, '')}</ul>`,
-        { id: 'team', intro: 'We tell you who will work on your project, and what they hold, before it starts.' }
+        { id: 'team', intro: 'We tell you who will work on your project before it starts.' }
       ),
       P.band('mist', 'How we are different', P.items(co.differentiators)),
       P.band(

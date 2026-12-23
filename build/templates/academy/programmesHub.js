@@ -33,6 +33,9 @@ module.exports = function programmesHub(ctx) {
     }) +
     P.stack([
       ...groups.map((g, i) => P.band(TONES[i], g.name, P.rows(g.programmes.map((p) => programmeRow(ctx, p.slug))), { id: g.id, intro: g.blurb })),
+      P.band('white', 'Standards the programmes follow', P.items(ctx.config.frameworks), {
+        intro: 'We write the programmes against the standards your auditors and customers ask about.',
+      }),
       P.talk(ctx, {
         title: 'Not sure which track you need?',
         text: 'Describe the team and what prompted the question. We will recommend the smallest programme that answers it, or tell you if training is not the answer.',

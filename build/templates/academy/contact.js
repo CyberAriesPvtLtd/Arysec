@@ -36,7 +36,7 @@ module.exports = function academyContactPage(ctx) {
         attrs: 'minlength="10" maxlength="4000"',
         hint: 'Who needs training, by when, and what started it: an audit, a near miss, a customer questionnaire.',
       }),
-      P.consent('consent', `${esc(company.legalName)} may store and use these details to reply to my enquiry, as the <a href="${esc(privacy)}">privacy policy</a> explains.`),
+      P.consent('consent', `I agree that ${esc(company.legalName)} may store and use these details to reply to my enquiry, as the <a href="${esc(privacy)}">privacy policy</a> explains.`),
     ],
   });
 
@@ -53,7 +53,7 @@ module.exports = function academyContactPage(ctx) {
           ['Phone', `<a href="${esc(company.phoneHref)}">${esc(company.phoneDisplay)}</a>`],
           ['Email', `<a href="mailto:${esc(company.email)}">${esc(company.email)}</a>`],
           ['Office', `${esc(company.legalName)}, ${esc(company.streetAddress)}, ${esc(company.city)} ${esc(company.postalCode)}`],
-          ['Hours', 'Monday to Friday, 9:00 am to 6:00 pm India time'],
+          ['Hours', esc(company.hours)],
         ],
       }),
     }) +

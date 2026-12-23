@@ -15,20 +15,6 @@
     "question": "What is an incident response tabletop exercise?",
     "answer": "A tabletop exercise is a guided discussion in which your team works through a realistic cyber attack, such as ransomware, using your own response plan. Nothing is done to live systems. Over half a day the facilitator adds new events, the team decides what to do, and you receive a written report on what worked and what to fix."
   },
-  "highlights": [
-    {
-      "value": "Half day",
-      "label": "Per scenario, run against your plan"
-    },
-    {
-      "value": "Timed injects",
-      "label": "Pressure, decisions and consequences"
-    },
-    {
-      "value": "Findings report",
-      "label": "Owners and dates, not observations"
-    }
-  ],
   "intro": {
     "heading": "Plans fail on decisions, not on documents",
     "paragraphs": [

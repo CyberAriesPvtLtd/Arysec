@@ -15,20 +15,6 @@
     "question": "What is security awareness training for employees?",
     "answer": "It is training that teaches everyone in an organisation to spot and report common attacks, such as fake emails, invoice fraud and unexpected login prompts. At Arysec Academy it starts with a 90-minute session and continues with 30-minute refreshers each quarter, delivered live online or on-site, with self-paced modules in between."
   },
-  "highlights": [
-    {
-      "value": "90 min",
-      "label": "Core session, no all-day workshop"
-    },
-    {
-      "value": "Quarterly",
-      "label": "Short refreshers keep the habit alive"
-    },
-    {
-      "value": "Role-based",
-      "label": "Finance, HR and support get their own tracks"
-    }
-  ],
   "intro": {
     "heading": "Awareness is a habit, not a course",
     "paragraphs": [

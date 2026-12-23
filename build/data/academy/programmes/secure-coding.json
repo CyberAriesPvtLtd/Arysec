@@ -3,7 +3,7 @@
   "name": "Secure Coding for Developers",
   "shortName": "Secure Coding",
   "category": "Technical skills",
-  "format": "Hands-on labs, live online or on-site",
+  "format": "About 70% hands-on labs, live online or on-site",
   "duration": "2 days, language-specific",
   "level": "Working developers — no security background needed",
   "metaTitle": "Secure Coding Training for Developers",
@@ -15,20 +15,6 @@
     "question": "What is secure coding training?",
     "answer": "Secure coding training teaches developers to write software that resists attack. In this two-day Arysec Academy course, developers exploit deliberately vulnerable code in their own language and framework, fix it, then write a test that stops the problem coming back. No security background is needed."
   },
-  "highlights": [
-    {
-      "value": "70% labs",
-      "label": "Hands-on keyboard, not slides"
-    },
-    {
-      "value": "Your stack",
-      "label": "Java, .NET, Python, Node, Go or PHP"
-    },
-    {
-      "value": "OWASP",
-      "label": "Top 10 plus the API Security Top 10"
-    }
-  ],
   "intro": {
     "heading": "A vulnerability you have exploited is one you stop writing",
     "paragraphs": [
@@ -41,7 +27,7 @@
     "heading": "What your engineering team gains",
     "intro": "The aim is fewer findings of the same type in your next penetration test, and quicker fixes when findings do appear.",
     "items": [
-      "Working knowledge of the OWASP Top 10 in your own framework's idioms",
+      "Working knowledge of the OWASP Top 10 and the API Security Top 10, in your own framework's idioms",
       "A secure code review checklist tuned to your stack",
       "Regression tests for each vulnerability class, ready to drop into CI",
       "Threat modelling light enough to run in a sprint planning session",

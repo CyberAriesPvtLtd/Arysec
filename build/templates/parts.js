@@ -82,13 +82,12 @@ function bigMark() {
 /** Heading text that never breaks at the hyphen in words like "full-time". */
 const unbroken = (text) => esc(text).replace(/[A-Za-z]+(?:-[A-Za-z]+)+/g, '<span class="nb">$&</span>');
 
-let count = 0;
-
 /** One full-width section. `tone` is its background. */
 function band(tone, heading, body, opts) {
   if (!TONES.includes(tone)) throw new Error(`Unknown section tone "${tone}"`);
   const o = opts || {};
-  const hid = o.id ? `${o.id}-h` : `s${(count += 1)}-h`;
+  // From the heading itself, so adding a section never renumbers the others: page dates follow the HTML.
+  const hid = `${o.id || String(heading).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-h`;
   const title = heading ? `<h2 id="${hid}">${unbroken(heading)}</h2>` : '';
   const intro = o.intro ? `<p>${esc(o.intro)}</p>` : '';
   let inner;
@@ -165,7 +164,7 @@ function rows(list, level) {
 }
 
 function faqs(list) {
-  return `<div class="faq-list2">${each(list, (f) => `<details class="faq" name="faq"><summary>${esc(f.question)}</summary><p>${esc(f.answer)}</p></details>`)}</div>`;
+  return `<div class="faq-list2">${each(list, (f) => `<details class="faq"><summary>${esc(f.question)}</summary><p>${esc(f.answer)}</p></details>`)}</div>`;
 }
 
 /** A block set apart from the text around it: a heading, a list and what to do next. */
@@ -212,7 +211,7 @@ function talk(ctx, { title, text, actions, tone }) {
           <dl class="talk-facts">
             <div><dt>Phone</dt><dd><a href="${esc(c.phoneHref)}">${esc(c.phoneDisplay)}</a></dd></div>
             <div><dt>Email</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd></div>
-            <div><dt>Hours</dt><dd>Monday to Friday, 9:00 am to 6:00 pm India time</dd></div>
+            <div><dt>Hours</dt><dd>${esc(c.hours)}${c.hoursNote ? `<span class="talk-note">${esc(c.hoursNote)}</span>` : ''}</dd></div>
           </dl>
         </div>`,
     { cls: 'talk-band' }

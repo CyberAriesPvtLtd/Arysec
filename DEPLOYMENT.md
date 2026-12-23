@@ -311,7 +311,7 @@ only reachable through the redirect from the main domain.
 ## 5b. Asset caching
 
 The stylesheets and scripts in `css/` and `js/` are content-hashed at build time — the output
-is `styles.<hash>.css` and `main.<hash>.js`, referenced from the always-revalidated
+is `site.<hash>.css` and `site.<hash>.js`, referenced from the always-revalidated
 HTML. A rebuild therefore takes effect the moment the HTML is refetched, and the
 assets themselves are served `immutable` for a year.
 
@@ -322,7 +322,7 @@ fixed names for these files.
 
 ```bash
 curl -s https://www.arysec.in/ | grep -o 'href="/css/[^"]*"'    # a hashed name
-curl -sI https://www.arysec.in/css/styles.<hash>.css | grep -i cache-control
+curl -sI https://www.arysec.in/css/site.<hash>.css | grep -i cache-control
 ```
 
 ---
@@ -507,8 +507,8 @@ capture a torn state.
 ## 8. Static-only alternative
 
 To host `public/` on a CDN without the Node backend, note that **the forms will stop working** unless
-you point them elsewhere. Change `data-endpoint` on each form in `build/templates/pages/` to a form
-service, rebuild, then configure the host for:
+you point them elsewhere. Change the `endpoint` given to each form in `build/templates/pages/`
+(`contact.js`, `careers.js`, `resources.js`) and `build/templates/academy/contact.js` to a form service, rebuild, then configure the host for:
 
 - clean URLs (`/about/` → `/about/index.html`)
 - `404.html` as the not-found document

@@ -36,7 +36,7 @@ module.exports = function contactPage(ctx) {
       }),
       P.consent(
         'consent',
-        `${esc(company.name)} may store and use these details to reply to my enquiry, as the <a href="/privacy-policy/">privacy policy</a> explains.`
+        `I agree that ${esc(company.name)} may store and use these details to reply to my enquiry, as the <a href="/privacy-policy/">privacy policy</a> explains.`
       ),
     ],
   });
@@ -53,9 +53,9 @@ module.exports = function contactPage(ctx) {
           ['Phone', `<a href="${esc(company.phoneHref)}">${esc(company.phoneDisplay)}</a>`],
           ['Email', `<a href="mailto:${esc(company.email)}">${esc(company.email)}</a>`],
           ['Office', `${esc(company.streetAddress)}, ${esc(company.city)} ${esc(company.postalCode)}`],
-          ['Hours', 'Monday to Friday, 9:00 am to 6:00 pm India time'],
+          ['Hours', esc(company.hours)],
         ],
-        note: 'Retainer and managed clients can reach us at any hour.',
+        note: company.hoursNote,
       }),
     }) +
     P.stack([

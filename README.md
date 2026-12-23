@@ -5,9 +5,9 @@ firm headquartered in Mumbai, serving clients across India and international mar
 
 Two sites are generated from one codebase:
 
-- **www.arysec.in — 36 pages** — home, 15 service detail pages, solutions, industries, case studies,
-  insights index plus 6 articles, resources, careers, contact, 4 legal documents, and a 404 page
-- **academy.arysec.in — 15 pages** — Arysec Academy: home, programmes hub, 9 training programmes,
+- **www.arysec.in** — home, 15 service detail pages, solutions, industries, case studies, insights
+  index plus 9 articles, resources, careers, contact, booking, 4 legal documents, and a 404 page
+- **academy.arysec.in** — Arysec Academy: home, programmes hub, 9 training programmes,
   certification, corporate delivery, enquiry, and a 404 page
 - **Static output** — every page is pre-rendered HTML with no client-side framework
 - **Node backend** — handles enquiry, academy, resource-request, careers, and newsletter submissions
@@ -45,7 +45,7 @@ build/                     Site generator — the source of truth
 ├── build.js               Loads data, validates it, renders both sites into public/
 ├── data/
 │   ├── CONTENT-SPEC.md    Authoring rules for all page content
-│   ├── company.js         Values, stats, process, engagement models, general FAQs
+│   ├── company.js         Values, process, engagement models, general FAQs
 │   ├── home.js            Home page wording
 │   ├── leaders.js         Leadership names, titles and wording for both sites
 │   ├── services/*.json    One file per service page (15)
@@ -66,8 +66,9 @@ build/                     Site generator — the source of truth
 │   ├── pages/*.js         One module per main-site page type
 │   └── academy/*.js       One module per academy page type
 ├── static/                CSS, JS and assets copied into both sites
-│                          (site.css and site.js are content-hashed on build)
-└── static-academy/        Academy-only asset overrides (its own social card)
+│                          (stylesheets and scripts are content-hashed on build)
+├── static-academy/        Academy-only asset overrides (its own social card)
+└── brand-fonts/           Fonts used only by `npm run brand`
 
 public/                    Generated output — do not edit by hand
 └── academy/               The academy build, served at academy.arysec.in
@@ -108,7 +109,7 @@ markdown syntax, or HTML entities before a page is generated.
 
 - **Page copy** — edit the relevant JSON under `build/data/`, then `npm run build`.
 - **Company facts, navigation, footer links** — `build/config.js`.
-- **Shared blocks (values, stats, process, FAQs)** — `build/data/company.js`.
+- **Shared blocks (values, process, FAQs)** — `build/data/company.js`.
 - **Adding a service** — add a JSON file to `build/data/services/`, register it in the `services`
   array in `build/config.js`, and pick an icon from `build/lib/icons.js`. The nav, services hub,
   sitemap, and contact-form dropdown all update automatically.
@@ -223,9 +224,10 @@ The forms will not work without the backend — point them at a form service or 
 | Security reports | security@arysec.in |
 | Address | 6th Floor, Hiranandani Business Park, Powai, Mumbai 400072 |
 | Founder | Unnati Shinde, Co-Founder & CEO |
-| Team | 50+ certified security professionals |
+| Team | More than 50 certified professionals |
 
-Change these in `build/config.js` (`company`) and `server/config.js`, then rebuild.
+Change the contact details in `build/config.js` (`company`) and `server/config.js`, then rebuild. The
+founder and the team figure are written into the pages named under "Before going live".
 
 ---
 
@@ -239,11 +241,11 @@ These need a decision or a real value from Arysec — the site is otherwise comp
 2. **Confirm the address and add the LLPIN.** Check the PIN code (400072) and whether the Powai
    office is the registered office. Indian company disclosure norms generally expect the registered address and LLP identification
    number in the footer or contact page.
-3. **Confirm the founder bio and team claims** in `build/templates/pages/about.js` — the sector
-   experience, the 50+ team size, and the certification list in `build/data/company.js` are stated as
-   fact and should be verified by the company before publication.
-4. **Confirm the headline statistics** in `build/data/company.js` (`stats`), especially the 50+
-   team size.
+3. **Confirm the leadership bios** in `build/data/leaders.js` and the certification list in
+   `build/data/company.js`. Both are stated as fact.
+4. **Confirm the team size.** "More than 50 certified professionals" appears in
+   `build/templates/pages/about.js` (twice), `build/data/leaders.js` and
+   `build/data/content/careers.json` (twice).
 5. **Set up the mailboxes** `info@`, `careers@`, and `security@` at arysec.in, and configure SMTP
    in the Vercel project's environment variables (or `.env` on your own server). The responsible disclosure policy publishes `security@arysec.in` as a commitment.
 6. **Set `IP_HASH_SALT`** to a long random value so log correlation survives restarts.

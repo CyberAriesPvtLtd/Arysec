@@ -15,20 +15,6 @@
     "question": "What does an ISO 27001 internal auditor do?",
     "answer": "An ISO 27001 internal auditor checks whether an organisation's information security management system meets the standard and works in practice, as clause 9.2 requires. They plan audits, sample evidence, interview the people who run the controls and write up findings. This two-day Arysec Academy course teaches those skills and ends in an assessment."
   },
-  "highlights": [
-    {
-      "value": "2 days",
-      "label": "Half of it spent auditing, not listening"
-    },
-    {
-      "value": "Live interviews",
-      "label": "Practised on real control owners"
-    },
-    {
-      "value": "ISO 19011",
-      "label": "Audit method aligned to the guidance"
-    }
-  ],
   "intro": {
     "heading": "The audit is only worth the evidence behind it",
     "paragraphs": [

@@ -25,13 +25,6 @@ const values = [
   },
 ];
 
-const stats = [
-  { count: 50, suffix: '+', label: 'Certified professionals' },
-  { count: 13, suffix: '', label: 'Certifications held across our team' },
-  { count: 24, suffix: '/7', label: 'Cover for retainer & managed clients' },
-  { count: 8, suffix: '', label: 'Sectors we focus on' },
-];
-
 const process = [
   {
     title: 'Assess',
@@ -165,33 +158,27 @@ const engagementModels = [
 
 const resources = [
   {
-    type: 'Guide',
     title: "The executive's guide to cyber risk",
     description: 'A plain-language framework for understanding, prioritising, and communicating security risk at board level.',
   },
   {
-    type: 'Checklist',
     title: 'Cloud security readiness checklist',
     description: 'Twenty essential checkpoints to validate before, during, and after a move to the cloud.',
   },
   {
-    type: 'Whitepaper',
     title: 'Building an incident response plan',
     description: 'How prepared organisations detect, contain, and recover from security incidents with minimal disruption.',
   },
   {
-    type: 'Briefing',
     title: 'DPDP Act: what your business must do',
     description:
       "A practical breakdown of data fiduciary obligations under India's Digital Personal Data Protection Act, and where most organisations fall short.",
   },
   {
-    type: 'Toolkit',
     title: 'ISO 27001 certification roadmap',
     description: 'The full path from gap analysis to certificate, with realistic timelines, effort estimates, and common pitfalls.',
   },
   {
-    type: 'Guide',
     title: 'Do you need a vCISO?',
     description: 'How to tell whether fractional security leadership is the right answer, and what to expect from the engagement.',
   },
@@ -232,7 +219,6 @@ const generalFaqs = [
 
 module.exports = {
   values,
-  stats,
   process,
   differentiators,
   teamGroups,

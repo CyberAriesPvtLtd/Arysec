@@ -97,6 +97,34 @@ for (const [route, body] of FORMS) {
   });
 }
 
+/** What a browser sends when scripts are off and the form posts by itself. */
+function postAsBrowser(route, body) {
+  return fetch(base + route, {
+    method: 'POST',
+    headers: { Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' },
+    body: new URLSearchParams({ website: '', formLoadedAt: '', ...body }),
+  });
+}
+
+test('a form sent without scripts is answered with a page a person can read', async () => {
+  const failed = await postAsBrowser('/api/contact', person);
+  assert.equal(failed.status, 503);
+  assert.match(failed.headers.get('content-type'), /text\/html/);
+  assert.match(await failed.text(), /<h1>Your message was not sent<\/h1>[\s\S]*info@arysec\.in/);
+
+  const wrong = await postAsBrowser('/api/contact', { ...person, name: '<b>', email: 'nobody' });
+  assert.equal(wrong.status, 400);
+  const page = await wrong.text();
+  assert.match(page, /<li>Email: /);
+  assert.ok(!page.includes('<b>'));
+
+  mailAccepted = true;
+  const sent = await postAsBrowser('/api/contact', person);
+  assert.equal(sent.status, 200);
+  assert.match(await sent.text(), /<h1>Thank you<\/h1>/);
+  assert.equal(outbox.length, 1);
+});
+
 function applyWith(bytes, type, filename) {
   const form = new FormData();
   Object.entries({ ...person, role: 'Security Analyst (SOC)', website: '', formLoadedAt: stamp() }).forEach(([k, v]) =>

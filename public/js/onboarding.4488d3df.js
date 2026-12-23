@@ -12,6 +12,24 @@ document.addEventListener('DOMContentLoaded', function () {
   const MAX_SIZE = 4 * 1024 * 1024; // Keep in step with maxUploadBytes in server/config.js
   const ALLOWED_EXTS = ['.pdf', '.doc', '.docx', '.png', '.jpg', '.jpeg'];
 
+  /** Show or clear the message under a field, and tie the two together for screen readers. */
+  function setFieldError(name, msg) {
+    const slot = form.querySelector('[data-error-for="' + name + '"]');
+    const input = form.querySelector('[name="' + name + '"]');
+    if (slot) slot.textContent = msg;
+    if (!input) return;
+    if (msg) {
+      input.setAttribute('aria-invalid', 'true');
+      if (slot) {
+        slot.id = name + '-error';
+        input.setAttribute('aria-describedby', slot.id);
+      }
+    } else {
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    }
+  }
+
   // Selected files cache
   const fileCache = {};
 
@@ -31,6 +49,8 @@ document.addEventListener('DOMContentLoaded', function () {
     tabEmployee.addEventListener('click', function() {
       tabEmployee.classList.add('active');
       tabIntern.classList.remove('active');
+      tabEmployee.setAttribute('aria-pressed', 'true');
+      tabIntern.setAttribute('aria-pressed', 'false');
       if (onboardingType) onboardingType.value = 'employee';
       if (onboardingRecordType) onboardingRecordType.value = 'Employee';
     });
@@ -38,6 +58,8 @@ document.addEventListener('DOMContentLoaded', function () {
     tabIntern.addEventListener('click', function() {
       tabIntern.classList.add('active');
       tabEmployee.classList.remove('active');
+      tabIntern.setAttribute('aria-pressed', 'true');
+      tabEmployee.setAttribute('aria-pressed', 'false');
       if (onboardingType) onboardingType.value = 'intern';
       if (onboardingRecordType) onboardingRecordType.value = 'Intern';
     });
@@ -63,10 +85,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (el) {
               el.required = false;
               el.value = '';
-              const err = form.querySelector('[data-error-for="' + fId + '"]');
-              if (err) err.textContent = '';
-              const wrp = el.closest('.field');
-              if (wrp) wrp.classList.remove('has-error');
+              setFieldError(fId, '');
             }
           });
         }
@@ -149,11 +168,7 @@ document.addEventListener('DOMContentLoaded', function () {
     clientErrors = [];
 
     function markError(input, msg) {
-      const fieldName = input.name;
-      const errorSlot = form.querySelector('[data-error-for="' + fieldName + '"]');
-      if (errorSlot) errorSlot.textContent = msg;
-      const wrapper = input.closest('.field') || input.closest('.hr-declaration-card');
-      if (wrapper) wrapper.classList.add('has-error');
+      setFieldError(input.name, msg);
       isValid = false;
       clientErrors.push(msg);
       if (!firstErrorEl) firstErrorEl = input;
@@ -163,11 +178,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const fieldName = input.name;
       if (fieldName === 'website' || fieldName === 'formLoadedAt' || fieldName === 'type' || fieldName === 'recordType') return;
 
-      const errorSlot = form.querySelector('[data-error-for="' + fieldName + '"]');
-      if (errorSlot) errorSlot.textContent = '';
-
-      const wrapper = input.closest('.field') || input.closest('.hr-declaration-card');
-      if (wrapper) wrapper.classList.remove('has-error');
+      setFieldError(fieldName, '');
 
       if (input.type === 'file') {
         if (input.required && !fileCache[fieldName]) {
@@ -351,22 +362,21 @@ document.addEventListener('DOMContentLoaded', function () {
     input.addEventListener('change', function (e) {
       const file = e.target.files[0];
       const fieldName = input.name;
-      const errorSlot = form.querySelector('[data-error-for="' + fieldName + '"]');
-      if (errorSlot) errorSlot.textContent = '';
+      setFieldError(fieldName, '');
 
       if (!file) return;
 
       // Validate extension
       const ext = '.' + file.name.split('.').pop().toLowerCase();
       if (!ALLOWED_EXTS.includes(ext)) {
-        if (errorSlot) errorSlot.textContent = 'Invalid file type. Only PDF, DOC, DOCX, JPG, JPEG, and PNG are allowed.';
+        setFieldError(fieldName, 'Invalid file type. Only PDF, DOC, DOCX, JPG, JPEG, and PNG are allowed.');
         input.value = '';
         return;
       }
 
       // Validate size
       if (file.size > MAX_SIZE) {
-        if (errorSlot) errorSlot.textContent = 'File is larger than the 4 MB limit.';
+        setFieldError(fieldName, 'File is larger than the 4 MB limit.');
         input.value = '';
         return;
       }
@@ -463,14 +473,8 @@ document.addEventListener('DOMContentLoaded', function () {
           if (res.data && res.data.errors && typeof res.data.errors === 'object') {
             for (const [errField, errMsg] of Object.entries(res.data.errors)) {
               errorDetails.push(errMsg);
-              const errSlot = form.querySelector('[data-error-for="' + errField + '"]');
-              if (errSlot) errSlot.textContent = errMsg;
-              const inputEl = form.querySelector('[name="' + errField + '"]');
-              if (inputEl) {
-                const wrp = inputEl.closest('.field') || inputEl.closest('.hr-declaration-card');
-                if (wrp) wrp.classList.add('has-error');
-                if (!firstErrEl) firstErrEl = inputEl;
-              }
+              setFieldError(errField, errMsg);
+              if (!firstErrEl) firstErrEl = form.querySelector('[name="' + errField + '"]');
             }
             if (firstErrEl) {
               firstErrEl.scrollIntoView({ behavior: 'smooth', block: 'center' });

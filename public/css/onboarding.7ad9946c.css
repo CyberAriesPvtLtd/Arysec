@@ -51,4 +51,4 @@ span.field-error { display: block; }
 .hr-duplicate-icon-wrap { background: var(--rust); color: var(--white); }
 .hr-success-record-id { font-size: 1.8rem; font-weight: 700; overflow-wrap: anywhere; }
 .hr-duplicate-box { font-weight: 600; }
-@media (max-width: 599px) { .hr-tab-btn { flex: 1; padding-inline: 0.6rem; } }
+@media (max-width: 37.4375em) { .hr-tab-btn { flex: 1; padding-inline: 0.6rem; } }

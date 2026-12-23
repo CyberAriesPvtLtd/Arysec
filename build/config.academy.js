@@ -55,7 +55,7 @@ const company = {
   /** ASSUMPTION: same founder/director as Arysec Consultancy LLP. Confirm or replace. */
   founder: main.company.founder,
   founderRole: 'Managing Director',
-  supportHours: 'Mon–Fri, 09:00–18:00 IST',
+  hours: 'Monday to Friday, 9:00 am to 6:00 pm India time',
   established: main.company.established,
   /**
    * arysec.in, linked as an affiliate site from the header and footer — not
@@ -210,7 +210,7 @@ const footerColumns = [
  */
 const legalLinks = main.legalLinks.map((l) => ({ label: l.label, href: main.company.domain + l.href }));
 
-/** Standards the certification tracks are written against. */
+/** Standards the programmes are written against, shown on the programmes page. */
 const frameworks = [
   { name: 'ISO/IEC 27001:2022', desc: 'Lead implementer and internal auditor tracks mapped to the current Annex A.' },
   { name: 'DPDP Act, 2023', desc: 'Data fiduciary duties, consent, breach intimation and data principal rights.' },

@@ -89,7 +89,7 @@ Write exactly one JSON file per assignment to the path you are given. It must be
   "slug": "string — matches the filename, kebab-case",
   "name": "string — full service name, title case, e.g. 'vCISO as a Service'",
   "shortName": "string — 1-3 words for nav and cards, e.g. 'vCISO'",
-  "category": "string — exactly one of: Governance & advisory | Audit, testing & compliance | Cybersecurity Services | IT Services",
+  "category": "string — exactly one of: Governance & advisory | Audit, testing & compliance | Cybersecurity services | IT services",
   "metaTitle": "string — <=60 chars, does NOT include the company name (build appends it)",
   "metaDescription": "string — 140-158 chars, describes the service and mentions Arysec",
   "cardSummary": "string — 18-28 words, used on the services hub card",

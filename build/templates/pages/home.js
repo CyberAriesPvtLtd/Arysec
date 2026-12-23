@@ -196,7 +196,7 @@ ${P.register(H.register)}
       <div class="wrap faqs-grid">
         <h2 id="faqs-h">Common questions</h2>
         <div class="faq-list2">
-          ${each(H.faqs, (f) => `<details class="faq" name="faq"><summary>${esc(f.question)}</summary><p>${esc(f.answer)}</p></details>`)}
+          ${each(H.faqs, (f) => `<details class="faq"><summary>${esc(f.question)}</summary><p>${esc(f.answer)}</p></details>`)}
         </div>
       </div>
     </section>
@@ -211,7 +211,7 @@ ${P.register(H.register)}
         <dl class="talk-facts">
           <div><dt>Phone</dt><dd><a href="${esc(company.phoneHref)}">${esc(company.phoneDisplay)}</a></dd></div>
           <div><dt>Email</dt><dd><a href="mailto:${esc(company.email)}">${esc(company.email)}</a></dd></div>
-          <div><dt>Hours</dt><dd>Monday to Friday, 9:00 am to 6:00 pm India time</dd></div>
+          <div><dt>Hours</dt><dd>${esc(company.hours)}</dd></div>
         </dl>
       </div>
     </section>`;

@@ -15,20 +15,6 @@
     "question": "What does DPDP Act training cover?",
     "answer": "DPDP Act training explains what India's Digital Personal Data Protection Act, 2023 and the 2025 Rules require and how to put them into practice. This two-day Arysec Academy course covers notice and consent, individuals' rights, children's data, breach reporting, vendor contracts and the dates each duty applies. The main duties apply from 13 May 2027."
   },
-  "highlights": [
-    {
-      "value": "2 days",
-      "label": "Law, then the operational build"
-    },
-    {
-      "value": "Rules 2025",
-      "label": "Covers the notified Rules and staged dates"
-    },
-    {
-      "value": "Cross-functional",
-      "label": "Written for legal, product and engineering together"
-    }
-  ],
   "intro": {
     "heading": "The gap between the text and the build",
     "paragraphs": [

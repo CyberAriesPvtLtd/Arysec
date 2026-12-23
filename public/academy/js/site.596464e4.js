@@ -6,8 +6,8 @@
   'use strict';
 
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var wide = window.matchMedia('(min-width: 1025px)');
-  var hover = window.matchMedia('(hover: hover) and (min-width: 1025px)');
+  var wide = window.matchMedia('(min-width: 64.01em)');
+  var hover = window.matchMedia('(hover: hover) and (min-width: 64.01em)');
 
   function all(sel, root) {
     return Array.prototype.slice.call((root || document).querySelectorAll(sel));
@@ -43,6 +43,14 @@
   }
   menuBtn.addEventListener('click', function () {
     setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+  });
+  // Browsers bring a page back exactly as it was left, so leave it with the menu closed.
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) setMenu(false);
+  });
+  // The open phone menu covers the page, so close it when the keyboard moves on to the page.
+  top.addEventListener('focusout', function (e) {
+    if (nav.classList.contains('is-open') && e.relatedTarget && !top.contains(e.relatedTarget)) setMenu(false);
   });
 
   groups.forEach(function (group) {
@@ -155,8 +163,9 @@
   });
 
   // --- "What is on your desk?" ---------------------------------------------------
-  // On wide screens the answer sits beside the list, so one item always stays open and
-  // the list is as tall as the longest answer.
+  // On wide screens the answer sits beside the list, so exactly one item stays open and
+  // the list is as tall as the longest answer. On narrow screens the answers open in place,
+  // and closing one above would carry the page past the one just opened, so none closes.
   all('[data-asks]').forEach(function (list) {
     var items = all('.ask', list);
 
@@ -190,6 +199,7 @@
       items.forEach(function (d) { d.removeAttribute('name'); });
       fit();
       items.forEach(function (d) {
+        if (!wide.matches) return;
         if (open) d.open = d === open;
         d.setAttribute('name', name);
       });
@@ -254,7 +264,8 @@
 
   // --- Links that also do something: open a role, choose it in the form, choose a guide -------------
   function openTarget() {
-    var el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    // Not decoded: every id is plain letters, and decoding a stray % would stop the whole script.
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (el && el.tagName === 'DETAILS') {
       el.open = true;
       el.scrollIntoView();

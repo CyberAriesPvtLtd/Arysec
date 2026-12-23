@@ -15,20 +15,6 @@
     "question": "What is cloud security training?",
     "answer": "Cloud security training teaches engineers to set up and run cloud accounts safely. This two-day Arysec Academy course uses hands-on labs in AWS, Azure or Google Cloud and covers user access, network boundaries, storage exposure, logging and the wrong settings that most often lead to breaches."
   },
-  "highlights": [
-    {
-      "value": "Sandbox",
-      "label": "Real accounts, real misconfigurations"
-    },
-    {
-      "value": "One platform",
-      "label": "AWS, Azure or Google Cloud per cohort"
-    },
-    {
-      "value": "CIS",
-      "label": "Benchmarks used as the hardening baseline"
-    }
-  ],
   "intro": {
     "heading": "The misconfiguration is the attack",
     "paragraphs": [

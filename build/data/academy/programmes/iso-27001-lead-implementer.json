@@ -15,20 +15,6 @@
     "question": "What does an ISO 27001 Lead Implementer do?",
     "answer": "An ISO 27001 Lead Implementer plans and runs the project that puts an information security management system in place: setting the scope, assessing risk, choosing controls, preparing documents and getting ready for the certification audit. This four-day Arysec Academy course teaches that work and ends in an assessment."
   },
-  "highlights": [
-    {
-      "value": "4 days",
-      "label": "Plus a written and applied assessment"
-    },
-    {
-      "value": "2022",
-      "label": "Current Annex A structure and 11 new controls"
-    },
-    {
-      "value": "Practitioner-led",
-      "label": "Taught by security practitioners"
-    }
-  ],
   "intro": {
     "heading": "Built around the decisions, not clause recitation",
     "paragraphs": [

@@ -25,7 +25,7 @@ module.exports = function resourcesPage(ctx) {
       P.field('company', 'Organisation', { ...P.COMPANY, id: 'r-company', wide: true }),
       P.consent(
         'r-consent',
-        `${esc(company.name)} may use these details to send me this guide, as the <a href="/privacy-policy/">privacy policy</a> explains.`
+        `I agree that ${esc(company.name)} may use these details to send me this guide, as the <a href="/privacy-policy/">privacy policy</a> explains.`
       ),
     ],
   });
@@ -77,7 +77,7 @@ module.exports = function resourcesPage(ctx) {
     path: '/resources/',
     title: 'Resources, Guides & FAQs',
     description:
-      'Guides, checklists, whitepapers and frequently asked questions on cybersecurity, vCISO, DPO services, ISO 27001 and the DPDP Act from Arysec Consultancy LLP.',
+      'Guides, checklists and frequently asked questions on cybersecurity, vCISO, DPO services, ISO 27001 and the DPDP Act from Arysec Consultancy LLP.',
     content,
     jsonLd: [C.breadcrumbJsonLd(company.domain, trail), C.faqJsonLd(co.generalFaqs)],
   };

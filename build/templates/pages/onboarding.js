@@ -20,9 +20,9 @@ ${P.docHead({
     <section class="band t-white">
       <div class="wrap hr-wrap">
         <div class="hr-type-tabs-container">
-          <div class="hr-type-tabs">
-            <button type="button" class="hr-tab-btn active" id="tabEmployee">Employee</button>
-            <button type="button" class="hr-tab-btn" id="tabIntern">Intern</button>
+          <div class="hr-type-tabs" role="group" aria-label="Joining as">
+            <button type="button" class="hr-tab-btn active" id="tabEmployee" aria-pressed="true">Employee</button>
+            <button type="button" class="hr-tab-btn" id="tabIntern" aria-pressed="false">Intern</button>
           </div>
         </div>
 

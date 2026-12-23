@@ -15,20 +15,6 @@
     "question": "What is a board cyber risk briefing?",
     "answer": "It is a short session that helps directors oversee cyber risk without needing a technical background. In half a day, or two 90-minute sessions, Arysec Academy covers the board's duties, how to read a risk register, the questions to ask management and the main regulatory exposure in India."
   },
-  "highlights": [
-    {
-      "value": "Half day",
-      "label": "Or two 90-minute sessions"
-    },
-    {
-      "value": "No jargon",
-      "label": "Business risk framing throughout"
-    },
-    {
-      "value": "India-specific",
-      "label": "DPDP, CERT-In and sector regulators"
-    }
-  ],
   "intro": {
     "heading": "The board's job is oversight, not operation",
     "paragraphs": [

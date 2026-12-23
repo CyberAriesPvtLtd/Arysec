@@ -9,7 +9,7 @@ const company = {
   name: 'Arysec Consultancy LLP',
   legalName: 'Arysec Consultancy LLP',
   shortName: 'Arysec',
-  tagline: 'Reliable IT. Resilient security. Expert support.',
+  tagline: 'Assess. Assure. Advance.',
   domain: 'https://www.arysec.in',
   phoneDisplay: '+91 90048 57727',
   phoneHref: 'tel:+919004857727',
@@ -25,8 +25,8 @@ const company = {
   addressLine: '6th Floor, Hiranandani Business Park, Powai, Mumbai 400072, India',
   founder: 'Unnati Shinde',
   founderRole: 'Co-Founder & CEO',
-  teamSize: '50+',
-  supportHours: '24/7 for retainer & managed clients; Mon–Fri, 09:00–18:00 IST otherwise',
+  hours: 'Monday to Friday, 9:00 am to 6:00 pm India time',
+  hoursNote: 'Retainer and managed clients can reach us at any hour.',
   established: 2026,
   /**
    * Official profile URLs, emitted as schema.org sameAs. Add only pages this company
