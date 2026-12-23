@@ -36,4 +36,4 @@ function plainReplies(req, res, next) {
   next();
 }
 
-module.exports = { plainReplies };
+module.exports = { plainReplies, replyPage };

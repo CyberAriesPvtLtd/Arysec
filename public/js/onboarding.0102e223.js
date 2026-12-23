@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
   let pendingUpload = null;
   // The exact file last sent for each field, so a replacement is sent again.
   const uploadedFiles = {};
+  let registeredAs = 'Employee';
 
   // Tab switcher action
   const tabEmployee = document.getElementById('tabEmployee');
@@ -45,53 +46,55 @@ document.addEventListener('DOMContentLoaded', function () {
   const onboardingType = document.getElementById('onboardingType');
   const onboardingRecordType = document.getElementById('onboardingRecordType');
 
-  if (tabEmployee && tabIntern) {
-    tabEmployee.addEventListener('click', function() {
-      tabEmployee.classList.add('active');
-      tabIntern.classList.remove('active');
-      tabEmployee.setAttribute('aria-pressed', 'true');
-      tabIntern.setAttribute('aria-pressed', 'false');
-      if (onboardingType) onboardingType.value = 'employee';
-      if (onboardingRecordType) onboardingRecordType.value = 'Employee';
-    });
-
-    tabIntern.addEventListener('click', function() {
-      tabIntern.classList.add('active');
-      tabEmployee.classList.remove('active');
-      tabIntern.setAttribute('aria-pressed', 'true');
-      tabEmployee.setAttribute('aria-pressed', 'false');
-      if (onboardingType) onboardingType.value = 'intern';
-      if (onboardingRecordType) onboardingRecordType.value = 'Intern';
-    });
+  /** One place decides Employee or Intern: the two buttons and the hidden fields always agree. */
+  function setType(type) {
+    const intern = type === 'intern';
+    tabEmployee.classList.toggle('active', !intern);
+    tabIntern.classList.toggle('active', intern);
+    tabEmployee.setAttribute('aria-pressed', String(!intern));
+    tabIntern.setAttribute('aria-pressed', String(intern));
+    onboardingType.value = intern ? 'intern' : 'employee';
+    onboardingRecordType.value = intern ? 'Intern' : 'Employee';
   }
+  // Kept with this page in the tab's history, so coming back to the form does not change the choice.
+  const remembered = () => (history.state && history.state.hrType) || 'employee';
+  setType(remembered());
+  [[tabEmployee, 'employee'], [tabIntern, 'intern']].forEach(([button, type]) =>
+    button.addEventListener('click', () => {
+      setType(type);
+      history.replaceState({ hrType: type }, '');
+    })
+  );
 
-  // Handle previousExperience radio toggles
-  const expRadios = form.querySelectorAll('input[name="previousExperience"]');
+  // The details are only asked for, and only required, when the answer is Yes
   const expDetailsSec = document.getElementById('experienceDetailsSection');
-  if (expRadios && expDetailsSec) {
-    expRadios.forEach(radio => {
-      radio.addEventListener('change', function() {
-        if (this.value === 'Yes') {
-          expDetailsSec.style.display = 'block';
-          // Add required attribute dynamically for validation
-          ['previousOrganization', 'previousDesignation', 'previousStartDate', 'previousEndDate', 'previousDuration', 'keyResponsibilities'].forEach(fId => {
-            const el = document.getElementById(fId);
-            if (el) el.required = true;
-          });
-        } else {
-          expDetailsSec.style.display = 'none';
-          ['previousOrganization', 'previousDesignation', 'previousStartDate', 'previousEndDate', 'previousDuration', 'keyResponsibilities'].forEach(fId => {
-            const el = document.getElementById(fId);
-            if (el) {
-              el.required = false;
-              el.value = '';
-              setFieldError(fId, '');
-            }
-          });
-        }
-      });
+  const EXP_FIELDS = ['previousOrganization', 'previousDesignation', 'previousStartDate', 'previousEndDate', 'previousDuration', 'keyResponsibilities'];
+  function showExperience() {
+    const yes = form.querySelector('input[name="previousExperience"]:checked').value === 'Yes';
+    expDetailsSec.style.display = yes ? 'block' : 'none';
+    EXP_FIELDS.forEach((id) => {
+      const el = document.getElementById(id);
+      el.required = yes;
+      if (!yes) {
+        el.value = '';
+        setFieldError(id, '');
+      }
     });
   }
+  form.querySelectorAll('input[name="previousExperience"]').forEach((radio) => radio.addEventListener('change', showExperience));
+
+  // A browser puts typed answers back after Back or Reload without saying so: read them again.
+  window.addEventListener('pageshow', () => {
+    setType(remembered());
+    showExperience();
+  });
+
+  // A message goes as soon as the answer changes. Submit checks everything again.
+  form.addEventListener('input', (e) => {
+    if (e.target.getAttribute('aria-invalid') && e.target.type !== 'file') setFieldError(e.target.name, '');
+  });
+
+  document.getElementById('hrSubmitBtn').disabled = false;
 
   const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
   const NAME_RE = /^[A-Za-z\s.'-]+$/;
@@ -497,6 +500,7 @@ document.addEventListener('DOMContentLoaded', function () {
           throw new Error('Your details were not saved. Please click Submit again, or contact the HR team.');
         }
 
+        registeredAs = metaPayload.recordType;
         const fileFields = Object.keys(fileCache);
         uploadFilesSequential(regData, fileFields, 0);
       } catch (innerErr) {
@@ -568,7 +572,7 @@ document.addEventListener('DOMContentLoaded', function () {
     .then(readReply)
     .then(res => {
       if (res.status !== 200 || !res.data.ok) {
-        throw new Error(res.data.error || 'Failed uploading ' + file.name);
+        throw Object.assign(new Error(res.data.error || ''), { status: res.status });
       }
       uploadedFiles[fieldName] = file;
       // Proceed to next upload
@@ -577,64 +581,56 @@ document.addEventListener('DOMContentLoaded', function () {
     .catch(err => {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Submit information';
-      alert("Document upload failed: " + err.message);
+      // The details are already saved, so changing them here would do nothing.
+      form.querySelectorAll('input:not([type="file"]), select, textarea').forEach((el) => { el.disabled = true; });
+      tabEmployee.disabled = tabIntern.disabled = true;
+
+      const refused = err.status === 400 || err.status === 403;
+      const why = refused ? err.message.replace(/\.$/, '') + '.' : 'This document was not sent.';
+      const next = err.status === 403 ? '' : err.status === 400 ? ' Please choose another file and press Submit again.' : ' Please check your connection and press Submit again.';
+      setFieldError(fieldName, why);
+      const card = form.querySelector('[data-preview-for="' + fieldName + '"]');
+      const label = form.querySelector('label[for="' + fieldName + '"]').firstChild.textContent.trim();
       if (statusEl) {
-        statusEl.textContent = 'Upload failed: ' + err.message + '. Please check your connection and click Submit again to retry.';
+        statusEl.textContent = 'Your details are saved, but one document is not: ' + label + '. ' + why + next + ' To change any of your details, contact the HR team.';
         statusEl.className = 'form-status is-error';
       }
+      card.closest('.field').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const remove = card.querySelector('.hr-remove-btn');
+      if (remove) remove.focus({ preventScroll: true });
     });
   }
 
-  // Display success card
-  function showSuccessScreen(recordId) {
-    try {
-      alert("Your onboarding information has been successfully submitted! Record ID: " + recordId);
-      const classification = onboardingType ? (onboardingType.value === 'employee' ? 'Employee' : 'Intern') : 'Employee';
-      if (!container) {
-        throw new Error('onboardingContainer element not found in DOM.');
-      }
-      container.innerHTML = 
-        '<div class="hr-success-screen">' +
-          '<div class="hr-success-icon-wrap">' +
-            '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
-          '</div>' +
-          '<h2 class="hr-feedback-title">Information Submitted</h2>' +
-          '<p class="hr-feedback-text">' +
-            'Your onboarding profile and documents have been successfully registered as ' + classification + ' under Record ID:' +
-          '</p>' +
-          '<div class="hr-success-record-id">' +
-            recordId +
-          '</div>' +
-          '<p class="hr-feedback-muted">' +
-            'Your details have been saved in our HR records. You can safely close this tab.' +
-          '</p>' +
-        '</div>';
-    } catch (err) {
-      console.error("Success screen error:", err);
-    }
+  /** Put a short message in place of the long form, and take the reader to it. */
+  function showScreen(html) {
+    container.innerHTML = '<div class="hr-success-screen">' + html + '</div>';
+    const heading = container.querySelector('h2');
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    container.scrollIntoView({ block: 'center' });
   }
 
-  // Display duplicate alert screen
+  function showSuccessScreen(recordId) {
+    showScreen(
+      '<div class="hr-success-icon-wrap">' +
+        '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+      '</div>' +
+      '<h2 class="hr-feedback-title">Information submitted</h2>' +
+      '<p class="hr-feedback-text">Your onboarding profile and documents are registered as ' + registeredAs + ' under record ID:</p>' +
+      '<div class="hr-success-record-id"></div>' +
+      '<p class="hr-feedback-muted">Your details are saved in our HR records. You can close this tab.</p>'
+    );
+    container.querySelector('.hr-success-record-id').textContent = recordId;
+  }
+
   function showDuplicateScreen() {
-    try {
-      if (!container) {
-        throw new Error('onboardingContainer element not found in DOM.');
-      }
-      container.innerHTML = 
-        '<div class="hr-success-screen">' +
-          '<div class="hr-duplicate-icon-wrap">' +
-            '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>' +
-          '</div>' +
-          '<h2 class="hr-feedback-title">We Could Not Complete This Form</h2>' +
-          '<div class="hr-duplicate-box">' +
-            'Your details were not saved again.' +
-          '</div>' +
-          '<p class="hr-feedback-text">' +
-            'Please contact the HR team. They can check your record or update your documents.' +
-          '</p>' +
-        '</div>';
-    } catch (err) {
-      console.error("Duplicate screen error:", err);
-    }
+    showScreen(
+      '<div class="hr-duplicate-icon-wrap">' +
+        '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>' +
+      '</div>' +
+      '<h2 class="hr-feedback-title">We could not complete this form</h2>' +
+      '<div class="hr-duplicate-box">Your details were not saved again.</div>' +
+      '<p class="hr-feedback-text">Please contact the HR team. They can check your record or update your documents.</p>'
+    );
   }
 });

@@ -508,7 +508,10 @@ capture a torn state.
 
 To host `public/` on a CDN without the Node backend, note that **the forms will stop working** unless
 you point them elsewhere. Change the `endpoint` given to each form in `build/templates/pages/`
-(`contact.js`, `careers.js`, `resources.js`) and `build/templates/academy/contact.js` to a form service, rebuild, then configure the host for:
+(`contact.js`, `careers.js`, `resources.js`) and `build/templates/academy/contact.js` to a form service,
+and add that service's origin to both `connect-src` and `form-action` in the policy below. `/book/` and
+the HR form cannot work without the backend: remove them, or replace booking with a Google booking link.
+Then rebuild and configure the host for:
 
 - clean URLs (`/about/` → `/about/index.html`)
 - `404.html` as the not-found document
@@ -518,7 +521,7 @@ Netlify `_headers` equivalent:
 
 ```
 /*
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; frame-src 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

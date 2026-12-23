@@ -11,11 +11,9 @@ const { validateFields, spamCheck } = require('../lib/validate');
 const { insertSubmission, markNotified, subscribeNewsletter } = require('../lib/db');
 const { sendNotification } = require('../lib/mailer');
 const { log, hashIp } = require('../lib/logger');
-const { plainReplies } = require('../lib/reply-page');
 const { originCheck, formLimiter, hrLimiter } = require('../middleware/security');
 
 const router = express.Router();
-router.use(plainReplies);
 
 const GENERIC_SUCCESS = 'Thank you. Your message has been received.';
 

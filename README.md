@@ -18,7 +18,7 @@ Two sites are generated from one codebase:
 
 ```bash
 npm install
-cp .env.example .env      # then edit .env
+cp .env.example .env      # then edit .env; empty ALLOWED_ORIGINS for local work
 npm start                 # builds the site and starts the server on :3000
 ```
 
@@ -28,7 +28,7 @@ Other commands:
 | --- | --- |
 | `npm run build` | Generate `public/` from `build/` |
 | `npm run serve` | Start the server without rebuilding |
-| `npm run dev` | Build and start in development mode (relaxed origin checks, stack traces in logs) |
+| `npm run dev` | Build and start in development mode (stack traces in logs) |
 | `npm run check` | Build, then verify links, anchors, metadata and CSP hygiene on both sites |
 | `npm run brand` | Regenerate the logo assets from `build/lib/brand.js` |
 | `npm test` | Run the backend test suite |
@@ -166,7 +166,8 @@ The backend is written to the standard a security firm should hold itself to:
   from a hash of the incoming request, discarded after 24 hours, so it sets no device storage and
   needs no consent. The site itself stores nothing in the browser. `build/data/content/cookie-policy.json` describes it.
 - **Spam** — honeypot field plus a minimum time-to-submit. Blocked submissions receive a normal
-  success response so a bot cannot detect the filter.
+  success response so a bot cannot detect the filter. The booking form is the exception: it never says a
+  call is booked when it is not.
 - **Rate limiting** — per-IP, per-endpoint, with the client IP resolved through a configured
   `TRUST_PROXY` depth rather than a spoofable header.
 - **Origin checking** — state-changing requests must come from a configured origin.
@@ -226,8 +227,11 @@ The forms will not work without the backend — point them at a form service or 
 | Founder | Unnati Shinde, Co-Founder & CEO |
 | Team | More than 50 certified professionals |
 
-Change the contact details in `build/config.js` (`company`) and `server/config.js`, then rebuild. The
-founder and the team figure are written into the pages named under "Before going live".
+Change the contact details in `build/config.js` (`company`) and `server/config.js`. The phone number and
+`info@` address are also written into the form scripts, the legal documents and some articles, so search
+for the old value and change every match: `grep -rn "90048 57727\|info@arysec.in" build server`. Then
+rebuild. The founder's name and title are in `build/config.js`, `build/data/home.js` and
+`build/data/leaders.js`.
 
 ---
 
@@ -243,9 +247,9 @@ These need a decision or a real value from Arysec — the site is otherwise comp
    number in the footer or contact page.
 3. **Confirm the leadership bios** in `build/data/leaders.js` and the certification list in
    `build/data/company.js`. Both are stated as fact.
-4. **Confirm the team size.** "More than 50 certified professionals" appears in
-   `build/templates/pages/about.js` (twice), `build/data/leaders.js` and
-   `build/data/content/careers.json` (twice).
+4. **Confirm the team size.** It is written as "50+" and "More than 50" in
+   `build/templates/pages/about.js`, "more than 50" in `build/data/leaders.js` and "more than fifty"
+   (twice) in `build/data/content/careers.json`.
 5. **Set up the mailboxes** `info@`, `careers@`, and `security@` at arysec.in, and configure SMTP
    in the Vercel project's environment variables (or `.env` on your own server). The responsible disclosure policy publishes `security@arysec.in` as a commitment.
 6. **Set `IP_HASH_SALT`** to a long random value so log correlation survives restarts.

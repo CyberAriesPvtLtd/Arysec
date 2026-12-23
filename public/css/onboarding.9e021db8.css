@@ -52,3 +52,8 @@ span.field-error { display: block; }
 .hr-success-record-id { font-size: 1.8rem; font-weight: 700; overflow-wrap: anywhere; }
 .hr-duplicate-box { font-weight: 600; }
 @media (max-width: 37.4375em) { .hr-tab-btn { flex: 1; padding-inline: 0.6rem; } }
+.hr-tab-btn:disabled { cursor: default; }
+/* The form cannot send anything without its script, so the note above it stands alone. */
+@media (scripting: none) { #onboardingForm, .hr-type-tabs-container { display: none; } }
+@media (forced-colors: active) { .hr-tab-btn[aria-pressed='true'] { border: 4px solid Highlight; } }
+@media (max-width: 17em) { .hr-type-tabs, .hr-exp-options, .hr-file-actions { flex-wrap: wrap; } .hr-tab-btn { padding-inline: 0.5rem; } .fields { grid-template-columns: minmax(0, 1fr); } .field > input, .field > select { min-width: 0; max-width: 100%; } .hr-step-title { font-size: min(8.4vw, 1.35rem); } }

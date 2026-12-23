@@ -650,6 +650,7 @@ fieldset { border: 0; min-width: 0; }
 .crumbs a { text-underline-offset: 0.25em; text-decoration-color: var(--mist-line); }
 .crumbs a:hover { text-decoration-color: var(--orange); }
 .hero-page h1, .doc-head h1 { font-size: min(9.6vw, clamp(2.3rem, 1.35rem + 3.4vw, 3.9rem)); }
+@media (min-width: 64.01em) { .hero-page h1 { font-size: min(5.2vw, 3.9rem); } }
 .hero-page .hero-text { padding-top: clamp(1.4rem, 2.6vw, 2.2rem); }
 .hero-page .crumbs + * { margin-top: clamp(1.4rem, 3vw, 2.6rem); }
 .hero-line { font-size: clamp(1.35rem, 1.2rem + 0.8vw, 1.75rem); font-weight: 650; line-height: 1.25; }
@@ -723,8 +724,8 @@ h2.board-title { font-stretch: 100%; letter-spacing: 0; line-height: 1.25; }
 .side > div:last-child > p + p { margin-top: 1rem; }
 .side > div:last-child > p + .link, .side > div:last-child > * + .band-end { margin-top: 1.5rem; }
 @media (min-width: 56.25em) { .side { grid-template-columns: 1fr 1.8fr; } .side-head { position: sticky; top: 118px; align-self: start; } }
-/* Just after the columns split, the heading's column is narrower than a long word at full size. */
-@media (min-width: 56.25em) and (max-width: 68.75em) { .side-head h2 { font-size: 1.9rem; } }
+/* In columns, a heading is sized to its column so that a long word stays in one piece. */
+@media (min-width: 56.25em) { .side-head h2 { font-size: min(3.7vw, 3.1rem); } }
 
 /* The direct answer near the top of a service: large, so it is read first. */
 .answer { max-width: 34em; font-size: clamp(1.25rem, 1.1rem + 0.75vw, 1.6rem); font-weight: 500; line-height: 1.45; }
@@ -758,7 +759,7 @@ h2.board-title { font-stretch: 100%; letter-spacing: 0; line-height: 1.25; }
 .t-petrol .step-track { stroke: var(--petrol-line); }
 .t-petrol .step-core { fill: var(--petrol-line); }
 .t-petrol .is-drawn [data-step='4'] .step-core { fill: var(--orange); }
-.step p { color: var(--quiet); }
+.band .step p { color: var(--quiet); }
 .t-petrol .faq summary::after, .t-petrol .role summary::after { background: var(--white); }
 
 /* --- Open and done, side by side ------------------------------------------------------------------------------------------------- */
@@ -769,7 +770,7 @@ h2.board-title { font-stretch: 100%; letter-spacing: 0; line-height: 1.25; }
 .pair > div > p { padding-top: 0.9rem; }
 @media (min-width: 56.25em) { .pair { grid-template-columns: 1fr 1fr; } .pair-3 { grid-template-columns: 1fr 1.25fr 1fr; }
   .pair-rules { grid-template-rows: auto 1fr; } .pair-rules > :nth-child(2) { grid-area: 1 / 2 / 3 / 3; } .pair-low { grid-column: 1; } }
-.ticks .tri { transform: translateY(1px); }
+.band .ticks .tri { transform: translateY(1px); }
 .list-title { margin-top: clamp(1.6rem, 3vw, 2.4rem); }
 .solution-gets { margin-top: 1.8rem; padding-top: 1rem; border-top: 3px solid var(--rule, var(--ink)); }
 .solution-gets .ticks { margin-top: 0.6rem; }
@@ -865,7 +866,16 @@ h2.board-title { font-stretch: 100%; letter-spacing: 0; line-height: 1.25; }
   .svc-group ul, .foot-grid, .talk-grid, .talk-facts div, .head-row, .side, .pillars, .items, .pair, .step-list, .step, .link-rows li, .case-list li, .leaders li, .reading { grid-template-columns: minmax(0, 1fr); }
   .nb { white-space: normal; }
   .step-mark { max-width: 5.5rem; }
-  .hero-page .hero-line { font-size: min(8.4vw, 1.4rem); }
+  .step-mark { margin-bottom: -0.4rem; }
+  /* Titles stop growing where their longest word would no longer fit, and keep their order. */
+  .hero-page h1, .doc-head h1 { font-size: min(10.5vw, 2.3rem); }
+  h3, .hero-page .hero-line, .step h3, .callout h3, .items h3, .case-list h3, .people-list h3, .leaders h3, .read-list h3, .role h3, .link-rows h2, .link-rows h3 { font-size: min(8.9vw, 1.35rem); }
+  .doc-part h2, .takeaways h2 { font-size: min(9.4vw, 1.6rem); }
+  body { overflow-wrap: anywhere; }
+  .callout { grid-template-columns: minmax(0, 1fr); }
+  .board-top, .lockup-row { flex-wrap: wrap; }
+  .top .lockup-sub { font-size: min(1.02rem, 7vw); }
+  .days { grid-template-columns: repeat(auto-fill, minmax(3.4rem, 1fr)); }
   .board-rows li { grid-template-columns: 22px minmax(0, 1fr); row-gap: 0; padding-block: 0.4rem; }
   .board-links a { grid-template-columns: 22px minmax(0, 1fr); }
   .board-state { grid-column: 2; min-width: 0; text-align: left; }
@@ -880,6 +890,7 @@ h2.board-title { font-stretch: 100%; letter-spacing: 0; line-height: 1.25; }
   .ask[open] summary { border-left: 5px solid Highlight; }
   .ask-body::before { clip-path: none; border: 1px solid CanvasText; }
   .field select { appearance: auto; background: none; }
+  .t-orange .tri.is-done path, .booked .tri.is-done path, .board-orange .tri.is-done path, .board-orange .board-rows li[data-state='2'] .tri path { fill: CanvasText; stroke: CanvasText; }
 }
 
 /* Without scripts the menu button cannot work: show the plain links in the header, and let the
@@ -898,6 +909,11 @@ h2.board-title { font-stretch: 100%; letter-spacing: 0; line-height: 1.25; }
 @media print {
   .top, .menu-btn, .board[data-register], .toc, .talk-band, .foot-note { display: none; }
   .on-dark, .board, .takeaways, .slip { --text: var(--ink); --quiet: var(--slate); --line: var(--mist-line); }
+  .on-dark, .services, .cases, .talk, .slip, .t-petrol { background: none; clip-path: none; }
+  .services::before, .cases::before, .academy::before, .talk::before, .fold::before { display: none; }
+  .case-list strong { color: var(--ink); }
+  .svc-group h3 { color: var(--rust); }
+  .btn-ink { --btn: transparent; --btn-text: var(--ink); }
   .board, .takeaways { background: none; clip-path: none; animation: none; }
   .board { padding: 1.2rem var(--gut); }
   .takeaways { padding: 1.2rem 0; }

@@ -27,7 +27,8 @@ ${P.docHead({
         </div>
 
         <div id="onboardingContainer">
-          <form class="form" id="onboardingForm" novalidate>
+          <noscript><p class="form-status is-error">This form needs JavaScript, which is switched off in your browser. Please switch it on, or contact the HR team.</p></noscript>
+          <form class="form" id="onboardingForm" method="post" novalidate>
             <input type="hidden" name="type" id="onboardingType" value="employee">
             <input type="hidden" name="recordType" id="onboardingRecordType" value="Employee">
             <input type="hidden" name="formLoadedAt" value="">
@@ -261,8 +262,8 @@ ${P.docHead({
 
               <div class="hr-declaration-card hr-exp-card-wrap">
                 <div class="hr-exp-flex-row">
-                  <span class="hr-label-bold hr-decl-text">Previous work / internship experience?</span>
-                  <div class="hr-exp-options">
+                  <span class="hr-label-bold hr-decl-text" id="previousExperienceLabel">Previous work / internship experience?</span>
+                  <div class="hr-exp-options" role="radiogroup" aria-labelledby="previousExperienceLabel">
                     <label class="checkbox-label hr-exp-label">
                       <input type="radio" name="previousExperience" value="No" checked class="hr-radio-input">
                       <span>No</span>
@@ -473,7 +474,7 @@ ${P.docHead({
 
               <label class="hr-declaration-card">
                 <input type="checkbox" id="hrProcessingConsent" name="hrProcessingConsent" value="yes" required class="hr-checkbox-input">
-                <span class="hr-decl-text">I consent to Arysec Consultancy LLP using the information and documents in this form for HR, payroll and legal purposes, and storing them in its HR records on Google Sheets and Google Drive, as described in the <a href="/privacy-policy/">Privacy Policy</a>. <span class="req" aria-hidden="true">*</span></span>
+                <span class="hr-decl-text">I consent to Arysec Consultancy LLP using the information and documents in this form for HR, payroll and legal purposes, and storing them in its HR records on Google Sheets and Google Drive, as described in the <a href="/privacy-policy/" target="_blank">privacy policy (opens in a new tab)</a>. <span class="req" aria-hidden="true">*</span></span>
               </label>
               <span class="field-error hr-decl-error" data-error-for="hrProcessingConsent"></span>
 
@@ -497,7 +498,7 @@ ${P.docHead({
             </div>
 
             <div class="hr-submit-container">
-              <button type="submit" id="hrSubmitBtn" class="btn btn-main hr-submit-btn-layout">Submit information</button>
+              <button type="submit" id="hrSubmitBtn" class="btn btn-main hr-submit-btn-layout" disabled>Submit information</button>
               <p class="hr-submit-hint hr-status-msg-layout">Your information will be handled through the company's HR onboarding system.</p>
               <p class="form-status hr-status-msg-layout" data-form-status role="status" aria-live="polite"></p>
             </div>

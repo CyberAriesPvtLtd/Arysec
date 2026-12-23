@@ -22,7 +22,7 @@
     "heading": "Attendance is not an outcome",
     "paragraphs": [
       "Most training certificates record that somebody sat in a room. That is worth very little to a hiring manager, an auditor or the person who has to rely on the skill. Our certification tracks are assessed, and the certificate states what was assessed and how it was marked.",
-      "The assessment has two parts. A written paper checks that the delegate understands the standard, the law or the technique. An applied submission checks that they can produce the artefact — a scope statement, an audit finding, a rights-request workflow, a fixed and tested vulnerability.",
+      "The assessment has two parts. A written paper checks that the delegate understands the standard, the law or the technique. An applied submission checks that they can produce the artefact — a scope statement, an audit finding or a rights-request workflow.",
       "Rubrics are published before the course starts. Nobody should have to guess what a pass looks like, and an instructor should not be able to move the line after the fact."
     ]
   },
@@ -72,7 +72,7 @@
     },
     {
       "question": "Can we verify a certificate somebody presents to us?",
-      "answer": "Yes. Every certificate carries a verification code. Email it to us with the holder's name and we will confirm the programme, the date, and whether it is still within its validity period. We will not disclose marks."
+      "answer": "Yes. Every certificate from our three certification tracks carries a verification code. Email it to us with the holder's name and we will confirm the programme, the date, and whether it is still within its validity period. We will not disclose marks."
     },
     {
       "question": "Why do certificates expire after three years?",
