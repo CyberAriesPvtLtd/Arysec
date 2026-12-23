@@ -63,7 +63,7 @@ const SRC_STATIC_ACADEMY = path.join(__dirname, 'static-academy');
 
 const LEGAL_DOCS = ['privacy-policy', 'terms-of-service', 'cookie-policy', 'responsible-disclosure'];
 
-/** Date stamped onto legal documents and the sitemap. Override for reproducible builds. */
+/** Today. Dates a page whose content changed in this build. Override for reproducible builds. */
 const BUILD_DATE = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 
 // ---------------------------------------------------------------------------
@@ -217,7 +217,11 @@ function loadAcademyData() {
 const FINGERPRINTED = [
   { dir: 'css', file: 'styles.css', key: 'css' },
   { dir: 'js', file: 'main.js', key: 'js' },
+  { dir: 'js', file: 'onboarding.js', key: 'onboardingJs' },
 ];
+
+/** The HR onboarding form exists on the main site only. */
+const MAIN_ONLY = ['onboarding.js'];
 
 function fingerprintAssets() {
   const assets = {};
@@ -254,15 +258,16 @@ function writePage(root, ctx, page) {
   return file;
 }
 
-function copyDir(src, dest) {
+function copyDir(src, dest, skip) {
   if (!fs.existsSync(src)) return 0;
   fs.mkdirSync(dest, { recursive: true });
   let count = 0;
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    if (skip && skip.includes(entry.name)) continue;
     const s = path.join(src, entry.name);
     const d = path.join(dest, entry.name);
     if (entry.isDirectory()) {
-      count += copyDir(s, d);
+      count += copyDir(s, d, skip);
     } else {
       fs.copyFileSync(s, d);
       count++;
@@ -279,16 +284,39 @@ function rimraf(dir) {
 // Non-HTML output
 // ---------------------------------------------------------------------------
 
-function writeSitemap(root, siteConfig, pages, priorityFor) {
+/**
+ * When did each page's content last change?
+ *
+ * build/data/page-dates.json remembers a hash and a date per page. A page keeps its date
+ * until its own content changes, so the sitemap's <lastmod> is a real signal instead of
+ * the time of the last deployment. Search engines ignore <lastmod> on sites where every
+ * page claims to have changed every day. Commit the file along with content changes.
+ */
+const PAGE_DATES_FILE = path.join(DATA, 'page-dates.json');
+
+function datePages(siteConfig, pages, store) {
+  pages.forEach((p) => {
+    if (p.noindex) return;
+    const url = siteConfig.company.domain + p.path;
+    const hash = crypto
+      .createHash('sha256')
+      .update([p.title, p.description, p.content].join('\n'))
+      .digest('hex')
+      .slice(0, 16);
+    const known = store[url];
+    if (!known || known.hash !== hash) store[url] = { date: BUILD_DATE, hash };
+    p.lastmod = (p.article && p.article.modified) || p.updated || store[url].date;
+  });
+}
+
+function writeSitemap(root, siteConfig, pages) {
   const domain = siteConfig.company.domain;
 
   const urls = pages
     .filter((p) => !p.noindex && !p.path.endsWith('.html'))
     .map(
       (p) =>
-        `  <url>\n    <loc>${domain}${p.path}</loc>\n    <lastmod>${(p.article && p.article.modified) || BUILD_DATE}</lastmod>\n` +
-        `    <changefreq>${p.path.startsWith('/insights/') ? 'monthly' : 'weekly'}</changefreq>\n` +
-        `    <priority>${priorityFor(p.path)}</priority>\n  </url>`
+        `  <url>\n    <loc>${domain}${p.path}</loc>\n    <lastmod>${p.lastmod}</lastmod>\n  </url>`
     )
     .join('\n');
 
@@ -299,24 +327,11 @@ function writeSitemap(root, siteConfig, pages, priorityFor) {
   );
 }
 
-/** Home and the primary conversion pages rank above deep content. */
-function mainPriority(p) {
-  if (p === '/') return '1.0';
-  if (['/services/', '/solutions/', '/contact/'].includes(p)) return '0.9';
-  if (p.startsWith('/services/')) return '0.8';
-  if (['/about/', '/industries/', '/case-studies/'].includes(p)) return '0.7';
-  if (p.startsWith('/insights/')) return '0.6';
-  return '0.4';
-}
-
-function academyPriority(p) {
-  if (p === '/') return '1.0';
-  if (['/programmes/', '/contact/'].includes(p)) return '0.9';
-  if (p.startsWith('/programmes/')) return '0.8';
-  return '0.7';
-}
-
-function writeRobots(root, siteConfig, extraDisallow) {
+/**
+ * Search, answer-engine and AI crawlers are all welcome: being quoted by them is a goal
+ * of this site. To opt out of one, add its own User-agent group here.
+ */
+function writeRobots(root, siteConfig) {
   const domain = siteConfig.company.domain;
   fs.writeFileSync(
     path.join(root, 'robots.txt'),
@@ -324,7 +339,6 @@ function writeRobots(root, siteConfig, extraDisallow) {
       'User-agent: *',
       'Allow: /',
       'Disallow: /api/',
-      ...(extraDisallow || []).map((d) => `Disallow: ${d}`),
       '',
       `Sitemap: ${domain}/sitemap.xml`,
       '',
@@ -345,7 +359,11 @@ function writeManifest(root, siteConfig) {
         display: 'standalone',
         background_color: '#12100e',
         theme_color: '#b7410e',
-        icons: [{ src: '/assets/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
+        icons: [
+          { src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/assets/logo-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/assets/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+        ],
       },
       null,
       2
@@ -354,9 +372,41 @@ function writeManifest(root, siteConfig) {
   );
 }
 
+/**
+ * llms.txt: a plain-text guide to the site for AI assistants (see llmstxt.org).
+ * Generated from the same data as the pages, so it cannot drift from them. It repeats
+ * only facts the site already states, and leaves out headline statistics on purpose.
+ */
+function writeLlmsTxt(root, siteConfig, sections) {
+  const c = siteConfig.company;
+  const lines = [
+    `# ${c.name}`,
+    '',
+    `> ${siteConfig.organisation.description}`,
+    '',
+    `- Legal name: ${c.legalName}`,
+    `- Address: ${c.addressLine}`,
+    `- Phone: ${c.phoneDisplay}`,
+    `- Email: ${c.email}`,
+    `- ${c.founderRole}: ${c.founder}`,
+    `- Areas served: India, and clients worldwide`,
+    ...siteConfig.llmsNotes.map((n) => `- ${n}`),
+    '',
+  ];
+  sections.forEach((s) => {
+    lines.push(`## ${s.heading}`, '');
+    s.links.forEach((l) => lines.push(`- [${l.title}](${c.domain}${l.path})${l.note ? `: ${l.note}` : ''}`));
+    lines.push('');
+  });
+  fs.writeFileSync(path.join(root, 'llms.txt'), lines.join('\n'), 'utf8');
+}
+
 function writeSecurityTxt() {
   const domain = config.company.domain;
-  const expires = new Date(Date.UTC(new Date(BUILD_DATE).getUTCFullYear() + 1, 0, 1)).toISOString();
+  // The first of this month, a year on. A fixed day
+  // keeps the file unchanged between builds in the same month.
+  const built = new Date(BUILD_DATE);
+  const expires = new Date(Date.UTC(built.getUTCFullYear() + 1, built.getUTCMonth(), 1)).toISOString();
   const body = [
     `Contact: mailto:${config.company.securityEmail}`,
     `Expires: ${expires}`,
@@ -403,7 +453,7 @@ function build() {
     careersPage(ctx),
     contactPage(ctx),
     onboardingPage(ctx),
-    ...LEGAL_DOCS.map((key) => legalPage(ctx, key, BUILD_DATE)),
+    ...LEGAL_DOCS.map((key) => legalPage(ctx, key, config.legalDates[key])),
     notFoundPage(ctx),
   ];
 
@@ -420,15 +470,56 @@ function build() {
   assertUniquePaths(pages, 'main');
   assertUniquePaths(academyPages, 'academy');
 
+  const pageDates = fs.existsSync(PAGE_DATES_FILE) ? readJson(PAGE_DATES_FILE) : {};
+  datePages(config, pages, pageDates);
+  datePages(academyConfig, academyPages, pageDates);
+  const live = new Set(
+    pages.map((p) => config.company.domain + p.path).concat(academyPages.map((p) => academyConfig.company.domain + p.path))
+  );
+  const kept = Object.keys(pageDates).filter((url) => live.has(url)).sort();
+  fs.writeFileSync(
+    PAGE_DATES_FILE,
+    JSON.stringify(Object.fromEntries(kept.map((url) => [url, pageDates[url]])), null, 2) + '\n',
+    'utf8'
+  );
+
   pages.forEach((p) => writePage(OUT, ctx, p));
 
   const assetCount = copyDir(SRC_STATIC, OUT);
   applyFingerprints(OUT, assets);
-  writeSitemap(OUT, config, pages, mainPriority);
-  // The academy lives under /academy/ so one deployment can serve both hosts.
-  // Crawlers reaching it on the main domain are turned away here; visitors are
-  // redirected to the subdomain by the server.
-  writeRobots(OUT, config, ['/' + ACADEMY_DIR + '/']);
+  writeSitemap(OUT, config, pages);
+  // /academy/ is not disallowed: the server redirects it to the subdomain, and a crawler
+  // can only follow that redirect if it is allowed to request the address.
+  writeRobots(OUT, config);
+  writeLlmsTxt(OUT, config, [
+    {
+      heading: 'Services',
+      links: config.services.map((s) => ({
+        title: ctx.services[s.slug].name,
+        path: `/services/${s.slug}/`,
+        note: ctx.services[s.slug].cardSummary,
+      })),
+    },
+    {
+      heading: 'Guides',
+      links: config.articles.map((slug) => ({
+        title: ctx.content[`article-${slug}`].title,
+        path: `/insights/${slug}/`,
+        note: ctx.content[`article-${slug}`].metaDescription,
+      })),
+    },
+    {
+      heading: 'Company',
+      links: [
+        { title: 'About', path: '/about/' },
+        { title: 'Industries', path: '/industries/' },
+        { title: 'Case studies (representative examples)', path: '/case-studies/' },
+        { title: 'FAQs', path: '/resources/#faq' },
+        { title: 'Careers', path: '/careers/' },
+        { title: 'Contact', path: '/contact/' },
+      ],
+    },
+  ]);
   writeManifest(OUT, config);
   writeSecurityTxt();
 
@@ -438,10 +529,28 @@ function build() {
   fs.mkdirSync(ACADEMY_OUT, { recursive: true });
   academyPages.forEach((p) => writePage(ACADEMY_OUT, academyCtx, p));
   const academyAssets =
-    copyDir(SRC_STATIC, ACADEMY_OUT) + copyDir(SRC_STATIC_ACADEMY, ACADEMY_OUT);
+    copyDir(SRC_STATIC, ACADEMY_OUT, MAIN_ONLY) + copyDir(SRC_STATIC_ACADEMY, ACADEMY_OUT);
   applyFingerprints(ACADEMY_OUT, assets);
-  writeSitemap(ACADEMY_OUT, academyConfig, academyPages, academyPriority);
+  writeSitemap(ACADEMY_OUT, academyConfig, academyPages);
   writeRobots(ACADEMY_OUT, academyConfig);
+  writeLlmsTxt(ACADEMY_OUT, academyConfig, [
+    {
+      heading: 'Programmes',
+      links: academyConfig.programmes.map((p) => ({
+        title: academyCtx.programmes[p.slug].name,
+        path: `/programmes/${p.slug}/`,
+        note: `${academyCtx.programmes[p.slug].cardSummary} ${academyCtx.programmes[p.slug].duration}.`,
+      })),
+    },
+    {
+      heading: 'About the academy',
+      links: [
+        { title: 'Certification and assessment', path: '/certification/', note: 'What the certificates record, and what they are not' },
+        { title: 'Training for organisations', path: '/for-organisations/' },
+        { title: 'Contact', path: '/contact/' },
+      ],
+    },
+  ]);
   writeManifest(ACADEMY_OUT, academyConfig);
 
   const ms = Date.now() - started;

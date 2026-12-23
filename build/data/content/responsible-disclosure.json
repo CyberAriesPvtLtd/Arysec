@@ -15,7 +15,7 @@
     {
       "heading": "Systems Covered by This Policy",
       "paragraphs": [
-        "This policy applies to systems that Arysec owns or operates. In practice that means our website at arysec.in and its subdomains, the mail and messaging infrastructure serving those domains, and any internet-facing application or service we run for our own business that clearly identifies itself as ours.",
+        "This policy applies to systems that Arysec Consultancy LLP owns or operates. In practice that means our website at www.arysec.in, the email systems for that domain, and any internet-facing service we run for our own business that clearly identifies itself as ours. academy.arysec.in is run by Arysec Academy LLP, a separate company. You can report a problem on that site to the same address, but please write to us before you test it.",
         "Our public site is a marketing and information site. It describes what we do, hosts a small number of enquiry forms, and runs no customer accounts, logged-in areas or payment flows. Weaknesses there tend to be configuration issues, ageing dependencies, or flaws in how form submissions are handled and stored. Those are exactly the reports we want.",
         "If you are unsure whether something belongs to us, ask before you test. Write to security@arysec.in describing the asset and what you propose to do, then wait for our written reply. An asset carrying our name or branding is not proof that we control it, and guessing wrong can put you outside this policy and outside the safe harbour it offers."
       ]

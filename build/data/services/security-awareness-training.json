@@ -8,6 +8,10 @@
   "cardSummary": "Role-based awareness, phishing simulation with progressive difficulty, developer secure coding and board briefings, measured on reporting behaviour rather than course completion percentages.",
   "heroHeadline": "Attacks Recognised Early and Reported Fast",
   "heroSub": "Awareness only counts when it changes what people do under pressure. We build role-based programmes, run phishing simulations that grow harder as teams improve, and measure how fast an attack gets reported rather than how many courses were finished.",
+  "definition": {
+    "question": "What is security awareness training?",
+    "answer": "Security awareness training teaches employees to recognise and report attacks such as phishing emails, fake invoices and fraudulent calls. Good programmes use short, regular sessions based on what staff really receive, and simulated phishing to practise. Success is measured by how many people report a suspicious message and how quickly, not only by how many finished a course."
+  },
   "highlights": [
     {
       "value": "Role-Based",
@@ -27,7 +31,7 @@
     "paragraphs": [
       "Attackers go through people because it is cheaper than going through your controls. That does not make your staff the weak link; it makes them the part of the estate that gets targeted hardest and supported least. Current tradecraft is a long way from a badly spelled bank email. Adversary-in-the-middle kits proxy a genuine login page and steal the session cookie, so a correct password and a one-time code still hand over the account. Push bombing wears down an approver until they tap accept. Callback lures avoid links entirely and route the reader to a phone number staffed by the attacker. QR codes move the click onto a personal device outside your controls. Business email compromise skips malware and simply asks a finance team to update supplier bank details, and service desk agents are talked into resetting an authenticator for someone who sounds legitimate. MITRE ATT&CK groups most of this under initial access, and none of it is defeated by telling people to look for typos.",
       "Programme design starts from what each group actually touches. Finance and procurement learn payment verification habits: out-of-band confirmation on any change of bank details, dual approval thresholds, and a script for the call. Developers get secure coding grounded in the OWASP Top 10, the OWASP API Security Top 10 and OWASP ASVS, taught by exploiting and then repairing deliberately vulnerable applications, alongside secrets handling, dependency and build pipeline risk, and the OWASP Top 10 for Large Language Model Applications where you ship features built on models. Service desk agents work through identity verification procedure, since an agent under pressure is now a documented route to account takeover. Privileged administrators cover credential handling and jump host discipline. Directors are briefed on decisions, not technology: disclosure, notification, ransom, spokesperson, and the personal exposure that comes with being named on a company website. Privacy runs across all of it, with practical DPDP Act 2023 content on notice and consent, purpose limitation, retention and breach intimation, plus GDPR material where you handle European personal data. Delivery matters as much as content. Induction inside the first week, an annual refresher for the record and short reinforcement in between beats one long session, and teams without corporate mailboxes get toolbox talks, floor posters and messaging in the language they read instead of an e-learning link nobody opens.",
-      "Measurement is where most awareness spending loses its argument. Completion percentage is an input; it says a module was opened, not that anything changed. The numbers worth reporting are the report rate, the ratio of reports to clicks, the median time from delivery to first report, credential submission counted separately from clicking, and how the repeat-exposure group moves over successive campaigns. Those figures only mean something if the baseline is honest, so we run a first simulation before any training, hold difficulty steady long enough to see a trend, then raise it deliberately so that improvement is not simply easier lures. The reporting route gets tested as well: a report button that files into an unmonitored mailbox is worse than no button, because it teaches people that reporting achieves nothing. On the compliance side, this work carries ISO/IEC 27001:2022 Clause 7.2, Clause 7.3 and Annex A control 6.3, the SOC 2 criteria covering competence and internal communication, PCI DSS 4.0 Requirements 12.6 and 6.2.2 where card data is in scope, and the Awareness and Training outcomes in NIST CSF 2.0. We produce the records and the mapping; the certificate itself remains a matter for your auditor or certification body."
+      "Measurement is where most awareness spending loses its argument. Completion percentage is an input; it says a module was opened, not that anything changed. The numbers worth reporting are the report rate, the ratio of reports to clicks, the median time from delivery to first report, credential submission counted separately from clicking, and how the repeat-exposure group moves over successive campaigns. Those figures only mean something if the baseline is honest, so we run a first simulation before any training, hold difficulty steady long enough to see a trend, then raise it deliberately so that improvement is not simply easier lures. The reporting route gets tested as well: a report button that files into an unmonitored mailbox is worse than no button, because it teaches people that reporting achieves nothing. On the compliance side, this work carries ISO/IEC 27001:2022 Clause 7.2, Clause 7.3 and Annex A control 6.3, the SOC 2 criteria covering competence and internal communication, PCI DSS 4.0.1 Requirements 12.6 and 6.2.2 where card data is in scope, and the Awareness and Training outcomes in NIST CSF 2.0. We produce the records and the mapping; the certificate itself remains a matter for your auditor or certification body."
     ]
   },
   "capabilities": {
@@ -98,7 +102,7 @@
     },
     {
       "title": "Developers Who Prevent Findings",
-      "description": "Teams trained against OWASP categories introduce fewer of the defects your testers keep reporting, so penetration test budget goes on real depth instead of the same recurring issues."
+      "description": "Teams trained against OWASP categories tend to introduce fewer of the defects your testers keep reporting, so penetration test budget goes on real depth instead of the same recurring issues."
     },
     {
       "title": "Audit Evidence on Demand",
@@ -106,7 +110,7 @@
     },
     {
       "title": "Culture People Buy Into",
-      "description": "Removing punishment from the response to a click raises the reporting rate, which matters more than the click rate, because a reported attack can be stopped mid-campaign."
+      "description": "Removing punishment from the response to a click tends to raise the reporting rate, which matters more than the click rate, because a reported attack can be stopped mid-campaign."
     }
   ],
   "whoItsFor": [
@@ -130,11 +134,19 @@
     },
     {
       "question": "How much time does this take from people who have day jobs?",
-      "answer": "Induction runs to about an hour once. After that, most staff see short modules of a few minutes each quarter plus simulations that cost nothing unless they interact. Developers need more: a half-day or full-day secure coding workshop with hands-on labs, then annual refreshers, which PCI DSS 4.0 requires anyway for organisations in scope. Board briefings are typically ninety minutes, once or twice a year. We schedule around your release cycles and financial close."
+      "answer": "Induction runs to about an hour once. After that, most staff see short modules of a few minutes each quarter plus simulations that cost nothing unless they interact. Developers need more: a half-day or full-day secure coding workshop with hands-on labs, then annual refreshers, which PCI DSS 4.0.1 requires anyway for organisations in scope. Board briefings are typically ninety minutes, once or twice a year. We schedule around your release cycles and financial close."
     },
     {
       "question": "What exactly satisfies an ISO 27001 or SOC 2 auditor on training?",
       "answer": "For ISO/IEC 27001:2022, an auditor looks at Clause 7.2 competence, Clause 7.3 awareness and Annex A control 6.3, and wants records: who was trained, on what, when, and evidence that content reflects your actual policies and risks. SOC 2 examiners test the criteria covering competence and internal communication, usually by sampling attestations. We build the register and the mapping. Confirm your specific scope with your certification body or auditor, since we support readiness rather than issue any certificate."
+    },
+    {
+      "question": "How often should security awareness training be done?",
+      "answer": "Give it to every new joiner, refresh it at least once a year and add short reminders in between, ideally every quarter. Extra sessions make sense for people who handle payments, personal data or system access. Several frameworks, including PCI DSS, set a yearly minimum. Short and frequent works better than one long annual session."
+    },
+    {
+      "question": "Is security awareness training mandatory in India?",
+      "answer": "It depends on your sector and commitments. Regulators in banking, securities and insurance expect it from the firms they supervise. ISO/IEC 27001 requires staff to be aware of the security policy and their part in it, and PCI DSS requires training for those in scope. Even where no rule applies, customers often ask for proof in security questionnaires."
     }
   ],
   "related": [

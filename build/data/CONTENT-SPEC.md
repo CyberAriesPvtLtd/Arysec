@@ -6,10 +6,10 @@ This file is the contract for all generated website content. Every content file 
 
 - **Name:** Arysec Consultancy LLP
 - **Business:** IT and information security services — audits, governance, security operations, and IT
-- **Headquarters:** Mumbai, Maharashtra, India
+- **Address:** 6th Floor, Hiranandani Business Park, Powai, Mumbai 400072
 - **Reach:** Clients across India and international markets; remote and on-site delivery
 - **Team:** 50+ certified security professionals
-- **Founder:** Unnati Shinde, Founder & Managing Partner
+- **Founder:** Unnati Shinde, Co-Founder & CEO
 - **Phone:** +91 90048 57727
 - **Email:** info@arysec.in
 - **Support:** 24/7 for retainer and managed clients; Mon–Fri 09:00–18:00 IST otherwise
@@ -32,7 +32,11 @@ is a legal and reputational liability for the company:
 5. **No specific past employers, universities, or dated career history for named individuals.**
 6. **No pricing figures.** Refer to commercial terms qualitatively ("fixed monthly fee",
    "scoped per engagement").
-7. **No legal advice framed as definitive.** For regulatory content, describe obligations in
+7. **No independent audit of our own work.** People who designed, set up or ran a control never
+   audit it. Say so wherever a page offers both.
+8. **Check dates and versions at the source.** DPDP Rules 2025: Consent Manager registration from
+   13 November 2026; main notice and consent duties from 13 May 2027.
+9. **No legal advice framed as definitive.** For regulatory content, describe obligations in
    general terms and recommend the reader confirm their specific position.
 
 If a fact would be useful but you cannot establish it, omit it or write it as a qualitative statement.
@@ -60,7 +64,7 @@ Each page must be genuinely useful to someone evaluating the service. That means
 - Explain what actually happens during the engagement, not just what it is called.
 - Name real frameworks, standards, tooling categories, and techniques where relevant
   (ISO/IEC 27001:2022, SOC 2 Trust Services Criteria, NIST CSF 2.0, MITRE ATT&CK, OWASP Top 10,
-  OWASP ASVS, CIS Benchmarks, PCI DSS 4.0, DPDP Act 2023, EU GDPR, SIEM, EDR, SAST/DAST, IAM, CSPM).
+  OWASP ASVS, CIS Benchmarks, PCI DSS 4.0.1, DPDP Act 2023, EU GDPR, SIEM, EDR, SAST/DAST, IAM, CSPM).
 - Be specific about deliverables — a reader should know exactly what lands on their desk.
 - Answer the objections a buyer actually raises (cost, disruption, overlap with existing staff,
   time to value, what happens after the engagement ends).
@@ -110,14 +114,14 @@ Write exactly one JSON file per assignment to the path you are given. It must be
   "process": [ { "title": "string — 1-3 words", "description": "string — 20-35 words" } ],
   "benefits": [ { "title": "string — 2-5 words", "description": "string — 18-30 words" } ],
   "whoItsFor": ["string — 8-18 words each"],
-  "faqs": [ { "question": "string", "answer": "string — 45-90 words" } ],
+  "faqs": [ { "question": "string", "answer": "string — up to 90 words" } ],
   "related": ["slug", "slug", "slug"]
 }
 ```
 
 **Required counts:** `highlights` exactly 3 · `intro.paragraphs` exactly 3 · `capabilities.items`
 exactly 6 · `deliverables.items` exactly 8 · `process` exactly 4 · `benefits` exactly 4 ·
-`whoItsFor` exactly 4 · `faqs` exactly 5 · `related` exactly 3.
+`whoItsFor` exactly 4 · `faqs` exactly 7 · `related` exactly 3.
 
 ### Valid service slugs (use only these in `related`)
 

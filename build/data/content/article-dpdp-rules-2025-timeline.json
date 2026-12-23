@@ -1,0 +1,100 @@
+{
+  "slug": "dpdp-rules-2025-timeline",
+  "title": "DPDP Rules 2025: Key Dates and What to Do Before 13 May 2027",
+  "category": "Privacy",
+  "metaTitle": "DPDP Rules 2025 Timeline: Key Dates to May 2027",
+  "metaDescription": "The three dates that matter under India's DPDP Rules 2025: November 2025, 13 November 2026 and 13 May 2027, what applies from each, and a plan for the months left.",
+  "excerpt": "India's data protection law is arriving in three stages. Two have passed. This is a plain-English guide to what applies on each date, who it affects and how to use the time left before the main duties begin.",
+  "readingTime": "5 min read",
+  "keyTakeaways": [
+    "The main duties for businesses under the DPDP Act apply from 13 May 2027.",
+    "Consent Manager registration has applied since 13 November 2026. It concerns companies that want to act as Consent Managers, not every business.",
+    "The largest penalty, up to Rs 250 crore, is for failing to take reasonable security safeguards.",
+    "Start by finding out what personal data you hold. Notices, consent and deletion all depend on that list."
+  ],
+  "sections": [
+    {
+      "heading": "The three dates at a glance",
+      "paragraphs": [
+        "The Digital Personal Data Protection Act became law in August 2023, but it needed Rules before it could work in practice. The Digital Personal Data Protection Rules, 2025 were notified by a gazette notification dated 13 November 2025. A second notification of the same date starts the Act itself. Both take effect in the same three stages, not all at once."
+      ],
+      "list": [
+        "November 2025: definitions and the provisions that set up the Data Protection Board of India (Rules 1, 2 and 17 to 21)",
+        "13 November 2026: registration and duties of Consent Managers (Rule 4)",
+        "13 May 2027: the main duties, including notice, consent, security, breach reporting, retention, children's data and individual rights (Rules 3, 5 to 16, 22 and 23)"
+      ]
+    },
+    {
+      "heading": "What changed on 13 November 2026",
+      "paragraphs": [
+        "From this date a company can apply to the Data Protection Board to register as a Consent Manager. A Consent Manager runs a platform where people can give, review and withdraw their consent across many businesses in one place.",
+        "This stage does not create new duties for an ordinary company that collects customer or employee data. If someone tells you that your business had to be fully compliant by November 2026, that is not what the Rules say.",
+        "It is still a useful prompt. If you expect customers to use a Consent Manager, your own systems will need to accept and act on the instructions it sends."
+      ]
+    },
+    {
+      "heading": "What applies from 13 May 2027",
+      "paragraphs": [
+        "This is the date that matters to most organisations. From then on, any business that decides why and how personal data is used, which the Act calls a Data Fiduciary, has to meet the core duties."
+      ],
+      "list": [
+        "Give people a clear, separate notice saying what data you collect and why",
+        "Get valid consent, or rely on one of the limited legitimate uses in the Act, and make withdrawing consent as easy as giving it",
+        "Protect personal data with reasonable security safeguards and keep the logs that show it",
+        "Tell the Board and every affected person about a personal data breach without delay, then send the Board a detailed report within 72 hours of becoming aware of it, unless the Board allows more time",
+        "Delete data when it is no longer needed for its purpose, but check first: the Rules also require certain personal data and processing logs to be kept for at least one year",
+        "Get verifiable consent from a parent before using a child's data",
+        "Give people a way to access, correct and erase their data and to raise a grievance"
+      ]
+    },
+    {
+      "heading": "Extra duties for Significant Data Fiduciaries",
+      "paragraphs": [
+        "The Central Government can name an organisation, or a class of organisations, as a Significant Data Fiduciary. It looks at factors such as how much data they handle, how sensitive it is and the risk to individuals.",
+        "Those organisations must appoint a Data Protection Officer based in India, appoint an independent data auditor, and carry out a data protection impact assessment and audit once every twelve months. You cannot name yourself, and you cannot rule yourself out. Large consumer platforms, lenders and health businesses would be sensible to plan as if they may be named."
+      ]
+    },
+    {
+      "heading": "What the penalties are",
+      "paragraphs": [
+        "The Act sets maximum amounts. The Board decides the actual figure after an inquiry and looks at how serious the failure was, how long it lasted and what you did to put it right."
+      ],
+      "list": [
+        "Up to Rs 250 crore for failing to take reasonable security safeguards",
+        "Up to Rs 200 crore for failing to report a personal data breach to the Board or to the people affected",
+        "Up to Rs 200 crore for breaching the extra duties on children's data",
+        "Up to Rs 150 crore for breaching the extra duties of a Significant Data Fiduciary",
+        "Up to Rs 50 crore for most other breaches of the Act or Rules"
+      ]
+    },
+    {
+      "heading": "How to use the time you have left",
+      "paragraphs": [
+        "The main duties start on 13 May 2027. If you start in January, that leaves enough time, as long as you do things in the right order. The most common mistake is to start by rewriting the privacy policy. You cannot describe what you do with data until you know what you have."
+      ],
+      "list": [
+        "January: list the personal data you hold, where it is, why you have it and who you share it with",
+        "February: decide the basis for each use, and mark data you should delete",
+        "February to March: rewrite notices and consent screens, and update vendor contracts",
+        "March: set up a simple process for requests and grievances, with a named owner",
+        "April: rehearse a data breach, including the 72-hour report to the Board and the separate six-hour report to CERT-In",
+        "Early May: check that each item works in practice and keep the evidence"
+      ]
+    },
+    {
+      "heading": "Questions people ask us",
+      "paragraphs": [
+        "Has the deadline been moved? The government discussed shortening some timelines in early 2026. An order issued in October 2026 clarified wording in sections 9 and 10 of the Act but did not change the dates. Check the Ministry of Electronics and Information Technology website before you rely on any date, including the ones here.",
+        "Does anything apply before 13 May 2027? Yes. Section 43A of the Information Technology Act and the 2011 rules on sensitive personal data still apply until then. CERT-In reporting, your sector regulator's rules and your contracts apply now and will carry on after that date.",
+        "Does the law apply to a small company? Yes, if you handle digital personal data. Some reliefs exist for classes of business that the government notifies, including certain startups, but there is no general exemption for being small.",
+        "Does the law cover employee data? Yes. The Act allows some use of employee data for employment purposes without consent, but security, deletion and breach duties still matter."
+      ]
+    },
+    {
+      "heading": "How Arysec can help",
+      "paragraphs": [
+        "Arysec Consultancy runs DPDP readiness work: data discovery, notices and consent, request handling, vendor contracts and breach planning. We also provide an outsourced Data Protection Officer. This article is general information, not legal advice. Confirm your own position with a lawyer."
+      ]
+    }
+  ]
+}

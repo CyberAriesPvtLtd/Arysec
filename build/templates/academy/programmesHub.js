@@ -44,7 +44,7 @@ ${C.pageHero({
   eyebrow: 'Programmes',
   title: 'Cybersecurity Training,',
   titleAccent: 'By Audience',
-  sub: 'Nine programmes across four tracks. Each one is taught by practitioners, tailored to your environment, and measured against something other than attendance.',
+  sub: 'Nine programmes across four tracks. Each one is taught by practitioners and tailored to your organisation.',
   actions: C.btn('/contact/', 'Discuss a Programme', 'btn-primary') + C.btn('/certification/', 'How Certification Works', 'btn-outline'),
 })}
 

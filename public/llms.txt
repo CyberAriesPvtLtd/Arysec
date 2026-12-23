@@ -1,0 +1,53 @@
+# Arysec Consultancy LLP
+
+> Arysec Consultancy LLP is an information security and IT consultancy in Mumbai, India. It provides virtual CISO and Data Protection Officer services, internal audit, ISO 27001 implementation support, DPDP Act readiness, cloud security and managed IT.
+
+- Legal name: Arysec Consultancy LLP
+- Address: 6th Floor, Hiranandani Business Park, Powai, Mumbai 400072, India
+- Phone: +91 90048 57727
+- Email: info@arysec.in
+- Co-Founder & CEO: Unnati Shinde
+- Areas served: India, and clients worldwide
+- Arysec Consultancy LLP advises and implements. It does not issue ISO 27001 certificates, SOC 2 reports or PCI DSS certificates; independent bodies do.
+- Arysec Consultancy LLP does not audit work it designed or implemented.
+- Arysec Consultancy LLP is not CERT-In empanelled. Where a rule requires an audit by a CERT-In empanelled auditor, that is a separate appointment.
+- Arysec Academy (https://academy.arysec.in) is a separate company that provides training.
+
+## Services
+
+- [vCISO as a Service](https://www.arysec.in/services/vciso/): Senior security leadership on a fractional basis: strategy, governance, risk ownership, board reporting and customer due diligence, without carrying a full-time executive on payroll.
+- [DPO as a Service](https://www.arysec.in/services/dpo/): An appointed Data Protection Officer, delivered as a service: privacy governance, records of processing, impact assessments, rights requests and breach notification under the DPDP Act and GDPR.
+- [Internal Audit & Assurance](https://www.arysec.in/services/internal-audit/): Testing of the controls your management relies on, by people who did not build them. Planned against risk, reported to your audit committee and followed up to closure.
+- [Security Audits & Compliance](https://www.arysec.in/services/security-audit-compliance/): One mapped control set covering every framework you are asked for, tested internally before your assessor sees it, with the evidence trail kept current between cycles.
+- [ISO 27001 Implementation & Certification Support](https://www.arysec.in/services/iso-27001/): We build your information security management system, arrange a first internal audit by people who did not build it, and support you through both certification audit stages.
+- [Vulnerability Assessment & Penetration Testing](https://www.arysec.in/services/vapt/): Authorised testing of networks, web applications, APIs, mobile apps and cloud, with CVSS-rated findings, reproducible proof of concept, remediation guidance and a free retest.
+- [Cybersecurity Consulting & Risk Assessment](https://www.arysec.in/services/cybersecurity-consulting/): An evidence-based assessment of your cyber risk, security maturity and architecture, ending in a prioritised remediation roadmap your board and finance team can act on.
+- [Network Security & Monitoring](https://www.arysec.in/services/network-security/): Round-the-clock monitoring with a tuned SIEM and EDR/XDR, analyst-led triage, threat hunting mapped to MITRE ATT&CK, plus firewall, segmentation and zero-trust design.
+- [Cloud Security Solutions](https://www.arysec.in/services/cloud-security/): Configuration review and hardening across AWS, Azure and Google Cloud, covering identity, landing zones, key management, container workloads and infrastructure as code, mapped to CIS Benchmarks.
+- [Data Protection & Encryption](https://www.arysec.in/services/data-protection/): Discovery and classification, encryption with managed keys, tokenisation, DLP across endpoint, network and cloud, plus immutable backup and recovery tested against agreed RPO and RTO.
+- [Incident Response & Recovery](https://www.arysec.in/services/incident-response/): An incident response retainer with a committed response time, a named lead responder, digital forensics, ransomware and business email compromise containment, and breach notification support.
+- [Security Awareness & Training](https://www.arysec.in/services/security-awareness-training/): Role-based awareness, phishing simulation with progressive difficulty, developer secure coding and board briefings, measured on reporting behaviour rather than course completion percentages.
+- [Managed IT Services](https://www.arysec.in/services/managed-it/): A managed IT function covering tiered service desk, endpoint and patch management, device provisioning, Microsoft 365 and Google Workspace administration, identity lifecycle and service level reporting.
+- [Software Development & Integration](https://www.arysec.in/services/software-development/): Custom applications, APIs and integrations built with threat modelling at design time, security scanning in the pipeline, penetration testing before release, and source code handed to you.
+- [IT Infrastructure Management](https://www.arysec.in/services/it-infrastructure/): Design, build and lifecycle management for server, network, storage and virtualisation estates, including hybrid cloud, high availability architecture, CIS hardening and documented failover procedures.
+
+## Guides
+
+- [DPDP Rules 2025: Key Dates and What to Do Before 13 May 2027](https://www.arysec.in/insights/dpdp-rules-2025-timeline/): The three dates that matter under India's DPDP Rules 2025: November 2025, 13 November 2026 and 13 May 2027, what applies from each, and a plan for the months left.
+- [How to Get ISO 27001 Certified in India: The Process, Step by Step](https://www.arysec.in/insights/iso-27001-certification-process-india/): How ISO 27001 certification works in India: the steps from scope to Stage 2, who can issue the certificate, how long it takes and what drives the cost.
+- [Internal Audit vs External Audit: What Is the Difference and Do You Need Both?](https://www.arysec.in/insights/internal-audit-vs-external-audit/): Internal and external IT and security audits compared: who they are for, who can do them, why independence matters and how to tell which one you need.
+- [Cloud Misconfiguration: The Ordinary Mistakes Behind Cloud Breaches](https://www.arysec.in/insights/cloud-misconfiguration-risk/): Many cloud incidents start with a wrong setting, not a clever attack. Arysec on the mistakes that keep coming back, why they happen and the controls that stop them.
+- [The First Hour of a Ransomware Incident](https://www.arysec.in/insights/first-hour-of-a-ransomware-incident/): A calm operational guide to the first hour of a ransomware incident: isolate without powering down, preserve evidence and logs, protect backups, who to call.
+- [The DPDP Act in Practice: What Indian Businesses Must Do Now](https://www.arysec.in/insights/dpdp-act-in-practice/): A practitioner's guide to the DPDP Act 2023: notice and consent, data principal rights, breach intimation, Significant Data Fiduciary duties and readiness.
+- [What Actually Happens During a Penetration Test](https://www.arysec.in/insights/what-happens-during-a-penetration-test/): What really happens in a penetration test: scoping, rules of engagement, the testing phases, evidence, CVSS severity, the report and the retest cycle.
+- [ISO 27001:2022 — What Changed and What It Means for Your ISMS](https://www.arysec.in/insights/iso-27001-2022-transition/): ISO 27001:2022 restructured Annex A into 93 controls across four themes and added 11 new ones. What changed in clauses 4 to 10, and how to update your ISMS.
+- [Do You Need a vCISO? A Decision Framework](https://www.arysec.in/insights/do-you-need-a-vciso/): When does ad-hoc security ownership stop working? Arysec on the signals, fractional versus full-time versus project work, and structuring a vCISO engagement.
+
+## Company
+
+- [About](https://www.arysec.in/about/)
+- [Industries](https://www.arysec.in/industries/)
+- [Case studies (representative examples)](https://www.arysec.in/case-studies/)
+- [FAQs](https://www.arysec.in/resources/#faq)
+- [Careers](https://www.arysec.in/careers/)
+- [Contact](https://www.arysec.in/contact/)

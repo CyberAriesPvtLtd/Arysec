@@ -31,7 +31,13 @@ function breadcrumbJsonLd(domain, trail) {
   };
 }
 
-/** Interior-page hero banner. */
+/**
+ * Interior-page hero banner.
+ *
+ * `kicker` is the plain name of the page's subject ("vCISO as a Service"). It takes the
+ * eyebrow's place on screen but sits inside the <h1>, so the main heading says what the
+ * page is about as well as carrying the headline.
+ */
 function pageHero(opts) {
   const accent = opts.titleAccent
     ? ` <span class="text-gradient">${esc(opts.titleAccent)}</span>`
@@ -40,11 +46,32 @@ function pageHero(opts) {
     <section class="page-hero">
       <div class="container">
         ${opts.trail ? breadcrumbs(opts.trail) : ''}
-        ${opts.eyebrow ? `<p class="hero-eyebrow">${esc(opts.eyebrow)}</p>` : ''}
-        <h1>${esc(opts.title)}${accent}</h1>
+        ${opts.eyebrow && !opts.kicker ? `<p class="hero-eyebrow">${esc(opts.eyebrow)}</p>` : ''}
+        <h1>${opts.kicker ? kicker(opts.kicker) : ''}${esc(opts.title)}${accent}</h1>
         ${opts.sub ? `<p class="page-hero-sub">${esc(opts.sub)}</p>` : ''}
         ${opts.actions ? `<div class="hero-actions">${opts.actions}</div>` : ''}
         ${opts.highlights ? highlightRow(opts.highlights) : ''}
+      </div>
+    </section>`;
+}
+
+/** Eyebrow-styled lead-in for an <h1>. The colon is for screen readers and crawlers. */
+function kicker(text) {
+  return `<span class="hero-eyebrow hero-kicker">${esc(text)}<span class="visually-hidden">: </span></span><br>`;
+}
+
+/**
+ * Direct answer to the page's obvious question, in one short paragraph a reader (or an
+ * answer engine) can lift without the rest of the page.
+ */
+function answerBlock(definition) {
+  return `
+    <section class="section-sm answer-section">
+      <div class="container-narrow">
+        <div class="answer-block">
+          <h2>${esc(definition.question)}</h2>
+          <p>${esc(definition.answer)}</p>
+        </div>
       </div>
     </section>`;
 }
@@ -195,7 +222,7 @@ function contactStrip(company) {
       <div class="contact-strip-item reveal delay-2">
         <span class="contact-icon">${icon('pin')}</span>
         <h2>Headquarters</h2>
-        <p>${esc(company.city)}, ${esc(company.region)}</p>
+        <p>${esc(company.streetAddress)}, ${esc(company.city)} ${esc(company.postalCode)}</p>
       </div>
     </div>`;
 }
@@ -245,10 +272,23 @@ function docToc(sections) {
     </nav>`;
 }
 
+/** '2026-08-25' -> '25 August 2026' */
+function longDate(iso) {
+  return new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 module.exports = {
+  longDate,
   breadcrumbs,
   breadcrumbJsonLd,
   pageHero,
+  kicker,
+  answerBlock,
   highlightRow,
   sectionHead,
   ctaBanner,

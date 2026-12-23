@@ -8,17 +8,30 @@
   "cardSummary": "Round-the-clock monitoring with a tuned SIEM and EDR/XDR, analyst-led triage, threat hunting mapped to MITRE ATT&CK, plus firewall, segmentation and zero-trust design.",
   "heroHeadline": "Alerts That Get Answered, Not Just Logged",
   "heroSub": "We run detection and response around the clock alongside your team: a tuned SIEM, endpoint agents that see process activity, named analysts on every escalation, and agreed response times you can hold us to.",
+  "definition": {
+    "question": "What is a managed SOC?",
+    "answer": "A managed SOC, or Security Operations Centre, is a team outside your organisation that watches your systems for signs of attack around the clock. It collects security alerts in one place, investigates them, dismisses false alarms and tells you quickly when something needs action. It gives you monitoring day and night without hiring and running a full shift team yourself."
+  },
   "highlights": [
-    { "value": "24/7", "label": "Monitoring and alert triage" },
-    { "value": "MITRE ATT&CK", "label": "Detection coverage mapped" },
-    { "value": "Co-sourced", "label": "Works with your team" }
+    {
+      "value": "24/7",
+      "label": "Monitoring and alert triage"
+    },
+    {
+      "value": "MITRE ATT&CK",
+      "label": "Detection coverage mapped"
+    },
+    {
+      "value": "Co-sourced",
+      "label": "Works with your team"
+    }
   ],
   "intro": {
     "heading": "From Raw Logs to Answered Alerts",
     "paragraphs": [
       "Most organisations that buy monitoring already own the tools. The gap is rarely the platform; it is the operating discipline around it. A security operations centre is people, use cases, runbooks and shift handovers as much as it is a console. Where that discipline is missing, the queue fills with thousands of events a day, the same benign pattern fires dozens of times a week, and analysts learn to close alerts quickly rather than read them. That is alert fatigue, and it is how a genuine intrusion gets dismissed as noise. Our first job on any monitoring engagement is to make the queue small enough that every item in it deserves a human.",
       "Detection begins with what we can actually see. We inventory log sources against the events that matter: authentication, endpoint process execution, DNS, proxy and firewall traffic, cloud control plane activity, identity provider records and the applications holding your sensitive data. Gaps are closed before a single rule is written. Ingestion is normalised to a common schema so that a username means the same thing whether it arrived from Active Directory, Entra ID or a Linux host. Detection content is then engineered use case by use case and mapped to MITRE ATT&CK techniques, which gives you a coverage picture instead of a rule count. You can see that credential access is well covered, that lateral movement is thin, and decide where the next month of engineering effort should go.",
-      "Monitoring only pays off if the network underneath it is arranged to contain an intruder. We review firewall and next-generation firewall policy for the rules nobody is willing to remove, test whether your segmentation actually holds, and design zones and micro-segmentation around the systems that would hurt most: payment environments, core banking interfaces, operational technology, build infrastructure and the jump hosts administrators log in from. Zero-trust network access replaces flat VPN reachability with per-application authorisation tied to user identity and device posture. Intrusion detection and prevention sensors go where east-west traffic is visible, not only at the perimeter. None of this replaces your staff. Most of our clients run a co-sourced model in which we hold the overnight watch, the detection engineering and the tuning backlog, while their internal team keeps ownership of the estate and the final call on major incidents."
+      "Monitoring only pays off if the network underneath it is arranged to contain an intruder. We review firewall and next-generation firewall policy for the rules nobody is willing to remove, test whether your segmentation actually holds, and design zones and micro-segmentation around the systems that would hurt most: payment environments, core banking interfaces, operational technology, build infrastructure and the jump hosts administrators log in from. Zero-trust network access replaces flat VPN reachability with per-application authorisation tied to user identity and device posture. Intrusion detection and prevention sensors go where east-west traffic is visible, not only at the perimeter. None of this replaces your staff. The work can be co-sourced: we hold the overnight watch, the detection engineering and the tuning backlog, while your internal team keeps ownership of the estate and the final call on major incidents."
     ]
   },
   "capabilities": {
@@ -60,7 +73,7 @@
       "Escalation runbooks with severity definitions and response times",
       "Named contacts and a tested out-of-hours call tree",
       "Firewall rule base review with prioritised change list",
-      "Network segmentation design and validation test results",
+      "Network segmentation design with our own configuration checks",
       "Monthly report covering alerts, incidents, trends and tuning"
     ]
   },
@@ -93,11 +106,11 @@
     },
     {
       "title": "Coverage You Can See",
-      "description": "Detections mapped to MITRE ATT&CK turn a vague sense of readiness into a grid your board and your auditors can read, showing which techniques you would notice."
+      "description": "Detections mapped to MITRE ATT&CK turn a vague sense of readiness into a grid your board and your auditors can read, showing which techniques your detections are built to spot."
     },
     {
       "title": "Contained, Not Just Detected",
-      "description": "Segmentation, zero-trust access and pre-agreed containment actions mean an intrusion stops at one zone instead of moving freely across a flat network while everyone hunts for approval."
+      "description": "Segmentation, zero-trust access and pre-agreed containment actions make it harder for an intruder to move across your network while your team and ours respond."
     }
   ],
   "whoItsFor": [
@@ -109,7 +122,7 @@
   "faqs": [
     {
       "question": "We already have a security team. Will an outside monitoring service just duplicate what they do?",
-      "answer": "Not if the split is written down. The co-sourced model most of our clients use gives us the parts that scale badly in-house: the 24/7 watch, tier one and tier two triage, detection engineering and the tuning backlog. Your team keeps the context we cannot have, meaning asset ownership, change approval, business impact judgement and the final call on a major incident. We agree that boundary in the escalation runbook before go-live, including who we wake and at what severity, so nobody works the same alert twice."
+      "answer": "Not if the split is written down. In a co-sourced model we take the parts that scale badly in-house: the 24/7 watch, tier one and tier two triage, detection engineering and the tuning backlog. Your team keeps the context we cannot have, meaning asset ownership, change approval, business impact judgement and the final call on a major incident. We agree that boundary in the escalation runbook before go-live, including who we wake and at what severity, so nobody works the same alert twice."
     },
     {
       "question": "Our current SIEM generates thousands of alerts a day and nobody trusts it. How do you fix that?",
@@ -117,7 +130,7 @@
     },
     {
       "question": "What actually happens when you find something at 2am, and what response times do you commit to?",
-      "answer": "Severity decides the path. Every alert class has a runbook naming the investigation steps, the response time we commit to and the containment actions we are pre-authorised to take, such as isolating a host or disabling a session. For the highest severity we investigate immediately and telephone your named contact rather than sending mail into an unwatched inbox. Response times are agreed during onboarding and written into the contract, measured from alert to acknowledgement and from acknowledgement to escalation, then reported every month."
+      "answer": "Severity decides the path. Every alert class has a runbook naming the investigation steps, the response time we commit to and the containment actions we are pre-authorised to take, such as isolating a host or disabling a session. For the highest severity we investigate within the contracted time and telephone your named contact rather than relying on email. Response times are agreed during onboarding and written into the contract, measured from alert to acknowledgement and from acknowledgement to escalation, then reported every month."
     },
     {
       "question": "Do we have to replace our tools, and who owns the licences and the log data?",
@@ -126,7 +139,19 @@
     {
       "question": "How long before this is genuinely useful, and how disruptive is the network work?",
       "answer": "Onboarding a first set of high-value log sources and standing up the watch typically takes a few weeks, so you have monitoring running before detection coverage is complete. Depth arrives over the first quarter as use cases are engineered and tuned. Network changes move separately and slowly on purpose: firewall rule removal and segmentation are proposed with traffic analysis behind each one, run first in monitor-only mode, then scheduled through your own change control with a tested back-out step."
+    },
+    {
+      "question": "What is the difference between SIEM, EDR and XDR?",
+      "answer": "SIEM collects and searches logs from across your organisation. EDR watches laptops and servers closely and can isolate one that looks compromised. XDR joins signals from endpoints, email, identity and cloud in one place. They are tools, not a service. All three still need people to tune them, investigate alerts and act."
+    },
+    {
+      "question": "Do small and mid-sized companies need 24/7 monitoring?",
+      "answer": "It depends on what an unnoticed overnight attack would cost you. If you hold sensitive data, take payments, serve regulated clients or could not work for several days, round-the-clock monitoring is usually worth it. If not, start with endpoint protection, multi-factor authentication and tested backups, then add monitoring."
     }
   ],
-  "related": ["incident-response", "vapt", "cloud-security"]
+  "related": [
+    "incident-response",
+    "vapt",
+    "cloud-security"
+  ]
 }

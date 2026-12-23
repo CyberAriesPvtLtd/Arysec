@@ -2,9 +2,9 @@
 
 const fs = require('fs');
 const path = require('path');
-const Database = require('better-sqlite3');
 
 const { config } = require('../config');
+const { log } = require('./logger');
 
 let db = null;
 
@@ -17,6 +17,8 @@ let db = null;
 function getDb() {
   if (db) return db;
 
+  // Loaded here, not at the top, so a broken install cannot take the whole API down.
+  const Database = require('better-sqlite3');
   fs.mkdirSync(path.dirname(config.dbFile), { recursive: true });
   db = new Database(config.dbFile);
   db.pragma('journal_mode = WAL');
@@ -56,7 +58,22 @@ function getDb() {
   return db;
 }
 
-const insertSubmission = (payload) =>
+/**
+ * On Vercel the row is thrown away with the function instance and the email is the real
+ * record, so a database fault is logged and must not stop the email. Anywhere else the
+ * row is the record, and the fault has to surface.
+ */
+const recordKeeping = (write) => (...args) => {
+  try {
+    return write(...args);
+  } catch (err) {
+    if (!config.storageIsEphemeral) throw err;
+    log('error', 'db.unavailable', { error: err.message });
+    return {};
+  }
+};
+
+const insertSubmission = recordKeeping((payload) =>
   getDb()
     .prepare(
       `INSERT INTO submissions
@@ -77,19 +94,22 @@ const insertSubmission = (payload) =>
       consent: payload.consent ? 1 : 0,
       ipHash: payload.ipHash || null,
       userAgent: payload.userAgent || null,
-    });
+    })
+);
 
-const markNotified = (id) =>
-  getDb().prepare('UPDATE submissions SET notified = 1 WHERE id = ?').run(id);
+const markNotified = recordKeeping((id) =>
+  getDb().prepare('UPDATE submissions SET notified = 1 WHERE id = ?').run(id)
+);
 
 /** Idempotent newsletter subscribe. Re-subscribing clears an earlier unsubscribe. */
-const subscribeNewsletter = (email, ipHash) =>
+const subscribeNewsletter = recordKeeping((email, ipHash) =>
   getDb()
     .prepare(
       `INSERT INTO newsletter (email, ip_hash) VALUES (?, ?)
        ON CONFLICT(email) DO UPDATE SET unsubscribed_at = NULL`
     )
-    .run(email, ipHash || null);
+    .run(email, ipHash || null)
+);
 
 const listSubmissions = (kind, limit) => {
   const sql = kind

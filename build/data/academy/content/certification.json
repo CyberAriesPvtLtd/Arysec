@@ -1,7 +1,7 @@
 {
   "title": "Certification & Assessment",
   "heroHeadline": "A Certificate That Records Something",
-  "heroSub": "Our certification tracks end in a written paper and an applied submission, both marked against a published rubric. The certificate names what was assessed, so it means something to the person reading it.",
+  "heroSub": "Our certification tracks end in a written paper and an applied submission, both marked against a published rubric. The certificate is issued by Arysec Academy LLP and states what was assessed. It is not an accredited personnel certification.",
   "metaTitle": "Certification & Assessment",
   "metaDescription": "How Arysec Academy certification works: written and applied assessment, published marking rubrics, verifiable certificates, and what our certificates are not.",
   "highlights": [
@@ -46,7 +46,7 @@
   ],
   "included": {
     "heading": "What the Certificate Records",
-    "intro": "Every certificate is issued to a named individual and carries a verification code your HR team or a client can check with us.",
+    "intro": "Every certificate from our three certification tracks is issued to a named individual and carries a verification code your HR team or a client can check with us.",
     "items": [
       "The programme name and the version of the standard or law it covered",
       "The date of the taught course and the date of assessment",
@@ -54,15 +54,15 @@
       "The rubric version used for marking",
       "A verification code, checkable by email with us",
       "An expiry date three years from issue",
-      "The issuing entity, Arysec Academy"
+      "The issuing company, Arysec Academy LLP"
     ]
   },
   "honesty": {
     "heading": "What Our Certificates Are Not",
     "paragraphs": [
       "Arysec Academy certificates are issued by us. They are not issued under an accredited personnel certification scheme, and they are not equivalent to credentials from an accreditation body or a scheme owner. We will never imply otherwise, and we would rather lose a sale than let a delegate believe they hold something they do not.",
-      "For most organisations that is fine: the certificate exists to evidence competence internally, to satisfy an auditor asking about training under ISO 27001 Annex A 6.3, and to give the delegate a record of assessed work. If you need an accredited credential for a specific contractual or regulatory reason, tell us at scoping and we will say plainly whether our track is the right preparation or whether you should go elsewhere.",
-      "Several delegates each year use our courses as preparation and then sit a scheme exam separately. That is a perfectly sensible route and we will help you plan it."
+      "For most organisations that is fine: the certificate is a record of assessed work. You can use it as evidence of training when an auditor asks about ISO 27001 Annex A 6.3. Whether it is enough is the auditor's decision. If you need an accredited credential for a specific contractual or regulatory reason, tell us at scoping and we will say plainly whether our track is the right preparation or whether you should go elsewhere.",
+      "You can also use our courses as preparation and then look at an accredited scheme separately. Some schemes only accept their own approved course before the exam, so check their entry rules first."
     ]
   },
   "faqs": [

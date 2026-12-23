@@ -5,13 +5,26 @@
   "category": "Cybersecurity Services",
   "metaTitle": "Cybersecurity Consulting & Risk Assessment",
   "metaDescription": "Arysec assesses enterprise cyber risk against NIST CSF 2.0 and CIS Controls, models your threats and delivers a prioritised, costed remediation roadmap.",
-  "cardSummary": "An independent assessment of your cyber risk, security maturity and architecture, ending in a prioritised remediation roadmap your board and finance team can act on.",
+  "cardSummary": "An evidence-based assessment of your cyber risk, security maturity and architecture, ending in a prioritised remediation roadmap your board and finance team can act on.",
   "heroHeadline": "Know Which Risks Deserve Your Budget",
   "heroSub": "We measure your cyber risk against the frameworks your board already recognises, then hand you a sequenced remediation plan that says what to fix first, what it costs, and what happens if you defer it.",
+  "definition": {
+    "question": "What is a cybersecurity risk assessment?",
+    "answer": "A cybersecurity risk assessment works out what could go wrong with your information and systems, how likely it is and how much it would hurt the business. It looks at your important assets, the threats to them and the protection you already have. The output is a ranked list of risks and a plan that shows which to deal with first and what that will cost."
+  },
   "highlights": [
-    { "value": "NIST CSF 2.0", "label": "Independent maturity benchmark" },
-    { "value": "Quantified", "label": "Risk in financial terms" },
-    { "value": "Multi-year", "label": "Roadmap tied to budget" }
+    {
+      "value": "NIST CSF 2.0",
+      "label": "Independent maturity benchmark"
+    },
+    {
+      "value": "Quantified",
+      "label": "Risk scored, costed where possible"
+    },
+    {
+      "value": "Multi-year",
+      "label": "Roadmap tied to budget"
+    }
   ],
   "intro": {
     "heading": "Decisions First, Tools Later",
@@ -79,7 +92,7 @@
     },
     {
       "title": "Decide",
-      "description": "Findings are presented twice: once to the technical team for challenge and correction, once to leadership as a set of funding and sequencing choices. You leave that session with a signed-off roadmap."
+      "description": "Findings are presented twice: once to the technical team for challenge and correction, once to leadership as a set of funding and sequencing choices. The aim is a roadmap your leadership has agreed."
     }
   ],
   "benefits": [
@@ -93,7 +106,7 @@
     },
     {
       "title": "One Ranked Priority List",
-      "description": "Technical teams, finance and the board work from the same ranked list, which ends the argument about whether security is asking for too much or too little."
+      "description": "Technical teams, finance and the board work from the same ranked list, which makes it easier to agree how much to spend on security and where."
     },
     {
       "title": "A Baseline You Can Re-measure",
@@ -109,15 +122,15 @@
   "faqs": [
     {
       "question": "Where does this sit relative to a vCISO engagement or a compliance audit?",
-      "answer": "An audit tests whether you meet a defined standard and produces findings against clauses. This engagement asks a broader question: given your business, what could realistically go wrong, how badly, and in what order should you spend to prevent it. A vCISO then owns and runs the resulting programme month to month. Many clients take the assessment first, use it to size the problem, and decide afterwards whether they need standing leadership or a certification push."
+      "answer": "An audit tests whether you meet a defined standard and produces findings against clauses. This engagement asks a broader question: given your business, what could realistically go wrong, how badly, and in what order should you spend to prevent it. A vCISO then owns and runs the resulting programme month to month. You can take the assessment first, use it to size the problem, and decide afterwards whether you need standing leadership or a certification push."
     },
     {
       "question": "You also deliver security implementation work. Does that not bias the recommendations?",
-      "answer": "It is a fair question. The assessment team is separate from our delivery teams, recommendations are written as capability requirements rather than product names, and every finding carries the evidence behind it so you can test the reasoning or hand it to a third party. You are under no obligation to use us for remediation, and many clients run competitive procurement against the roadmap we produce. If you would prefer we are excluded from bidding on that work, say so at contracting."
+      "answer": "It is a fair question. The people who assess are not the people who implement. We describe what you need rather than naming products, and we show the evidence so a third party can check our reasoning. You are free to give the remediation work to other suppliers, or to exclude us from it at the start. If Arysec already built or runs the systems in scope, the assessment is not independent. We will say so and suggest another firm."
     },
     {
       "question": "How much of our team's time does this take, and will it disrupt operations?",
-      "answer": "Most of the effort is ours. Expect one to two hours each from eight to fifteen people across IT, engineering, legal, finance and the business lines, plus read-only access for configuration review and a document request list served once. Nothing is exploited and no production change is made, so there is no outage risk. The heaviest demand falls on whoever curates your evidence, which is why we agree that person and their availability before work starts."
+      "answer": "Most of the effort is ours. Expect one to two hours each from eight to fifteen people across IT, engineering, legal, finance and the business lines, plus read-only access for configuration review and a document request list served once. Nothing is exploited and no production change is made, so the risk to live systems is very low. The heaviest demand falls on whoever curates your evidence, which is why we agree that person and their availability before work starts."
     },
     {
       "question": "We already have penetration test reports and audit findings. Why pay for another assessment?",
@@ -126,7 +139,19 @@
     {
       "question": "What stops the report becoming another document nobody acts on?",
       "answer": "Structure, mostly. Every roadmap line carries an owner inside your organisation, a target quarter, an effort estimate and the risk it closes, so it can be dropped straight into your existing planning cycle. We present to leadership rather than emailing a file, and the session ends with sequencing decisions recorded against names. If it helps, we return at agreed intervals to re-score progress against the same baseline, and that reassessment tends to keep attention on it after the initial urgency fades."
+    },
+    {
+      "question": "What does a cybersecurity consultant do?",
+      "answer": "A cybersecurity consultant reviews how well an organisation is protected, explains the risks in business terms and recommends what to change. Depending on the engagement, they may also design controls, help choose tools, prepare you for an audit or advise the board. A good consultant leaves you with decisions and owners, not just a report."
+    },
+    {
+      "question": "How often should we do a cyber risk assessment?",
+      "answer": "At least once a year, and again after a major change such as a cloud migration, an acquisition, a new product or a serious incident. ISO/IEC 27001 asks for risk assessments at planned intervals and when significant changes happen. The yearly review is usually quicker than the first one because the groundwork is already done."
     }
   ],
-  "related": ["vciso", "vapt", "incident-response"]
+  "related": [
+    "vciso",
+    "vapt",
+    "incident-response"
+  ]
 }

@@ -16,6 +16,7 @@ const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'arysec-test-'));
 process.env.DB_FILE = path.join(tmpDir, 'test.db');
 process.env.UPLOAD_DIR = path.join(tmpDir, 'uploads');
 process.env.NODE_ENV = 'test';
+process.env.SMTP_HOST = ''; // never email a real inbox from a machine with a filled-in .env
 process.env.LOG_LEVEL = 'error';
 process.env.RATE_FORM_MAX = '1000';
 process.env.RATE_GLOBAL_MAX = '5000';

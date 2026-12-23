@@ -22,7 +22,6 @@ module.exports = function onboardingPage(ctx) {
     <section class="section hr-p-hero-adj">
       <div class="container container-narrow">
         
-        <!-- Onboarding Switcher Tab -->
         <div class="hr-type-tabs-container">
           <div class="hr-type-tabs">
             <button type="button" class="hr-tab-btn active" id="tabEmployee">Employee</button>
@@ -32,13 +31,11 @@ module.exports = function onboardingPage(ctx) {
 
         <div id="onboardingContainer">
           <form class="contact-form" id="onboardingForm" novalidate>
-            <!-- Hidden inputs for tab selection and spam prevention -->
             <input type="hidden" name="type" id="onboardingType" value="employee">
             <input type="hidden" name="recordType" id="onboardingRecordType" value="Employee">
             <input type="hidden" name="formLoadedAt" value="">
             <div class="hr-hide-placeholder"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
 
-            <!-- CARD 01: PERSONAL INFORMATION -->
             <div class="hr-step-card">
               <div class="hr-step-header">
                 <div class="hr-step-badge-wrap">
@@ -152,7 +149,7 @@ module.exports = function onboardingPage(ctx) {
                 <div class="form-field hr-hide-placeholder"></div>
               </div>
 
-              <h3 class="hr-section-title-wrap">Role & joining Details</h3>
+              <h3 class="hr-section-title-wrap">Role & Joining Details</h3>
               <div class="form-row">
                 <div class="form-field">
                   <label for="joiningDate">Proposed Joining Date <span class="req" aria-hidden="true">*</span></label>
@@ -180,7 +177,6 @@ module.exports = function onboardingPage(ctx) {
               </div>
             </div>
 
-            <!-- CARD 02: EDUCATION -->
             <div class="hr-step-card">
               <div class="hr-step-header">
                 <div class="hr-step-badge-wrap">
@@ -255,7 +251,6 @@ module.exports = function onboardingPage(ctx) {
               </div>
             </div>
 
-            <!-- CARD 03: PREVIOUS EXPERIENCE -->
             <div class="hr-step-card">
               <div class="hr-step-header">
                 <div class="hr-step-badge-wrap">
@@ -283,7 +278,6 @@ module.exports = function onboardingPage(ctx) {
                 </div>
               </div>
 
-              <!-- Collapsible Details Section -->
               <div id="experienceDetailsSection" class="hr-experience-details">
                 <div class="form-row">
                   <div class="form-field">
@@ -324,7 +318,6 @@ module.exports = function onboardingPage(ctx) {
               </div>
             </div>
 
-            <!-- CARD 04: BANK & STATUTORY INFORMATION -->
             <div class="hr-step-card">
               <div class="hr-step-header">
                 <div class="hr-step-badge-wrap">
@@ -357,7 +350,7 @@ module.exports = function onboardingPage(ctx) {
                 </div>
                 <div class="form-field">
                   <label for="ifsc">IFSC <span class="req" aria-hidden="true">*</span></label>
-                  <input type="text" id="ifsc" name="ifsc" placeholder="e.g. HDFC0000240" required minlength="11" maxlength="11" pattern="^[A-Za-z]{4}0[A-Za-z0-9]{6}$" title="11-character IFSC code (e.g. HDFC0000240)" style="text-transform:uppercase">
+                  <input type="text" id="ifsc" name="ifsc" placeholder="e.g. HDFC0000240" required minlength="11" maxlength="11" pattern="^[A-Za-z]{4}0[A-Za-z0-9]{6}$" title="11-character IFSC code (e.g. HDFC0000240)" class="hr-uppercase">
                   <span class="field-error" data-error-for="ifsc"></span>
                 </div>
               </div>
@@ -365,7 +358,7 @@ module.exports = function onboardingPage(ctx) {
               <div class="form-row">
                 <div class="form-field">
                   <label for="pan">PAN <span class="req" aria-hidden="true">*</span></label>
-                  <input type="text" id="pan" name="pan" placeholder="10-digit PAN (e.g. ABCDE1234F)" required minlength="10" maxlength="10" pattern="^[A-Za-z]{5}[0-9]{4}[A-Za-z]{1}$" title="10-character PAN number" class="hr-uppercase" style="text-transform:uppercase">
+                  <input type="text" id="pan" name="pan" placeholder="10-character PAN (e.g. ABCDE1234F)" required minlength="10" maxlength="10" pattern="^[A-Za-z]{5}[0-9]{4}[A-Za-z]{1}$" title="10-character PAN number" class="hr-uppercase">
                   <span class="field-error" data-error-for="pan"></span>
                 </div>
                 <div class="form-field">
@@ -385,7 +378,6 @@ module.exports = function onboardingPage(ctx) {
               </div>
             </div>
 
-            <!-- CARD 05: DOCUMENTS -->
             <div class="hr-step-card">
               <div class="hr-step-header">
                 <div class="hr-step-badge-wrap">
@@ -465,7 +457,6 @@ module.exports = function onboardingPage(ctx) {
               </div>
             </div>
 
-            <!-- CARD 06: DECLARATIONS & CONSENT -->
             <div class="hr-step-card">
               <div class="hr-step-header">
                 <div class="hr-step-badge-wrap">
@@ -485,7 +476,7 @@ module.exports = function onboardingPage(ctx) {
 
               <label class="hr-declaration-card">
                 <input type="checkbox" id="hrProcessingConsent" name="hrProcessingConsent" value="yes" required class="hr-checkbox-input">
-                <span class="hr-decl-text">I acknowledge and consent to the processing of my personal information for HR and onboarding purposes. <span class="req" aria-hidden="true">*</span></span>
+                <span class="hr-decl-text">I consent to Arysec Consultancy LLP using the information and documents in this form for HR, payroll and legal purposes, and storing them in its HR records on Google Sheets and Google Drive, as described in the <a href="/privacy-policy/">Privacy Policy</a>. <span class="req" aria-hidden="true">*</span></span>
               </label>
               <span class="field-error hr-decl-error" data-error-for="hrProcessingConsent"></span>
 
@@ -501,7 +492,6 @@ module.exports = function onboardingPage(ctx) {
               </label>
               <span class="field-error hr-decl-error" data-error-for="policyAcknowledgement"></span>
 
-              <!-- Final confirmation checkbox matching the bottom element of Screenshot 4 -->
               <label class="hr-declaration-card">
                 <input type="checkbox" id="confirmation" name="confirmation" value="yes" required class="hr-checkbox-input">
                 <span class="hr-decl-text">I confirm that I have reviewed the information provided and wish to submit this form. <span class="req" aria-hidden="true">*</span></span>
@@ -509,7 +499,6 @@ module.exports = function onboardingPage(ctx) {
               <span class="field-error hr-decl-error" data-error-for="confirmation"></span>
             </div>
 
-            <!-- Submit Action -->
             <div class="hr-submit-container">
               <button type="submit" id="hrSubmitBtn" class="btn btn-primary hr-submit-btn-layout">Submit Information</button>
               <p class="hr-submit-hint hr-status-msg-layout">Your information will be handled through the company's HR onboarding system.</p>
@@ -520,8 +509,7 @@ module.exports = function onboardingPage(ctx) {
       </div>
     </section>
 
-    <!-- Load static CSP-compliant script -->
-    <script src="/js/onboarding.js?v=11" defer></script>
+    <script src="${esc(ctx.assets.onboardingJs.href)}" defer></script>
   `;
 
   return {

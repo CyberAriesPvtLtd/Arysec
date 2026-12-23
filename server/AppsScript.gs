@@ -169,25 +169,25 @@ function handleRegister(data, properties) {
     } else if (['recordtype', 'type', 'employeeintern', 'employeeorintern', 'onboardingtype', 'classification', 'category', 'employmenttype', 'profiletype', 'candidatetype', 'roletype', 'applicanttype'].includes(norm)) {
       newRow[c] = classification;
     } else if (['fullname', 'name', 'candidatename'].includes(norm)) {
-      newRow[c] = data.name;
+      newRow[c] = asText(data.name);
     } else if (['personalemail', 'email', 'personalemailaddress', 'emailaddress'].includes(norm)) {
-      newRow[c] = personalEmail;
+      newRow[c] = asText(personalEmail);
     } else if (['phone', 'phonenumber', 'contact', 'contactnumber'].includes(norm)) {
-      newRow[c] = data.phone;
+      newRow[c] = asText(data.phone);
     } else if (['joiningdate', 'dateofjoining', 'proposedjoiningdate'].includes(norm)) {
-      newRow[c] = data.joiningDate || '';
+      newRow[c] = asText(data.joiningDate || '');
     } else if (norm === 'department') {
-      newRow[c] = data.department || '';
+      newRow[c] = asText(data.department || '');
     } else if (['position', 'role', 'title'].includes(norm)) {
-      newRow[c] = data.position || '';
+      newRow[c] = asText(data.position || '');
     } else if (data[norm] !== undefined) {
-      newRow[c] = data[norm];
+      newRow[c] = asText(data[norm]);
     } else {
       // Direct matching check for stripped keys
       let matched = false;
       for (const key of Object.keys(data)) {
         if (normalizeHeader(key) === norm) {
-          newRow[c] = data[key];
+          newRow[c] = asText(data[key]);
           matched = true;
           break;
         }
@@ -204,6 +204,16 @@ function handleRegister(data, properties) {
     folderUrl: candidateFolderUrl,
     folderId: candidateFolderId
   });
+}
+
+/**
+ * Keep typed text as text. Sheets runs a value that starts with = + - or @ as a formula,
+ * and rounds or trims long numbers such as bank accounts. A leading apostrophe stops
+ * both and is not shown in the cell.
+ */
+function asText(value) {
+  if (typeof value !== 'string') return value;
+  return /^[=+\-@\t\r]/.test(value) || /^\d{9,}$/.test(value) || /^0\d/.test(value) ? "'" + value : value;
 }
 
 function handleUploadFile(data, properties) {

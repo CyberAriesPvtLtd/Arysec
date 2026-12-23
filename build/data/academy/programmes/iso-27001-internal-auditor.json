@@ -11,6 +11,10 @@
   "cardSummary": "Plan, run and report internal audits that find real problems instead of confirming the paperwork exists.",
   "heroHeadline": "Internal Audits That Find Things",
   "heroSub": "Clause 9.2 requires internal audit. Done as a tick-box exercise it wastes a week a year and misses everything. This two-day course teaches sampling, evidence and interviewing, so your audits surface the gaps before the certification body does.",
+  "definition": {
+    "question": "What does an ISO 27001 internal auditor do?",
+    "answer": "An ISO 27001 internal auditor checks whether an organisation's information security management system meets the standard and works in practice, as clause 9.2 requires. They plan audits, sample evidence, interview the people who run the controls and write up findings. This two-day Arysec Academy course teaches those skills and ends in an assessment."
+  },
   "highlights": [
     {
       "value": "2 days",
@@ -43,7 +47,7 @@
       "Interview control owners so evidence surfaces rather than reassurance",
       "Grade findings consistently as major, minor or observation",
       "Write findings with requirement, evidence and impact stated plainly",
-      "An Arysec Academy certificate on passing the assessed audit exercise"
+      "An Arysec Academy certificate on passing the written and applied assessment"
     ]
   },
   "modules": {
@@ -82,7 +86,7 @@
     },
     {
       "title": "Day One — Method",
-      "description": "Programme, planning, evidence and sampling, with worked examples drawn from real audits and the findings they produced."
+      "description": "Programme, planning, evidence and sampling, with worked examples based on common audit situations."
     },
     {
       "title": "Day Two — Practice",
@@ -99,7 +103,7 @@
       "description": "Anything your internal audit catches is a correction. The same thing found at Stage 2 or surveillance is a nonconformity with a deadline attached."
     },
     {
-      "title": "Clause 9.2 Satisfied Properly",
+      "title": "Stronger Clause 9.2 Evidence",
       "description": "Certification bodies review internal audit records closely. Competent auditors and consistent findings turn that review into a short conversation."
     },
     {
@@ -127,8 +131,8 @@
       "answer": "No — clause 9.2 requires objectivity and impartiality. In a small team that gets awkward, and the course covers the practical answers: cross-auditing between functions, reciprocal arrangements with another organisation, or bringing in an external auditor for the areas your people own."
     },
     {
-      "question": "Is this enough to audit suppliers as well?",
-      "answer": "The method transfers, and second-party supplier audits are covered in outline. Auditing a supplier adds contractual and commercial dimensions that the course touches on but does not treat in depth."
+      "question": "Is this an accredited auditor certification?",
+      "answer": "No. The certificate is issued by Arysec Academy LLP and records the assessment you passed. It is not an accredited personnel certification, and it does not make you a registered auditor or a lead auditor. If a contract asks for an accredited auditor qualification, check that scheme's own course and exam rules before you book."
     },
     {
       "question": "How many auditors should we train?",

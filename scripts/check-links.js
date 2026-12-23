@@ -132,16 +132,29 @@ for (const file of files) {
     problems.push(`${rel}: contains an inline event handler attribute (blocked by CSP)`);
   }
 
-  // --- JSON-LD parses ---
+  // --- animated counters must ship their real value: crawlers do not run the animation ---
+  const counterRe = /data-count="(\d+)">([^<]*)</g;
+  let counter;
+  while ((counter = counterRe.exec(html))) {
+    if (counter[1] !== counter[2]) problems.push(`${rel}: statistic renders "${counter[2]}" instead of ${counter[1]}`);
+  }
+
+  // --- JSON-LD parses, and describes this company only ---
   const ldRe = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
   let ld;
+  let orgBlocks = 0;
   while ((ld = ldRe.exec(html))) {
     try {
-      JSON.parse(ld[1]);
+      const block = JSON.parse(ld[1]);
+      if (block['@id'] === `${DOMAIN}/#organization`) orgBlocks++;
+      // The founders' other companies are separate entities, never an alias of this one.
+      if (/cyber\s?aries/i.test(ld[1])) problems.push(`${rel}: JSON-LD names a different company`);
     } catch (err) {
       problems.push(`${rel}: invalid JSON-LD (${err.message})`);
     }
   }
+
+  if (orgBlocks !== 1) problems.push(`${rel}: ${orgBlocks} organisation JSON-LD records (expected exactly 1)`);
 
   // --- links ---
   const linkRe = /(?:href|src)="([^"]+)"/g;
@@ -190,7 +203,7 @@ for (const file of files) {
 }
 
 // --- required non-HTML output ---
-const required = ['sitemap.xml', 'robots.txt', 'site.webmanifest', '404.html'];
+const required = ['sitemap.xml', 'robots.txt', 'llms.txt', 'favicon.ico', 'site.webmanifest', '404.html'];
 // security.txt is published once, for the entity, on the main domain.
 if (LABEL === 'main') required.push('.well-known/security.txt');
 required.forEach((f) => {
@@ -201,7 +214,13 @@ required.forEach((f) => {
 const sitemap = fs.readFileSync(path.join(PUBLIC, 'sitemap.xml'), 'utf8');
 for (const file of files) {
   const rel = '/' + path.relative(PUBLIC, file).replace(/\\/g, '/');
-  if (rel === '/404.html') continue;
+  // Pages marked noindex (404, internal forms) must stay out of the sitemap.
+  if (/<meta name="robots" content="noindex/.test(readHtml(file))) {
+    if (sitemap.includes(`${DOMAIN}${rel.replace(/index\.html$/, '')}</loc>`)) {
+      problems.push(`[${LABEL}] sitemap.xml: lists the noindex page ${rel}`);
+    }
+    continue;
+  }
   const url = rel.replace(/index\.html$/, '');
   if (!sitemap.includes(`<loc>${DOMAIN}${url}</loc>`)) {
     problems.push(`[${LABEL}] sitemap.xml: missing entry for ${url}`);

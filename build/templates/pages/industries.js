@@ -42,7 +42,7 @@ module.exports = function industriesPage(ctx) {
   const content = `
 ${C.pageHero({
   trail,
-  eyebrow: 'Industries',
+  kicker: 'Cybersecurity by Industry',
   title: d.heroHeadline,
   sub: d.heroSub,
   actions: C.btn('/contact/', 'Discuss Your Sector', 'btn-primary') + C.btn('/services/', 'Browse Services', 'btn-outline'),

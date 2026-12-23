@@ -3,6 +3,7 @@
 const { esc, each, list } = require('../../lib/html');
 const { icon } = require('../../lib/icons');
 const C = require('../components');
+const schema = require('../../lib/schema');
 
 /** Cards linking to sibling programmes, mirroring relatedServices for this site. */
 function relatedProgrammes(ctx, slugs) {
@@ -50,7 +51,7 @@ module.exports = function programmePage(ctx, entry) {
   const content = `
 ${C.pageHero({
   trail,
-  eyebrow: d.category,
+  kicker: d.name,
   title: d.heroHeadline,
   sub: d.heroSub,
   actions:
@@ -58,6 +59,7 @@ ${C.pageHero({
     C.btn('/for-organisations/', 'How Delivery Works', 'btn-outline'),
   highlights: d.highlights,
 })}
+${C.answerBlock(d.definition)}
 
     <section class="section-sm">
       <div class="container">
@@ -65,7 +67,12 @@ ${C.pageHero({
           <span class="chip">Format: ${esc(d.format)}</span>
           <span class="chip">Duration: ${esc(d.duration)}</span>
           <span class="chip">Audience: ${esc(d.level)}</span>
-        </div>
+        </div>${
+          entry.category === 'Certification Tracks'
+            ? `
+        <div class="note-panel"><p>The certificate for this course is issued by ${esc(company.legalName)}. It is our own certificate. It is not an accredited personnel certification, and it is not issued by or for a scheme such as IRCA, PECB or Exemplar Global.</p></div>`
+            : ''
+        }
       </div>
     </section>
 
@@ -153,9 +160,10 @@ ${C.ctaBanner({
         '@context': 'https://schema.org',
         '@type': 'Course',
         name: d.name,
-        description: d.metaDescription,
+        description: d.definition.answer,
         url: company.domain + path,
-        provider: { '@type': 'Organization', name: company.name, url: company.domain + '/' },
+        provider: schema.orgRef(company),
+        inLanguage: 'en',
         educationalLevel: d.level,
         teaches: d.modules.items.map((m) => m.title),
         hasCourseInstance: [
@@ -163,11 +171,10 @@ ${C.ctaBanner({
             '@type': 'CourseInstance',
             courseMode: ['onsite', 'online'],
             courseWorkload: d.duration,
-            location: { '@type': 'Place', address: company.addressLine },
           },
         ],
       },
-      C.faqJsonLd(d.faqs),
+      C.faqJsonLd([d.definition].concat(d.faqs)),
     ],
   };
 };

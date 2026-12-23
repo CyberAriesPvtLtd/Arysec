@@ -6,30 +6,30 @@ const values = [
   {
     icon: 'shield-check',
     title: 'Reliability',
-    description: 'Measurable SLAs, consistent delivery, and infrastructure you can depend on every day.',
+    description: 'Service levels agreed in writing, and regular reports that show whether we met them.',
   },
   {
     icon: 'lightbulb',
     title: 'Innovation',
-    description: 'Modern architecture and forward-looking defence that keep you ahead of emerging threats.',
+    description: 'We keep up with new threats and standards, and use what is right for your systems.',
   },
   {
     icon: 'users',
     title: 'Expert Support',
-    description: 'Certified professionals available around the clock, ready when you need us most.',
+    description: 'Certified professionals you can talk to directly. Retainer and managed clients can reach us 24/7.',
   },
   {
     icon: 'scale',
     title: 'Integrity',
-    description: 'Transparent engagement, honest guidance, and accountability at every step.',
+    description: 'Clear terms and honest advice. We do not audit work we designed or built.',
   },
 ];
 
 const stats = [
-  { count: 50, suffix: '+', label: 'Certified Experts' },
-  { count: 250, suffix: '+', label: 'Engagements Delivered' },
-  { count: 24, suffix: '/7', label: 'Monitoring & Support' },
-  { count: 15, suffix: '+', label: 'Industries Served' },
+  { count: 50, suffix: '+', label: 'Certified Professionals' },
+  { count: 13, suffix: '', label: 'Certifications Held Across Our Team' },
+  { count: 24, suffix: '/7', label: 'Cover for Retainer & Managed Clients' },
+  { count: 8, suffix: '', label: 'Sectors We Focus On' },
 ];
 
 const process = [
@@ -58,9 +58,9 @@ const process = [
 const differentiators = [
   {
     icon: 'target',
-    title: 'We own the outcome',
+    title: 'We stay to help fix it',
     description:
-      'Most firms hand you a findings report and leave. We stay through remediation, certification, and the surveillance audits that follow.',
+      'We help you fix what we find, prepare for certification and get ready for the yearly audits that follow.',
   },
   {
     icon: 'handshake',
@@ -91,7 +91,7 @@ const teamGroups = [
   {
     title: 'Governance, Risk & Compliance',
     description:
-      'Auditors, privacy specialists, and risk practitioners who build control frameworks and carry them through to certification.',
+      'Privacy and risk specialists who set up controls and prepare clients for certification, and auditors who check work they did not build.',
   },
   {
     title: 'Detection & Response',
@@ -157,8 +157,8 @@ const engagementModels = [
     tag: 'For Regulated Industries',
     title: 'Compliance Assurance',
     description:
-      'Meet regulatory obligations with confidence — an appointed DPO, independent internal audit, and documented controls that survive scrutiny.',
-    items: ['DPO as a Service', 'Internal audit programme', 'ISO 27001 / SOC 2 certification support', 'Risk & control frameworks'],
+      'Prepare for your regulatory duties with an outsourced DPO, clear controls and help getting ready for certification. We do not audit controls we set up ourselves.',
+    items: ['DPO as a Service', 'Internal audit, where we did not build the controls', 'ISO 27001 / SOC 2 certification support', 'Risk & control frameworks'],
     featured: false,
   },
 ];
@@ -206,7 +206,7 @@ const generalFaqs = [
   {
     question: 'Do you work with organisations that already have an IT team?',
     answer:
-      'Most of our clients do. We are usually brought in for capability the in-house team does not have — independent audit, privacy expertise, penetration testing, or 24/7 monitoring — or to add senior leadership without a full-time hire. We work alongside your team rather than replacing it.',
+      'Yes. We can add skills your team does not have, such as privacy, penetration testing, internal audit or 24/7 monitoring, or senior leadership without a full-time hire. We work alongside your team rather than replacing it.',
   },
   {
     question: 'What happens in the first two weeks of an engagement?',

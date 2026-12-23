@@ -30,8 +30,8 @@ ${C.pageHero({
       <div class="container">
         ${C.sectionHead({
           eyebrow: 'Guides & Downloads',
-          title: 'Written by Our Practitioners',
-          sub: 'Request any of the following and we will send it across. No sales sequence attached.',
+          title: 'Guides You Can Ask For',
+          sub: 'Tell us which one you want and we will email it to you. If it is not ready yet, we will tell you when to expect it.',
         })}
         <div class="resources-grid">
           ${each(
@@ -56,8 +56,8 @@ ${C.pageHero({
             <p class="section-eyebrow">Request</p>
             <h2>Ask Us to Send It Over</h2>
             <p>
-              Tell us which resource you want and where to send it. We will email it directly — there is no
-              drip campaign behind this form, and we do not pass your details to anyone else.
+              Tell us which resource you want and where to send it. We will email it to you. We will not add you to a mailing list, and we do not sell your details or share
+              them for anyone else's marketing.
             </p>
             <p>
               If you would rather just talk to someone about the underlying problem, the
@@ -65,8 +65,8 @@ ${C.pageHero({
             </p>
           </div>
           <form class="contact-form reveal delay-1" id="resourceForm" novalidate
-                data-endpoint="/api/resource-request"
-                data-success="Thank you — we will email your copy shortly.">
+                method="post" action="/api/resource-request" data-endpoint="/api/resource-request"
+                data-success="Thank you. We have your request and will email you.">
             <div class="form-field">
               <label for="resource">Resource <span class="req" aria-hidden="true">*</span></label>
               <select id="resource" name="resource" required>
@@ -122,11 +122,12 @@ ${antiSpamFields()}
             <h2>Occasional Updates, Not Spam</h2>
             <p>
               A short email when we publish something substantial or when a regulatory change affects
-              organisations like yours. Typically once a month. Unsubscribe in one click.
+              organisations like yours. No more than once a month. To stop, reply to any
+              issue and we will remove you. See our <a href="/privacy-policy/">Privacy Policy</a>.
             </p>
           </div>
           <form id="newsletterForm" class="newsletter-form" novalidate
-                data-endpoint="/api/newsletter"
+                method="post" action="/api/newsletter" data-endpoint="/api/newsletter"
                 data-success="You are subscribed. Thank you.">
             <div class="form-field">
               <label for="n-email">Email address <span class="req" aria-hidden="true">*</span></label>

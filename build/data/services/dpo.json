@@ -6,17 +6,30 @@
   "metaTitle": "Outsourced DPO as a Service | DPDP Act 2023 & GDPR",
   "metaDescription": "Arysec provides an outsourced Data Protection Officer for DPDP Act 2023 and EU GDPR duties: RoPA, DPIAs, consent, rights requests and breach notification.",
   "cardSummary": "An appointed Data Protection Officer, delivered as a service: privacy governance, records of processing, impact assessments, rights requests and breach notification under the DPDP Act and GDPR.",
-  "heroHeadline": "A Named DPO Who Owns Your Privacy Obligations",
-  "heroSub": "We fill the Data Protection Officer role for your organisation under both Indian and European privacy law. You get a qualified, independent point of contact for regulators, data principals and your own board.",
+  "heroHeadline": "A Named DPO for Your Privacy Programme",
+  "heroSub": "We fill the Data Protection Officer role for your organisation under both Indian and European privacy law. You get a named, qualified point of contact for regulators, data principals and your own board.",
+  "definition": {
+    "question": "What is DPO as a Service?",
+    "answer": "DPO as a Service means an outside privacy specialist acts as your Data Protection Officer under a contract. They keep the record of what personal data you process, review new projects for privacy risk, handle requests and complaints from individuals, guide you through a data breach and report to your board. From 13 May 2027, India's DPDP Act requires Significant Data Fiduciaries to appoint a DPO based in India."
+  },
   "highlights": [
-    { "value": "Appointed", "label": "Named officer of record" },
-    { "value": "Independent", "label": "No conflict of interest" },
-    { "value": "Two regimes", "label": "DPDP Act and GDPR" }
+    {
+      "value": "Appointed",
+      "label": "Named officer of record"
+    },
+    {
+      "value": "External",
+      "label": "Reports to your board"
+    },
+    {
+      "value": "Two regimes",
+      "label": "DPDP Act and GDPR"
+    }
   ],
   "intro": {
     "heading": "The Role, Filled Properly",
     "paragraphs": [
-      "The DPDP Act 2023 places duties on every Data Fiduciary, and organisations the Central Government notifies as Significant Data Fiduciaries must appoint a Data Protection Officer based in India, answerable to the board or an equivalent governing body, who acts as the contact point for grievance redressal. Under the EU GDPR, Article 37 requires a designation where an organisation is a public body, where core activities involve regular and systematic monitoring of individuals on a large scale, or where they involve large-scale processing of special category or criminal conviction data. Whether either trigger applies to you is a question of fact, and we recommend you confirm your position with counsel.",
+      "From 13 May 2027, the DPDP Act 2023 places its main duties on every Data Fiduciary, meaning any organisation that decides how and why personal data is used. Those the Central Government names as Significant Data Fiduciaries must also appoint a Data Protection Officer based in India. That officer answers to the board and is the contact point for complaints. Under the EU GDPR, Article 37 requires a DPO for public bodies, for large-scale regular monitoring of individuals, and for large-scale processing of sensitive or criminal records data. Whether either rule applies to you is a question of fact, so please confirm your position with your lawyer.",
       "The work is continuous rather than occasional. Someone has to keep the record of processing activities current, decide when a data protection impact assessment is required, test the lawful basis behind each purpose, answer access and erasure requests inside statutory deadlines, judge whether an incident meets a notification threshold, and stay across cross-border transfer arrangements as products and vendors change. Article 39 of the GDPR sets out those tasks in list form; the DPDP Act reaches similar ground through fiduciary duties and the additional obligations placed on Significant Data Fiduciaries.",
       "Article 37(6) of the GDPR allows the role to be filled on the basis of a service contract, and there is a structural reason to do so. Article 38(6) bars other duties that create a conflict of interests, which makes a head of IT, marketing or human resources awkward to appoint: each of them decides how personal data gets used. An appointed external officer does not set purposes or means, so the independence the law expects is easier to evidence. Our reporting line is to your board, not to the function under review."
     ]
@@ -42,7 +55,7 @@
       },
       {
         "title": "Rights And Grievance Handling",
-        "description": "A workflow for access, correction, erasure, portability and objection: identity verification, search across systems, exemption analysis, redaction of third-party data, and a defensible response inside the statutory clock."
+        "description": "A workflow for access, correction, erasure, portability and objection: identity verification, search across systems, exemption analysis, redaction of third-party data, and a documented reply tracked against the legal deadline."
       },
       {
         "title": "Breach Assessment And Notification",
@@ -85,19 +98,19 @@
   "benefits": [
     {
       "title": "Independence You Can Show",
-      "description": "An external officer does not set the purposes and means of processing, so the conflict of interests bar in Article 38(6) is straightforward to satisfy and evidence."
+      "description": "An external officer does not decide how you use personal data, which helps you meet Article 38(6) of the GDPR. We disclose any other work Arysec does for you."
     },
     {
       "title": "Depth Without A Headcount",
-      "description": "You get privacy law, security and engineering perspectives from a team rather than one hire, at a fixed monthly fee scoped to your processing footprint."
+      "description": "You get privacy, security and engineering perspectives from a team rather than one hire, at a fixed monthly fee scoped to your processing footprint."
     },
     {
-      "title": "Faster Enterprise Deals",
-      "description": "Procurement and vendor security questionnaires ask who your DPO is and to see your RoPA. Having named answers and current documents shortens the review cycle."
+      "title": "Easier Customer Privacy Reviews",
+      "description": "Procurement and vendor security questionnaires ask who your DPO is and to see your RoPA. Having named answers and current documents can shorten the review."
     },
     {
       "title": "Continuity Through Change",
-      "description": "Cover does not lapse when an individual resigns or goes on leave. A backup officer knows your estate, and the documentation stays with you either way."
+      "description": "If your officer leaves or is away, a second person already briefed on your organisation covers while a replacement is agreed. The documentation stays with you either way."
     }
   ],
   "whoItsFor": [
@@ -109,11 +122,11 @@
   "faqs": [
     {
       "question": "Do we actually need a DPO, or is this optional for us?",
-      "answer": "It depends on facts we can establish quickly. Under the DPDP Act 2023 the appointment obligation attaches to organisations the Central Government notifies as Significant Data Fiduciaries. Under the GDPR, Article 37 triggers on public authority status, large-scale regular and systematic monitoring, or large-scale special category processing. Many organisations appoint voluntarily because enterprise customers ask. We assess your position and tell you plainly, and we recommend you confirm the conclusion with your legal counsel."
+      "answer": "It depends on facts we can establish quickly. From 13 May 2027, the DPDP Act 2023 requires an appointment by organisations the Central Government notifies as Significant Data Fiduciaries. Under the GDPR, Article 37 triggers on public authority status, large-scale regular and systematic monitoring, or large-scale special category processing. Many organisations appoint voluntarily because enterprise customers ask. We assess your position and tell you plainly, and we recommend you confirm the conclusion with your legal counsel."
     },
     {
       "question": "Does a contracted officer carry real independence and accountability?",
-      "answer": "Article 37(6) of the GDPR permits the tasks to be performed under a service contract. The DPDP Act requires a Significant Data Fiduciary's officer to be based in India and answerable to its governing body, and we structure the engagement to meet that, though we recommend confirming it with counsel. Accountability comes from the terms: a named individual, a defined reporting line, response commitments, and employee-equivalent confidentiality duties. Independence is easier to show externally, since we do not own the systems or budgets the role scrutinises."
+      "answer": "Article 37(6) of the GDPR permits the tasks to be performed under a service contract. From 13 May 2027 the DPDP Act requires a Significant Data Fiduciary's officer to be based in India and answerable to its governing body, and we structure the engagement to meet that, though we recommend confirming it with counsel. Accountability comes from the terms: a named individual, a defined reporting line, response commitments, and employee-equivalent confidentiality duties. If Arysec also runs your IT or security, we tell you in writing and may advise using another firm."
     },
     {
       "question": "Our general counsel and security lead already split privacy between them. What changes?",
@@ -121,12 +134,24 @@
     },
     {
       "question": "What happens during a breach, and how fast can you move?",
-      "answer": "Your incident team contains and investigates; the DPO runs the regulatory track in parallel. We assess whether personal data was affected, the categories and volume involved, and the likely harm to individuals. That determines whether notification duties apply. The GDPR sets 72 hours from awareness for the supervisory authority, and Indian requirements including the DPDP Act and the CERT-In directions have their own clocks. We keep pre-approved drafts so the filing is a review, not a writing exercise."
+      "answer": "Your incident team contains and investigates; the DPO runs the regulatory track in parallel. We assess whether personal data was affected, what kind and how much, and the likely harm. Under the GDPR, the level of risk decides whether you must notify, usually within 72 hours. Under the DPDP Act, from 13 May 2027, every personal data breach must be reported to the Data Protection Board and to the people affected, whatever the harm. The CERT-In directions have their own six-hour clock. We keep pre-approved drafts so the filing is a review, not a writing exercise."
     },
     {
       "question": "Can we move personal data out of India, or out of the EU?",
       "answer": "Usually yes, with the right mechanism and evidence. The DPDP Act allows transfers except to territories the Central Government restricts, and sector rules such as the Reserve Bank of India's payment data requirements may still bind you. Under the GDPR you need an adequacy decision, standard contractual clauses, binding corporate rules or a derogation, plus a transfer impact assessment where the destination warrants it. We inventory every route, attach the mechanism, and flag the ones that will not survive scrutiny."
+    },
+    {
+      "question": "When do the DPDP Act duties start to apply?",
+      "answer": "In stages. The Data Protection Board provisions started first, on 13 November 2025. Consent Manager registration has applied since 13 November 2026. The main duties on notice, consent, security, breach reporting, retention and individual rights apply from 13 May 2027."
+    },
+    {
+      "question": "What are the penalties under the DPDP Act?",
+      "answer": "The Schedule to the Act sets upper limits. Failing to take reasonable security safeguards can lead to a penalty of up to Rs 250 crore. Failing to report a personal data breach, or breaching the duties on children's data, can each lead to up to Rs 200 crore. The Board decides the amount after an inquiry, looking at factors such as gravity, duration and what you did to limit the harm."
     }
   ],
-  "related": ["data-protection", "iso-27001", "vciso"]
+  "related": [
+    "data-protection",
+    "iso-27001",
+    "vciso"
+  ]
 }

@@ -11,6 +11,10 @@
   "cardSummary": "What directors and executives are accountable for, the questions to ask management, and how to read what they answer.",
   "heroHeadline": "Oversight You Can Exercise Without Being Technical",
   "heroSub": "Boards are accountable for cyber risk and are usually briefed in a language designed to prevent follow-up questions. This session gives directors the small set of questions that reveal whether a security programme is real, and the judgement to read the answers.",
+  "definition": {
+    "question": "What is a board cyber risk briefing?",
+    "answer": "It is a short session that helps directors oversee cyber risk without needing a technical background. In half a day, or two 90-minute sessions, Arysec Academy covers the board's duties, how to read a risk register, the questions to ask management and the main regulatory exposure in India."
+  },
   "highlights": [
     {
       "value": "Half day",

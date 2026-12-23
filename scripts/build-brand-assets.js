@@ -10,9 +10,10 @@
  *
  *   node scripts/build-brand-assets.js
  *
- * The two PNGs (logo-512.png for schema.org, og-image.png for social cards) are
+ * The PNGs (logo-512.png for schema.org and the app manifest, icon-192.png,
+ * apple-touch-icon.png, favicon.ico, and og-image.png for social cards) are
  * rasterised from the SVGs with headless Chromium when one is available. Set
- * CHROME to point at a binary, or skip them — the committed PNGs stay in place.
+ * CHROME to point at a binary, or skip them — the committed files stay in place.
  */
 
 const fs = require('fs');
@@ -54,7 +55,7 @@ function socialCard(site) {
   const copy = academy
     ? {
         label: 'Academy',
-        aria: 'Arysec Academy — Cybersecurity Training and Certification',
+        aria: 'Arysec Academy: Cybersecurity Training for Organisations',
         line1: 'Train the People.',
         line2: 'Reduce the Risk.',
         services:
@@ -125,7 +126,7 @@ for (const [name, contents] of Object.entries(academyFiles)) {
 function findChrome() {
   const candidates = [
     process.env.CHROME,
-    '/opt/pw-browsers/chromium-1194/chrome-linux/chrome',
+    '/opt/pw-browsers/chromium',
     '/usr/bin/chromium',
     '/usr/bin/chromium-browser',
     '/usr/bin/google-chrome',
@@ -247,9 +248,29 @@ function crc32(buf) {
   return (c ^ -1) >>> 0;
 }
 
+/** favicon.ico for clients and search engines that request it by name: one 32px PNG. */
+function writeFavicon(chrome) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'arysec-ico-'));
+  const file = path.join(dir, 'icon.png');
+  shoot(chrome, page(brand.iconTile(32, 0, SURFACE_DARK), SURFACE_DARK), file, 32, 32);
+  const png = fs.readFileSync(file);
+  const header = Buffer.alloc(22);
+  header.writeUInt16LE(1, 2); // type: icon
+  header.writeUInt16LE(1, 4); // one image
+  header[6] = 32; // width
+  header[7] = 32; // height
+  header.writeUInt16LE(1, 10); // colour planes
+  header.writeUInt16LE(24, 12); // bits per pixel
+  header.writeUInt32LE(png.length, 14);
+  header.writeUInt32LE(22, 18); // image data offset
+  fs.writeFileSync(path.join(ROOT, 'build', 'static', 'favicon.ico'), Buffer.concat([header, png]));
+  fs.rmSync(dir, { recursive: true, force: true });
+  console.log('wrote favicon.ico');
+}
+
 const chrome = findChrome();
 if (!chrome) {
-  console.log('\nNo Chromium found — skipped logo-512.png and og-image.png.');
+  console.log('\nNo Chromium found — skipped the PNG icons, favicon.ico and og-image.png.');
   console.log('Set CHROME=/path/to/chrome and re-run to regenerate them.');
   process.exit(0);
 }
@@ -262,6 +283,12 @@ html,body{margin:0;padding:0;background:${background}}svg{display:block}
 
 shoot(chrome, page(brand.iconTile(512, 112, SURFACE_DARK), SURFACE_DARK),
   path.join(ASSETS, 'logo-512.png'), 512, 512);
+shoot(chrome, page(brand.iconTile(192, 0, SURFACE_DARK), SURFACE_DARK),
+  path.join(ASSETS, 'icon-192.png'), 192, 192);
+// iOS rounds the corners itself, so this one is a plain square.
+shoot(chrome, page(brand.iconTile(180, 0, SURFACE_DARK), SURFACE_DARK),
+  path.join(ASSETS, 'apple-touch-icon.png'), 180, 180);
+writeFavicon(chrome);
 shoot(chrome, page(files['og-image.svg'], SURFACE_DARK),
   path.join(ASSETS, 'og-image.png'), 1200, 630);
 shoot(chrome, page(academyFiles['og-image.svg'], SURFACE_DARK),

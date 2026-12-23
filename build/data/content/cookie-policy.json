@@ -1,13 +1,13 @@
 {
   "title": "Cookie Policy",
   "metaTitle": "Cookie Policy: What We Set and How to Control It",
-  "metaDescription": "How the Arysec website uses cookies: the strictly necessary and optional analytics categories, how long storage lasts, and how to change or clear your choice.",
-  "intro": "This policy explains how the Arysec website uses cookies and similar storage technologies. It sets out the categories we rely on, what each one does, how long they stay on your device, what we deliberately do not do, and the ways you can review, change or clear your choices at any time.",
+  "metaDescription": "What the Arysec website stores in your browser, how our cookieless visitor count works, what we do not use, and how to clear stored data in your own browser.",
+  "intro": "This policy explains how the Arysec website uses cookies and similar storage technologies. It sets out the categories we rely on, what each one does, how long they stay on your device, what we deliberately do not do, and how you can clear it at any time.",
   "sections": [
     {
       "heading": "What This Policy Covers",
       "paragraphs": [
-        "Arysec Consultancy LLP publishes this policy to explain the small amount of information our website stores on, or reads from, the device you are browsing with. It applies to the pages served from our website and to the consent control we present when you first arrive.",
+        "This policy covers www.arysec.in, run by Arysec Consultancy LLP, and academy.arysec.in, run by Arysec Academy LLP, a separate company. It explains the small amount of information these websites store on, or read from, the device you are browsing with, and the notice you see when you first arrive.",
         "Our site is largely a static marketing site. It publishes information about our services, hosts a handful of forms, and runs no accounts, baskets or logged-in areas. A site of that shape needs very little storage, and this policy describes what it actually uses rather than every technology a cookie policy could theoretically mention.",
         "Read this alongside our Privacy Policy, which covers personal data more broadly, including form submissions, server logs and the rights you can exercise over your own data. Where the two overlap, the Privacy Policy governs how we treat the underlying personal data, and this policy governs the storage mechanism itself."
       ]
@@ -23,11 +23,11 @@
     {
       "heading": "The Categories We Use",
       "paragraphs": [
-        "We group storage into two categories, and the consent control on our site offers the same two choices. Only the first is in use today, and it is the only one set on your device.",
-        "Separately from those categories we run visitor measurement, and it is worth being exact about how it works because it changes what the consent control is for. Our measurement is provided by our hosting provider, runs from our own domain rather than a third party, and sets no cookie and no other storage on your device. A visit is counted using a value derived from the request itself, which is discarded after twenty-four hours, and it is not combined with the enquiry records described in our Privacy Policy. Because nothing is stored on or read from your device, this measurement runs on every visit and is not something the consent control switches on or off. The categories below describe device storage, which is a different question. They are these:"
+        "We use one kind of storage: strictly necessary. The notice on our site does not ask you to choose, because there is nothing optional to accept or refuse.",
+        "We also count visits. The counting tool is supplied by our hosting provider and runs from our own web address. It sets no cookie and stores nothing on your device. Each visit is counted using a code worked out from the request itself, which is discarded after 24 hours. We do not combine it with the messages you send us. It runs on every visit."
       ],
       "list": [
-        "Strictly necessary: storage the site cannot sensibly work without. It carries the record of the cookie notice you have seen and supports the protection sitting in front of the site and its forms.",
+        "Strictly necessary: one item in your browser's local storage, named arysec.cookieNotice, that records you have closed the notice. Cloudflare, the service that protects this site, or our hosting provider may also set a security cookie when it has to tell a real visitor from an attack.",
         "Analytics and performance: optional storage that would let us recognise a returning device over time. We do not currently set anything in this category. Our visitor measurement does not need it, and if we ever adopt a tool that does, we will ask before it is set."
       ]
     },
@@ -44,15 +44,15 @@
       "heading": "First-Party and Third-Party Cookies",
       "paragraphs": [
         "A first-party cookie is set by the site you are visiting. A third-party cookie is set by another organisation whose code runs inside the page, such as an analytics provider, an embedded video player or a map. The distinction matters because a third party can, in principle, observe activity across every site that includes its code.",
-        "Most of what our site stores is first-party. Where a third party is involved it is because we use an external service for a defined job: our hosting and content delivery provider, which may set a cookie to route requests and filter malicious traffic, and our analytics provider where analytics is enabled. We describe them by role rather than by name, because suppliers change and a printed list goes stale quickly. Write to info@arysec.in and we will tell you which providers are in use at the time you ask.",
-        "Pages that embed material published elsewhere, such as a video or a document viewer, can carry that provider's own cookies. We keep embedded third-party content to a minimum for exactly that reason, and where something is embedded we prefer options that store nothing until you press play."
+        "The only item our site stores is first-party. The only outside code in our pages is the visit counter supplied by our hosting provider, Vercel, and a small script from Cloudflare that makes our email address readable. Both store nothing on your device. Vercel or Cloudflare may set a security cookie when it has to block an attack.",
+        "We do not embed videos, maps or other outside content on this site."
       ]
     },
     {
       "heading": "How Long Cookies Stay on Your Device",
       "paragraphs": [
         "Cookies fall into two groups by lifetime. Session cookies exist only while your browser is open and vanish when you close it. Persistent cookies carry an expiry date and survive until that date passes or until you delete them yourself.",
-        "We keep each lifetime as short as the purpose allows. Security storage is generally short-lived. The record of your cookie choice is held in your browser's local storage rather than in a cookie, so it carries no expiry of its own: it stays until you clear this site's stored data, because otherwise we would have to ask you again on every page. Analytics identifiers, where analytics is running, would be the longest-lived items we set, and they would still expire.",
+        "The note that you closed the notice is kept in your browser's local storage. It has no expiry date and stays until you clear this site's stored data. A security cookie, if one is set, expires by itself within a year at most.",
         "Rather than print a table of durations that would drift out of date, we suggest you check directly. Every modern browser has a storage inspector that lists the name, origin and exact expiry of every cookie currently set for a site. That view is always accurate, and it covers anything a page has stored, not only what we anticipated when writing this."
       ]
     },
@@ -61,7 +61,7 @@
       "paragraphs": [
         "A notice appears when you first visit, explaining what the site stores and pointing here. Dismissing it records that you have seen it, and that record is the storage the notice is describing. There is no optional category to accept or decline at present, so we do not present a choice that would decide nothing.",
         "That record is saved in your browser, so clearing this site's stored data through your browser settings removes it, and the notice appears again on your next visit. If you would rather not work out what to clear, write to info@arysec.in and we will tell you exactly.",
-        "Strictly necessary storage is not offered as a toggle, because the site cannot function without it and consent is not required for it. That is not a way of smuggling anything past you: the category holds the record of the notice and the protection sitting in front of the site, and nothing that describes you. Our visitor measurement sits outside these categories entirely, because it places nothing on your device; it is described in the section above, and you can stop it at the browser level as set out below."
+        "Strictly necessary storage is not offered as a toggle, because it only records that you closed the notice, or helps block an attack, and consent is not required for it. That is not a way of smuggling anything past you: the category holds the record of the notice and the protection sitting in front of the site, and nothing that describes you. Our visitor measurement sits outside these categories entirely, because it places nothing on your device; it is described in the section above, and you can stop it at the browser level as set out below."
       ]
     },
     {
@@ -85,7 +85,7 @@
         "Switching storage off does have consequences, and they are worth stating rather than implying:"
       ],
       "list": [
-        "Blocking strictly necessary storage, which you can only do through your browser, will break parts of the site. Forms may fail to submit, the protection in front of the site may treat you as suspicious, and the consent control will reappear on every visit because your answer cannot be saved.",
+        "If you block storage for this site, the cookie notice will appear on every visit because we cannot record that you closed it. Pages and forms will still work.",
         "Blocking our visitor measurement, which you can do with a browser setting or extension, has no effect on you at all. Every page behaves exactly as it otherwise would. The cost falls on us: we see less about which material is useful, and we decide what to publish next with less information to go on."
       ]
     },
@@ -101,7 +101,7 @@
       "heading": "Questions and Changes to This Policy",
       "paragraphs": [
         "We review this policy when the site changes, when we adopt or drop a service that sets storage, and when the law that applies to us moves. The version published on this page is always the current one.",
-        "Small corrections take effect as soon as they appear here. Where a change introduces a new category of storage, or widens what an existing category does, we will reset the consent control so that you are asked again before the new storage is set. Notice of a material change is given on the website, and we would rather over-explain such a change than let it pass quietly.",
+        "Small corrections take effect as soon as they appear here. If we ever want to use optional storage, we will ask for your consent before it is set. Notice of a material change is given on the website, and we would rather over-explain such a change than let it pass quietly.",
         "For anything in this policy, or to ask which providers are in use at the moment, write to info@arysec.in or call +91 90048 57727 between 09:00 and 18:00 IST, Monday to Friday. Complaints about the way we have handled your data go to our Grievance Officer, contactable at the same address. Put the words Grievance Officer in the subject line so that the message is routed correctly."
       ]
     }

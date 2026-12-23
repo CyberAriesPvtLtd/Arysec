@@ -7,7 +7,7 @@ with a domain pointing at the server.
 
 ## 1. Prerequisites
 
-- Node.js 18 or newer (20 LTS recommended)
+- Node.js 24 LTS (`package.json` pins it; the SQLite driver has no build for Node 26)
 - A reverse proxy for TLS — nginx below, but Caddy or a cloud load balancer work equally well
 - SMTP credentials for sending notification email
 - DNS `A`/`AAAA` records for `arysec.in`, `www.arysec.in` and `academy.arysec.in`
@@ -141,7 +141,7 @@ server {
     ssl_protocols       TLSv1.2 TLSv1.3;
     ssl_prefer_server_ciphers off;
 
-    # Uploads are capped at 5 MB by the app; stop larger bodies at the edge.
+    # Uploads are capped at 4 MB by the app; stop larger bodies at the edge.
     client_max_body_size 6m;
 
     location / {
@@ -253,11 +253,55 @@ in a trailing slash. Verify after any change to these rules:
 curl -sI https://www.arysec.in/academy/programmes/ | grep -i location   # 308 to the subdomain
 ```
 
-Two things have to be done in the Vercel dashboard once, because they are not
+`middleware.js` also redirects `/about` to `/about/`, so each page has one address.
+
+The last two rewrites in `vercel.json` return the 404 page. Vercel detects Express in
+`package.json` and adds a rule that answers every unknown address with the home page
+and a 200, so do not remove them or place anything after them.
+
+Vercel serves the pages as static files, so the security headers set by the Express
+app never reach them. `vercel.json` repeats the policy, and `tests/hosting.test.js`
+fails if the two differ.
+
+Three things have to be done in the Vercel dashboard once, because they are not
 expressible in `vercel.json`:
 
 1. Add `academy.arysec.in` as a domain on the project.
 2. Point the DNS record for it at Vercel as the dashboard instructs.
+3. Set the mail variables below, then redeploy and send one test through each form.
+   Email is the only record of a submission on Vercel.
+
+| Variable | What to put there |
+| --- | --- |
+| `SMTP_HOST` | Your mail provider's sending server |
+| `SMTP_PORT` | `587`, or `465` if your provider asks for it. Port 465 is treated as secure automatically |
+| `SMTP_USER`, `SMTP_PASS` | The mailbox that sends the messages, and its app password. Mark the password as Sensitive |
+| `MAIL_FROM` | Optional. Leave it out to send from `SMTP_USER`. Most providers refuse any other address |
+| `MAIL_TO` | The inbox for enquiries, resource requests and newsletter sign-ups. Default `info@arysec.in` |
+| `MAIL_CAREERS_TO` | The inbox for job applications. Default `careers@arysec.in` |
+| `MAIL_ACADEMY_TO` | The inbox for Academy enquiries. Default: the same as `MAIL_TO` |
+| `IP_HASH_SALT` | Any long random text |
+| `HR_API_SECRET`, `HR_GOOGLE_SCRIPT_URL`, `HR_GOOGLE_SHEET_ID`, `HR_SUBMISSIONS_FOLDER_ID` | Only for the staff onboarding form. Without them it fails after the joiner has filled it in |
+
+`DB_FILE` and `UPLOAD_DIR` do nothing on Vercel. If the staff onboarding form is in use and
+`server/AppsScript.gs` has changed, paste the new version into the Apps Script project. Merging
+does not update that project. Then choose Deploy > Manage deployments, edit the existing
+deployment, set Version to "New version" and deploy. Do not choose "New deployment": it creates
+a different web address, and `HR_GOOGLE_SCRIPT_URL` would still point at the old code.
+
+### Cloudflare in front of Vercel
+
+Both domains pass through Cloudflare, which changes pages on their way out. The server already
+allows for this when it limits repeat requests (`server/lib/client-ip.js`). Four Cloudflare
+settings are worth changing for `arysec.in`. They sit under Security or AI settings, and
+Cloudflare renames them now and then.
+
+| Setting | What it does now | Suggested |
+| --- | --- | --- |
+| Managed `robots.txt` | Puts its own rules above ours and tells GPTBot, ClaudeBot, Google-Extended and other AI training crawlers to stay away | Off, if you want AI tools to learn about Arysec |
+| Email Address Obfuscation | Replaces every email address in the page with "[email protected]" until a script runs, so search and AI crawlers never see it | Off |
+| JavaScript Detections (part of the bot settings) | Adds an inline script that gives every visitor a one-year `cf_clearance` cookie. Our security policy blocks it, which logs an error on every page | Off |
+| Web Analytics (automatic setup) | Adds a second visit counter. Our security policy blocks it, which logs an error on every page | Off |
 
 Until the domain is attached, the rewrite has no host to match and the academy is
 only reachable through the redirect from the main domain.
@@ -266,7 +310,7 @@ only reachable through the redirect from the main domain.
 
 ## 5b. Asset caching
 
-`css/styles.css` and `js/main.js` are content-hashed at build time — the output
+`css/styles.css`, `js/main.js` and `js/onboarding.js` are content-hashed at build time — the output
 is `styles.<hash>.css` and `main.<hash>.js`, referenced from the always-revalidated
 HTML. A rebuild therefore takes effect the moment the HTML is refetched, and the
 assets themselves are served `immutable` for a year.
@@ -274,7 +318,7 @@ assets themselves are served `immutable` for a year.
 This matters: with fixed names, a visitor who had loaded the site kept serving
 the previous stylesheet from their own browser cache for hours after a deploy,
 so a redesign arrived as new markup styled by the old CSS. Do not reintroduce
-fixed names for these two files.
+fixed names for these files.
 
 ```bash
 curl -s https://www.arysec.in/ | grep -o 'href="/css/[^"]*"'    # a hashed name

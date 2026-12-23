@@ -12,6 +12,9 @@ const { log, hashIp } = require('../lib/logger');
  * The site ships no inline scripts and no inline style attributes, so both
  * script-src and style-src stay free of 'unsafe-inline'. Fonts are self-hosted,
  * so no third-party origin appears anywhere in the policy.
+ *
+ * On Vercel the pages are served as static files and never reach this code, so the
+ * same policy is repeated in vercel.json. tests/hosting.test.js keeps the two equal.
  */
 const CSP_DIRECTIVES = {
   defaultSrc: ["'self'"],
@@ -37,12 +40,13 @@ function securityHeaders() {
     helmet({
       contentSecurityPolicy: { useDefaults: false, directives },
       crossOriginEmbedderPolicy: false,
+      frameguard: { action: 'deny' },
       referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
       hsts: config.isProd ? { maxAge: 31536000, includeSubDomains: true, preload: true } : false,
     }),
     (req, res, next) => {
       res.setHeader('X-Content-Type-Options', 'nosniff');
-      res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), interest-cohort=()');
+      res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
       res.removeHeader('X-Powered-By');
       next();
     },

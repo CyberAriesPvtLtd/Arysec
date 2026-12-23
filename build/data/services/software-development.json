@@ -6,28 +6,32 @@
   "metaTitle": "Secure Custom Software Development & API Integration",
   "metaDescription": "Arysec builds custom web applications, APIs and integrations with threat modelling, SAST, DAST and SCA in the pipeline, and security testing before release.",
   "cardSummary": "Custom applications, APIs and integrations built with threat modelling at design time, security scanning in the pipeline, penetration testing before release, and source code handed to you.",
-  "heroHeadline": "Software Built to Survive a Penetration Test",
-  "heroSub": "We build web applications, internal systems, APIs and integrations, and we treat security as a design decision rather than a pre-launch scramble. Threat models before code, scanning in every pipeline run, and an independent test before you go live.",
+  "heroHeadline": "Software With Security Built In From the Start",
+  "heroSub": "We build web applications, internal systems, APIs and integrations, and we treat security as a design decision rather than a pre-launch scramble. Threat models before code, automated scanning in every pipeline run, and a pre-launch test by someone who did not write the code.",
+  "definition": {
+    "question": "What is secure software development?",
+    "answer": "Secure software development means building security into every stage of a project instead of testing for it at the end. The team works out how the software could be attacked during design, follows safe coding practices, checks code and third-party components automatically, and tests the finished product before release. Problems found early are far cheaper to fix than those found after launch."
+  },
   "highlights": [
     {
       "value": "Secure SDLC",
       "label": "Threat modelling from design"
     },
     {
-      "value": "Every commit",
+      "value": "Automated",
       "label": "SAST, DAST and SCA"
     },
     {
       "value": "OWASP ASVS",
-      "label": "Verified before you launch"
+      "label": "Checked before you launch"
     }
   ],
   "intro": {
     "heading": "Security Is a Design Decision",
     "paragraphs": [
-      "Most of what we build is unglamorous and load-bearing: the customer portal that carries your revenue, the internal system your operations team lives in for eight hours a day, the API a partner integrates against, the integration layer keeping a twelve-year-old ERP talking to everything bought since. We work in mainstream stacks, not fashionable ones, because you have to hire for this codebase after we leave. In practice that usually means TypeScript and React on the front end, Node.js, Python, Java or .NET services behind it, PostgreSQL or SQL Server where the data matters, and deployment onto AWS, Azure or your own servers depending on where your obligations sit.",
-      "The difference between us and a general development firm is where security enters the project. In most builds it arrives at the end, as a penetration test three weeks before launch producing findings nobody has time to fix properly. We put it at the start. Before implementation we build a threat model: data flow diagrams for the system, STRIDE analysis on each trust boundary, abuse cases written alongside user stories, and security requirements drawn from OWASP ASVS at the verification level the system's risk justifies. Authentication, session handling, authorisation logic, input validation, output encoding, cryptography and logging get designed rather than retrofitted. Credentials never live in source: secrets sit in a managed vault such as HashiCorp Vault, AWS Secrets Manager or Azure Key Vault, are injected at runtime, and repository history is scanned so a key committed by accident is caught in minutes, not months later by somebody outside the company. Our pipeline practice follows the NIST Secure Software Development Framework in SP 800-218, and we assess wider engineering maturity against OWASP SAMM where you want that view.",
-      "You own everything at the end. Code lives in your source control from the first commit, not ours. Infrastructure is defined as code in the same repository, so environments are reproducible instead of remembered. Handover includes architecture decision records explaining why choices were made, an OpenAPI specification for every service interface, runbooks for the operational tasks, and a working session with whoever inherits the system. We do not embed proprietary components only we can maintain, and we will tell you plainly when a requirement is better met by an existing product than by code we write for you."
+      "We build the software a business depends on every day: the customer portal that carries your revenue, the internal system your operations team lives in for eight hours a day, the API a partner integrates against, the integration layer keeping a twelve-year-old ERP talking to everything bought since. We work in mainstream stacks, not fashionable ones, because you have to hire for this codebase after we leave. In practice that usually means TypeScript and React on the front end, Node.js, Python, Java or .NET services behind it, PostgreSQL or SQL Server where the data matters, and deployment onto AWS, Azure or your own servers depending on where your obligations sit.",
+      "The difference between us and a general development firm is where security enters the project. In most builds it arrives at the end, as a penetration test three weeks before launch producing findings nobody has time to fix properly. We put it at the start. Before implementation we build a threat model: data flow diagrams for the system, STRIDE analysis on each trust boundary, abuse cases written alongside user stories, and security requirements drawn from OWASP ASVS at the verification level the system's risk justifies. Authentication, session handling, authorisation logic, input validation, output encoding, cryptography and logging get designed rather than retrofitted. Passwords and keys stay out of the source code: they sit in a managed vault such as HashiCorp Vault, AWS Secrets Manager or Azure Key Vault, are injected at runtime, and repository history is scanned so a key committed by accident is found early, not months later by somebody outside the company. Our pipeline practice follows the NIST Secure Software Development Framework in SP 800-218, and we assess wider engineering maturity against OWASP SAMM where you want that view.",
+      "You own the code we write for you. Code lives in your source control from the first commit, not ours. Infrastructure is defined as code in the same repository, so environments are reproducible instead of remembered. Handover includes architecture decision records explaining why choices were made, an OpenAPI specification for every service interface, runbooks for the operational tasks, and a working session with whoever inherits the system. We do not embed proprietary components only we can maintain, and we will tell you plainly when a requirement is better met by an existing product than by code we write for you."
     ]
   },
   "capabilities": {
@@ -84,7 +88,7 @@
     },
     {
       "title": "Test and Harden",
-      "description": "Functional and integration tests run continuously. Before release the application goes through dynamic testing and an independent assessment by a tester who did not write the code, with findings fixed before launch."
+      "description": "Functional tests run throughout. Before launch, someone who did not write the code runs a security test and serious findings are fixed. If you need an independent test, use a separate firm."
     },
     {
       "title": "Release and Support",
@@ -97,8 +101,8 @@
       "description": "Security requirements written at design time cost hours. The same defects found in a pre-launch test cost redesign, and the ones found after launch cost disclosure."
     },
     {
-      "title": "Audit Evidence Comes Free",
-      "description": "Change records, code review history, scan results and the software bill of materials satisfy the secure development controls in ISO/IEC 27001:2022 and SOC 2 without a separate exercise."
+      "title": "Audit Evidence as You Build",
+      "description": "Change records, code reviews, scan results and the software bill of materials can serve as evidence for secure development controls in ISO/IEC 27001:2022 and SOC 2."
     },
     {
       "title": "No Vendor Lock-In",
@@ -134,7 +138,15 @@
     },
     {
       "question": "What happens after go-live? We have been left with unsupported software before.",
-      "answer": "Delivery includes a warranty period during which defects against the agreed specification are fixed at no charge. After that you choose. Some clients take a maintenance retainer covering dependency patching, security advisories, minor enhancements and a response commitment; others take the documentation and run it themselves, which is a reasonable outcome if you have the people. We will also run a paid handover to an internal team or another supplier, including pairing sessions, and we will not make departure difficult."
+      "answer": "Delivery includes a warranty period during which defects against the agreed specification are fixed at no charge. After that you choose. You can take a maintenance retainer covering dependency patching, security advisories, minor enhancements and a response commitment. Or you can take the documentation and run it yourself, which is reasonable if you have the people. We will also run a paid handover to an internal team or another supplier, including pairing sessions, and we will not make departure difficult."
+    },
+    {
+      "question": "What is the difference between SAST, DAST and SCA?",
+      "answer": "SAST reads your source code and looks for insecure patterns. DAST tests the running application from outside, the way an attacker would see it. SCA checks the open source components you use for known vulnerabilities and licence issues. Each finds problems the others miss, so a sound pipeline uses all three, plus manual testing for business logic."
+    },
+    {
+      "question": "How long does it take to build a custom web application?",
+      "answer": "A focused first version often takes three to six months. The time depends on the number of user types, how many other systems it must connect to, how settled the requirements are and how quickly decisions get made on your side. We recommend releasing a small, useful version first and building on real feedback."
     }
   ],
   "related": [

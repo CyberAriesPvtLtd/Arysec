@@ -11,6 +11,10 @@
   "cardSummary": "The identity, storage and logging mistakes behind most cloud incidents, found and fixed in a live sandbox account.",
   "heroHeadline": "Most Cloud Breaches Are a Configuration, Not an Exploit",
   "heroSub": "Two days in a sandbox account finding the things that actually cause incidents: over-broad roles, a storage bucket someone opened for a demo, keys in a build log, and logging that was never switched on in the region where it mattered.",
+  "definition": {
+    "question": "What is cloud security training?",
+    "answer": "Cloud security training teaches engineers to set up and run cloud accounts safely. This two-day Arysec Academy course uses hands-on labs in AWS, Azure or Google Cloud and covers user access, network boundaries, storage exposure, logging and the wrong settings that most often lead to breaches."
+  },
   "highlights": [
     {
       "value": "Sandbox",
@@ -100,7 +104,7 @@
     },
     {
       "title": "Detection Where There Was None",
-      "description": "A surprising number of organisations discover during this course that audit logging was never enabled in a region they have been using for two years."
+      "description": "Audit logging is often left off in regions nobody checks. The labs show your team how to find those gaps in your own accounts."
     },
     {
       "title": "Least Privilege That Ships",
@@ -124,7 +128,7 @@
     },
     {
       "question": "Can the labs run in our own accounts?",
-      "answer": "We strongly prefer our sandbox. Planting deliberate misconfigurations in your environment creates real risk and real cleanup. What we can do is a separate configuration review of your estate afterwards, which is usually the thing people actually want."
+      "answer": "We strongly prefer our sandbox. Planting deliberate misconfigurations in your environment creates real risk and real cleanup. If you want your own cloud accounts reviewed, that is consulting work, not training. Arysec Consultancy LLP, a separate company, offers it."
     },
     {
       "question": "Does this cover Kubernetes?",

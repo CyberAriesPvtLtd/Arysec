@@ -8,6 +8,10 @@
   "cardSummary": "An incident response retainer with a committed response time, a named lead responder, digital forensics, ransomware and business email compromise containment, and breach notification support.",
   "heroHeadline": "Contain the Incident Before It Becomes a Breach",
   "heroSub": "When something is already happening you do not have time to select a vendor, sign a contract and explain your network. A retainer settles all three in advance, so the call starts with containment rather than paperwork.",
+  "definition": {
+    "question": "What is an incident response retainer?",
+    "answer": "An incident response retainer is an agreement signed in advance with a specialist team that will help if you suffer a cyber attack. The contract, contacts, access and response time are settled before anything happens. When an incident starts, the team can begin work at once to contain the attack, find out what happened, restore systems and support your legal notifications."
+  },
   "highlights": [
     {
       "value": "24/7",
@@ -19,15 +23,15 @@
     },
     {
       "value": "Forensic Evidence",
-      "label": "Preserved to survive scrutiny"
+      "label": "Preserved with chain of custody"
     }
   ],
   "intro": {
     "heading": "Preparation, Response, Evidence",
     "paragraphs": [
       "An organisation calling an incident response firm for the first time mid-incident loses its first day to procurement. Scope has to be agreed, a contract signed, indemnities negotiated, access provisioned, and an outsider brought up to speed on a network nobody has documented since the last audit. Meanwhile the attacker keeps working. A retainer moves that work to a quiet week: the contract is signed, the commercial terms are fixed, and your named lead responder already holds your architecture diagram, asset inventory, escalation tree and out-of-band contact list. The authority to isolate a production system is agreed with your legal and operations leads before anyone needs to use it. Activation becomes a phone call rather than a procurement cycle.",
-      "We work the lifecycle set out in NIST SP 800-61 and ISO/IEC 27035: preparation, detection and analysis, containment, eradication and recovery, and post-incident learning. Those phases overlap in practice, because an attacker holding domain administrator rights does not wait for your investigation to conclude. What holds constant is the discipline underneath them. Establish scope before you eradicate, since a partial cleanup invites the same intruder straight back in through the persistence you missed. Preserve evidence before you rebuild, since a reimaged server cannot tell you how it was reached. Map observed behaviour to MITRE ATT&CK techniques, so your detection team can compare what happened against what their tooling actually recorded.",
-      "Two clocks run alongside the technical work, and they are the ones that hurt later. The first is evidentiary: memory, volatile network state and cloud audit logs age out within hours, and once a host is reimaged the answer to how the attacker got in usually goes with it. The second is regulatory. The CERT-In directions of April 2022 require specified classes of incident to be reported within six hours of noticing them, sector regulators set their own windows, GDPR Article 33 allows 72 hours for personal data breaches, and the DPDP Act 2023 framework requires intimation to the Data Protection Board and to affected individuals. Your precise obligations depend on your sector, your contracts and where your affected individuals sit, so we work them out with your counsel rather than assume them, and we supply the technical facts in the form a filing actually requires."
+      "We work through the familiar stages of incident response: preparation, detection and analysis, containment, eradication and recovery, and learning afterwards. We use NIST SP 800-61 Revision 3 and ISO/IEC 27035 as reference points. The stages overlap in practice, because an attacker holding domain administrator rights does not wait for your investigation to conclude. What holds constant is the discipline underneath them. Establish scope before you eradicate, since a partial cleanup invites the same intruder straight back in through the persistence you missed. Preserve evidence before you rebuild, since a reimaged server cannot tell you how it was reached. Map observed behaviour to MITRE ATT&CK techniques, so your detection team can compare what happened against what their tooling actually recorded.",
+      "Two clocks run alongside the technical work, and they are the ones that hurt later. The first is evidentiary: memory, volatile network state and cloud audit logs age out within hours, and once a host is reimaged the answer to how the attacker got in usually goes with it. The second is regulatory. The CERT-In directions of April 2022 require specified classes of incident to be reported within six hours of noticing them, sector regulators set their own windows, GDPR Article 33 allows 72 hours for personal data breaches, and from 13 May 2027 the DPDP Act 2023 will require you to tell the Data Protection Board and affected individuals about a personal data breach. Your precise obligations depend on your sector, your contracts and where your affected individuals sit, so we work them out with your counsel rather than assume them, and we supply the technical facts in the form a filing actually requires."
     ]
   },
   "capabilities": {
@@ -43,7 +47,7 @@
       },
       {
         "title": "Ransomware Containment and Recovery",
-        "description": "Isolation without destroying evidence, strain identification, exfiltration assessment, backup integrity checks and a sequenced restore. Domain credentials are reset in an order that stops the attacker returning through the rebuild."
+        "description": "Isolation without destroying evidence, strain identification, exfiltration assessment, backup integrity checks and a sequenced restore. Domain credentials are reset in an order that makes it harder for the attacker to return through the rebuild."
       },
       {
         "title": "Business Email Compromise",
@@ -51,7 +55,7 @@
       },
       {
         "title": "Notification and Regulatory Support",
-        "description": "We assemble the incident facts a regulator, insurer or enterprise customer actually asks for, and support your counsel on CERT-In reporting, DPDP intimation, GDPR Article 33 filings and contractual notice windows."
+        "description": "We assemble the incident facts a regulator, insurer or enterprise customer actually asks for, and support your counsel on CERT-In reporting, DPDP breach notices (from 13 May 2027), GDPR Article 33 filings and contractual notice windows."
       },
       {
         "title": "Plans, Playbooks and Exercises",
@@ -67,7 +71,7 @@
       "Incident response plan and per-scenario playbooks",
       "Situation reports issued at an agreed cadence",
       "Forensic timeline with chain of custody records",
-      "Root cause analysis naming the initial access vector",
+      "Root cause analysis setting out the likely entry point",
       "Indicators of compromise and MITRE ATT&CK technique mapping",
       "Regulator-ready incident summary and notification support pack",
       "Prioritised hardening plan with owners and target dates"
@@ -80,11 +84,11 @@
     },
     {
       "title": "Contain",
-      "description": "On activation we triage the scope, preserve volatile evidence, then isolate affected hosts and identities without tipping off the attacker. Credential resets and session revocations follow a planned sequence rather than a panicked one."
+      "description": "On activation we triage the scope, preserve volatile evidence, then isolate affected hosts and accounts, avoiding alerting the attacker where possible. Credential resets and session revocations follow a planned sequence rather than a panicked one."
     },
     {
       "title": "Investigate",
-      "description": "Forensic analysis establishes the initial access vector, dwell time, what the attacker touched and whether data left. Findings drive eradication, so persistence is removed everywhere it exists rather than only where it was noticed."
+      "description": "Forensic analysis establishes the initial access vector, dwell time, what the attacker touched and whether data left. We then look for hidden attacker access across the whole estate, not only where it was noticed, and remove what we find."
     },
     {
       "title": "Recover and Learn",
@@ -98,11 +102,11 @@
     },
     {
       "title": "Evidence That Holds Up",
-      "description": "Forensic images, hashes and custody records are produced from the outset, which keeps insurance claims, regulatory filings and any later legal action open to you."
+      "description": "Forensic images, hashes and custody records are kept from the start. They help support insurance claims, regulatory filings and any later legal action."
     },
     {
-      "title": "A Cause, Not a Guess",
-      "description": "Rebuilding without knowing the entry point invites a second incident. Root cause analysis names the vector, the dwell time and the control that failed."
+      "title": "Find Out How It Happened",
+      "description": "Rebuilding without knowing the entry point invites a second incident. Root cause analysis sets out the likely entry point, how long the attacker was inside and what failed."
     },
     {
       "title": "Retainer Hours Are Not Wasted",
@@ -111,7 +115,7 @@
   ],
   "whoItsFor": [
     "Regulated firms with statutory reporting windows they cannot afford to discover mid-incident",
-    "Organisations whose cyber insurance policy requires a nominated response provider",
+    "Organisations whose cyber insurer lets them choose their own response provider",
     "Lean IT teams without in-house forensics, malware analysis or crisis communications",
     "Boards that have approved an incident response plan nobody has ever exercised"
   ],
@@ -122,7 +126,7 @@
     },
     {
       "question": "Why pay for a retainer when we could just call a response firm on the day it happens?",
-      "answer": "You can, and firms do, at the worst possible moment. Emergency engagements start with procurement: scoping, contracts, indemnities, purchase orders and access provisioning, which routinely costs a day while the attacker is still working. Emergency rates are higher, and availability is not guaranteed when a widespread exploit has every responder busy. A retainer fixes the terms while there is time to read them, gives you a responder who already knows your architecture, and converts unused hours into readiness work."
+      "answer": "You can, and firms do, at the worst possible moment. Emergency engagements start with procurement: scoping, contracts, indemnities, purchase orders and access provisioning, which can cost a day while the attacker is still working. Emergency rates are higher, and availability is not guaranteed when a widespread exploit has every responder busy. A retainer fixes the terms while there is time to read them, gives you a responder who already knows your architecture, and, where your contract allows, turns unused hours into readiness work."
     },
     {
       "question": "If we are hit by ransomware, will you negotiate with the attackers or advise us to pay?",
@@ -130,11 +134,19 @@
     },
     {
       "question": "We already have an internal security team and an MSSP. Where does an incident response retainer fit?",
-      "answer": "Detection and response are different disciplines. Your SOC finds and triages; incident response takes the confirmed intrusion, establishes scope forensically, and runs containment and eradication across the whole estate. Most internal teams and MSSPs are not staffed for memory forensics, malware reverse engineering, chain of custody or regulatory notification, and they are also the team whose controls are under examination. We work under your incident commander, not around them, and hand back the estate with detection rules built from what we found."
+      "answer": "Detection and response are different disciplines. Your SOC finds and triages; incident response takes the confirmed intrusion, establishes scope forensically, and runs containment and eradication across the whole estate. Most internal teams and MSSPs are not staffed for memory forensics, malware reverse engineering, chain of custody or regulatory notification, and they are also the team whose controls are under examination. We work under your incident commander. If Arysec runs your IT or monitoring, our own controls are under examination too, so an outside firm should lead the root cause review."
     },
     {
       "question": "Who handles the regulatory notifications, and can a six-hour reporting window realistically be met?",
-      "answer": "Your organisation files; we supply the facts and the timeline that make a filing defensible. The CERT-In directions of April 2022 require specified incident types to be reported within six hours of noticing, and that window is survivable only if the template, the contacts and the decision to file are agreed during onboarding rather than debated on the night. Other regimes run in parallel, including sector regulators, GDPR Article 33 and DPDP obligations. Confirm your precise position with your counsel; we build the plan around it."
+      "answer": "Your organisation files; we supply the facts and the timeline that make a filing defensible. The CERT-In directions of April 2022 require specified incident types to be reported within six hours of noticing, and that window is survivable only if the template, the contacts and the decision to file are agreed during onboarding rather than debated on the night. Other rules run in parallel: sector regulators, GDPR Article 33 and, from 13 May 2027, the DPDP Act. Confirm your precise position with your counsel; we build the plan around it."
+    },
+    {
+      "question": "When must a cyber incident be reported to CERT-In?",
+      "answer": "The CERT-In directions of April 2022 require specified types of cyber incident to be reported within six hours of noticing them or being told about them. The list includes data breaches, ransomware, website defacement and unauthorised access. Regulated firms often have a separate duty to their own regulator. Decide in advance who makes the report, because six hours passes quickly."
+    },
+    {
+      "question": "What should we do first if we are hit by ransomware?",
+      "answer": "Disconnect affected machines from the network but do not switch them off or wipe them. Protect your backups by taking them offline. Stop using email if you think it is compromised, and speak by phone. Note the time of each step. Then call your response team, your legal adviser and your insurer before anyone contacts the attacker."
     }
   ],
   "related": [

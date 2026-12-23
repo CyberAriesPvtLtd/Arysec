@@ -3,6 +3,15 @@
 const { esc, each, list } = require('../../lib/html');
 const { icon } = require('../../lib/icons');
 const C = require('../components');
+const schema = require('../../lib/schema');
+
+/** Links to the articles that cover this service, when there are any. */
+function furtherReading(ctx, slug) {
+  const slugs = ctx.config.articles.filter((a) => ctx.config.articleServices[a].includes(slug));
+  if (!slugs.length) return '';
+  const links = slugs.map((a) => `<a href="/insights/${esc(a)}/">${esc(ctx.content[`article-${a}`].title)}</a>`);
+  return `<p class="related-links">Further reading: ${links.join('; ')}.</p>`;
+}
 
 /**
  * Render one service detail page from build/data/services/<slug>.json.
@@ -25,7 +34,7 @@ module.exports = function servicePage(ctx, svc) {
   const content = `
 ${C.pageHero({
   trail,
-  eyebrow: d.category,
+  kicker: d.name,
   title: d.heroHeadline,
   sub: d.heroSub,
   actions:
@@ -33,6 +42,7 @@ ${C.pageHero({
     C.btn(company.phoneHref, company.phoneDisplay, 'btn-outline'),
   highlights: d.highlights,
 })}
+${C.answerBlock(d.definition)}
 
     <section class="section">
       <div class="container">
@@ -94,6 +104,7 @@ ${C.pageHero({
       <div class="container-narrow">
         ${C.sectionHead({ eyebrow: 'FAQ', title: `${d.shortName} — Common Questions` })}
         ${C.faqList(d.faqs, 'svc')}
+        ${furtherReading(ctx, svc.slug)}
       </div>
     </section>
 
@@ -110,11 +121,13 @@ ${C.ctaBanner({
   const serviceJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
+    '@id': company.domain + path + '#service',
     name: d.name,
-    serviceType: d.category,
-    description: d.metaDescription,
+    serviceType: d.shortName,
+    category: d.category,
+    description: d.definition.answer,
     url: company.domain + path,
-    provider: { '@type': 'Organization', name: company.name, url: company.domain + '/' },
+    provider: schema.orgRef(company),
     areaServed: [{ '@type': 'Country', name: 'India' }, 'Worldwide'],
   };
 
@@ -127,7 +140,7 @@ ${C.ctaBanner({
     jsonLd: [
       serviceJsonLd,
       C.breadcrumbJsonLd(company.domain, trail),
-      C.faqJsonLd(d.faqs),
+      C.faqJsonLd([d.definition].concat(d.faqs)),
     ],
   };
 };

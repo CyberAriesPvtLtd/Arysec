@@ -8,17 +8,30 @@
   "cardSummary": "Senior security leadership on a fractional basis: strategy, governance, risk ownership, board reporting and customer due diligence, without carrying a full-time executive on payroll.",
   "heroHeadline": "Security Leadership Without a Full-Time Hire",
   "heroSub": "You get a named security leader who owns your strategy, risk register and policy framework, sits in front of your board and auditors, and answers the security questionnaires that hold up your sales cycle.",
+  "definition": {
+    "question": "What is a vCISO?",
+    "answer": "A vCISO, or virtual Chief Information Security Officer, is an experienced security leader who works for your organisation part-time under a contract instead of as a full-time employee. They set security strategy, own the risk register, run governance, report to the board and answer customer security questions. It suits companies that need senior judgement but not a full-time executive."
+  },
   "highlights": [
-    { "value": "Fractional", "label": "Named senior security leader" },
-    { "value": "NIST CSF 2.0", "label": "Framework-anchored roadmap" },
-    { "value": "Full handover", "label": "Documentation you keep" }
+    {
+      "value": "Fractional",
+      "label": "Named senior security leader"
+    },
+    {
+      "value": "NIST CSF 2.0",
+      "label": "Framework-anchored roadmap"
+    },
+    {
+      "value": "Full handover",
+      "label": "Documentation you keep"
+    }
   ],
   "intro": {
     "heading": "Security Leadership, Without the Headcount",
     "paragraphs": [
       "Most growing organisations reach a point where security decisions outrun the people available to make them. Customers send long security questionnaires, an insurer asks to see a risk register, the board wants to know whether the spend is proportionate, and the IT manager is already fully committed to keeping systems running. A full-time chief information security officer is one answer. A fractional one is the other.",
-      "Our vCISO engagement places a senior practitioner inside your organisation for an agreed number of days each month. That person owns the security strategy and roadmap, maintains the risk register, drafts the policy framework and takes it through approval, and represents security to your board, your auditors and your customers. They are accountable for the programme, not merely available for advice.",
-      "We work to your context rather than a template. A regulated NBFC carries different obligations from a SaaS company selling into the European Union, so the roadmap is anchored to the standards that actually apply — ISO/IEC 27001:2022, the SOC 2 Trust Services Criteria, PCI DSS 4.0, the DPDP Act 2023, or the sectoral directions your regulator issues. What stays constant is the discipline: a documented risk position, decisions with owners and dates, and evidence that survives an audit."
+      "Our vCISO engagement places a senior practitioner inside your organisation for an agreed number of days each month. That person owns the security strategy and roadmap, maintains the risk register, drafts the policy framework and takes it through approval, and represents security to your board, your auditors and your customers. They run the programme day to day, while your own leadership stays accountable for it.",
+      "We work to your context rather than a template. A regulated NBFC carries different obligations from a SaaS company selling into the European Union, so the roadmap is anchored to the standards that actually apply — ISO/IEC 27001:2022, the SOC 2 Trust Services Criteria, PCI DSS 4.0.1, the DPDP Act 2023, or the sectoral directions your regulator issues. What stays constant is the discipline: a documented risk position, decisions with owners and dates, and evidence an auditor can check."
     ]
   },
   "capabilities": {
@@ -89,7 +102,7 @@
     },
     {
       "title": "Command During a Crisis",
-      "description": "When something breaks, you have a senior person who has run breach responses before, talking to your board, your regulator, your insurer and your customers while the technical team works."
+      "description": "During an incident, a senior person who already knows your business keeps your board, regulator, insurer and customers informed while the technical team works on the problem."
     },
     {
       "title": "Spend You Can Defend",
@@ -103,30 +116,42 @@
   "whoItsFor": [
     "Growing companies whose enterprise customers now demand a named security owner",
     "Regulated firms in banking, insurance or capital markets facing supervisory scrutiny without in-house security leadership",
-    "SaaS and technology businesses preparing for SOC 2 or ISO/IEC 27001 certification",
-    "Boards and investors who want independent assurance between full-time CISO appointments"
+    "SaaS and technology businesses preparing for a SOC 2 report or ISO/IEC 27001 certification",
+    "Boards and investors who need steady security leadership between full-time CISO appointments"
   ],
   "faqs": [
     {
       "question": "Our head of IT already covers security. Where does a vCISO fit?",
-      "answer": "They do different jobs. Your IT head is accountable for systems working — uptime, delivery, cost, the team. A vCISO is accountable for risk being understood, decided on and evidenced, which sometimes means arguing for work that makes IT's life harder. We define the split in writing at the start: who decides, who is consulted, who signs. In practice the IT head usually gains an ally in budget conversations rather than a competitor."
+      "answer": "They do different jobs. Your IT head is accountable for systems working — uptime, delivery, cost, the team. A vCISO makes sure risk is understood, decided on and evidenced, which sometimes means arguing for work that makes IT's life harder. We define the split in writing at the start: who decides, who is consulted, who signs. In practice the IT head usually gains an ally in budget conversations rather than a competitor."
     },
     {
       "question": "Why would we not simply hire a full-time CISO?",
-      "answer": "Hire one if you can justify the role and find the person. Experienced security leaders are scarce in India, take months to recruit and expect a package that mid-market organisations struggle to sustain. A vCISO gives you that seniority immediately, on a fixed monthly fee, with an experienced team behind the individual. Many clients use us as the bridge: we build the programme, prove what the role needs to cover, then help recruit the permanent hire and hand over to them."
+      "answer": "Hire one if you can justify the role and find the person. Experienced security leaders are scarce in India, take months to recruit and expect a package that mid-market organisations struggle to sustain. A vCISO gives you that seniority for agreed days each month, on a fixed monthly fee, with a team behind the individual. It can also be a bridge: we build the programme, show what the role needs to cover, then help recruit the permanent hire and hand over to them."
     },
     {
       "question": "How many days a month do we actually get, and is that enough?",
-      "answer": "Most engagements run between two and six days a month, set by your size, regulatory load and how much is being built at once. Certification pushes and post-incident periods need more; steady-state governance needs less. We agree the commitment up front and review it quarterly. What matters more than the day count is that the same person holds the mandate throughout, so context is not rebuilt every month."
+      "answer": "Two to six days a month is a sensible range to plan for, set by your size, regulatory load and how much is being built at once. Certification pushes and post-incident periods need more; steady-state governance needs less. We agree the commitment up front and review it quarterly. What matters more than the day count is that the same person holds the mandate throughout, so context is not rebuilt every month."
     },
     {
       "question": "Can a vCISO sign off our compliance or act as our named officer to a regulator?",
-      "answer": "Accountability cannot be outsourced. Indian regulators and most standards expect a named accountable person inside your organisation, and directors retain the duty. Our vCISO prepares the position, drafts the submissions, sits in the meeting and answers technical questions, but the sign-off stays with your officer. We also do not certify anything — we prepare you for the certification audit and support you through it, while the certificate comes from your registrar. Your legal counsel should confirm what your particular regime demands of you."
+      "answer": "Accountability cannot be outsourced. Indian regulators and most standards expect a named accountable person inside your organisation, and directors retain the duty. Our vCISO prepares the position, drafts the submissions, sits in the meeting and answers technical questions, but the sign-off stays with your officer. We also do not certify anything — we prepare you for the certification audit and support you through it, while the certificate comes from an accredited certification body. Your legal counsel should confirm what your particular regime demands of you."
     },
     {
       "question": "If we stop the retainer, how much of this survives?",
       "answer": "Handover is designed in from the first month, not improvised at the end. Policies, the risk register, supplier records, the questionnaire answer library, roadmap status and open decisions with their history all sit in your systems under your ownership. At close we run a formal transfer session with whoever takes over, leave written runbooks for the recurring tasks, and stay available for a defined period. If you are recruiting a permanent CISO, we will help scope the role and sit on interviews."
+    },
+    {
+      "question": "How much does a vCISO cost in India?",
+      "answer": "There is no standard rate. The fee depends on the days you need each month, the seniority of the person, the frameworks you are working towards and whether on-site time is needed. Compare quotes on named-person days and what is delivered, not on the headline monthly figure."
+    },
+    {
+      "question": "What is the difference between a vCISO and a DPO?",
+      "answer": "A vCISO is responsible for protecting information and systems as a whole. A Data Protection Officer is responsible for how personal data is used, for individuals' rights and for dealing with the data protection regulator. The two work closely together, but one person holding both roles can end up checking their own decisions, so many organisations keep them separate."
     }
   ],
-  "related": ["iso-27001", "dpo", "security-audit-compliance"]
+  "related": [
+    "iso-27001",
+    "dpo",
+    "security-audit-compliance"
+  ]
 }

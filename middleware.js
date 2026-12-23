@@ -1,5 +1,6 @@
 /**
- * Vercel Routing Middleware — maps academy.arysec.in onto public/academy/.
+ * Vercel Routing Middleware — maps academy.arysec.in onto public/academy/, and sends
+ * addresses without a trailing slash to the canonical form.
  *
  * vercel.json's `rewrites` are evaluated AFTER static-file resolution, so a rewrite
  * is skipped whenever a matching file already exists at the un-rewritten path. Main
@@ -17,15 +18,31 @@ import { rewrite, next } from '@vercel/functions';
 
 const ACADEMY_HOSTS = new Set(['academy.arysec.in']);
 
+/**
+ * '/about' and '/about/' are the same file, and Vercel answers both with a 200. Search
+ * engines then see two addresses for one page. Send the bare form to the canonical one.
+ * (vercel.json's trailingSlash option would do this too, but it also rewrites /api/*.)
+ */
+function needsTrailingSlash(pathname) {
+  if (pathname.endsWith('/')) return false;
+  if (/^\/(api|_vercel|\.well-known)(\/|$)/.test(pathname)) return false;
+  return !pathname.slice(pathname.lastIndexOf('/')).includes('.');
+}
+
 export const config = {
   matcher: '/:path*',
 };
 
 export default function middleware(request) {
+  const url = new URL(request.url);
+
+  if ((request.method === 'GET' || request.method === 'HEAD') && needsTrailingSlash(url.pathname)) {
+    url.pathname += '/';
+    return Response.redirect(url, 308);
+  }
+
   const host = (request.headers.get('host') || '').split(':')[0].toLowerCase();
   if (!ACADEMY_HOSTS.has(host)) return next();
-
-  const url = new URL(request.url);
 
   // /api/* is routed to the Express function by vercel.json's own rewrite —
   // leave it alone so it isn't prefixed into a path nothing serves.

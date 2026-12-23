@@ -48,6 +48,19 @@ function requireCount(arr, n, label, file, errors) {
   }
 }
 
+/**
+ * The short "What is X?" answer near the top of service and programme pages. Long enough
+ * to stand alone, short enough to be quoted whole.
+ */
+function checkDefinition(data, file, errors) {
+  if (!data.definition) return;
+  requireKeys(data.definition, ['question', 'answer'], file, errors, 'definition');
+  const words = String(data.definition.answer || '').split(/\s+/).length;
+  if (words < 35 || words > 80) {
+    errors.push(`${file}: definition.answer is ${words} words (want 35-80)`);
+  }
+}
+
 /** Validate one service content file. */
 function validateService(data, file, validSlugs) {
   const errors = [];
@@ -56,7 +69,7 @@ function validateService(data, file, validSlugs) {
     data,
     [
       'slug', 'name', 'shortName', 'category', 'metaTitle', 'metaDescription',
-      'cardSummary', 'heroHeadline', 'heroSub', 'highlights', 'intro',
+      'cardSummary', 'heroHeadline', 'heroSub', 'definition', 'highlights', 'intro',
       'capabilities', 'deliverables', 'process', 'benefits', 'whoItsFor', 'faqs', 'related',
     ],
     file,
@@ -83,7 +96,8 @@ function validateService(data, file, validSlugs) {
   requireCount(data.process, 4, 'process', file, errors);
   requireCount(data.benefits, 4, 'benefits', file, errors);
   requireCount(data.whoItsFor, 4, 'whoItsFor', file, errors);
-  requireCount(data.faqs, 5, 'faqs', file, errors);
+  requireCount(data.faqs, 7, 'faqs', file, errors);
+  checkDefinition(data, file, errors);
   requireCount(data.related, 3, 'related', file, errors);
 
   (data.highlights || []).forEach((h, i) =>
@@ -121,7 +135,7 @@ function validateProgramme(data, file, validSlugs) {
     [
       'slug', 'name', 'shortName', 'category', 'format', 'duration', 'level',
       'metaTitle', 'metaDescription', 'cardSummary', 'heroHeadline', 'heroSub',
-      'highlights', 'intro', 'outcomes', 'modules', 'delivery', 'benefits',
+      'definition', 'highlights', 'intro', 'outcomes', 'modules', 'delivery', 'benefits',
       'whoItsFor', 'faqs', 'related',
     ],
     file,
@@ -149,6 +163,7 @@ function validateProgramme(data, file, validSlugs) {
   requireCount(data.benefits, 4, 'benefits', file, errors);
   requireCount(data.whoItsFor, 4, 'whoItsFor', file, errors);
   requireCount(data.faqs, 4, 'faqs', file, errors);
+  checkDefinition(data, file, errors);
   requireCount(data.related, 3, 'related', file, errors);
 
   (data.highlights || []).forEach((h, i) =>

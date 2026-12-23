@@ -9,11 +9,17 @@ document.addEventListener('DOMContentLoaded', function () {
   const stamp = form.querySelector('input[name="formLoadedAt"]');
   if (stamp) stamp.value = String(Date.now());
 
-  const MAX_SIZE = 5 * 1024 * 1024; // 5MB
+  const MAX_SIZE = 4 * 1024 * 1024; // Keep in step with maxUploadBytes in server/config.js
   const ALLOWED_EXTS = ['.pdf', '.doc', '.docx', '.png', '.jpg', '.jpeg'];
 
   // Selected files cache
   const fileCache = {};
+
+  // Set while a registered profile still has files to upload. A retry resumes from
+  // here: registering again would be refused as a duplicate and strand the files.
+  let pendingUpload = null;
+  // The exact file last sent for each field, so a replacement is sent again.
+  const uploadedFiles = {};
 
   // Tab switcher action
   const tabEmployee = document.getElementById('tabEmployee');
@@ -360,7 +366,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       // Validate size
       if (file.size > MAX_SIZE) {
-        if (errorSlot) errorSlot.textContent = 'File is larger than the 5MB limit.';
+        if (errorSlot) errorSlot.textContent = 'File is larger than the 4 MB limit.';
         input.value = '';
         return;
       }
@@ -371,6 +377,13 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // Form Submit Handler
+  // A timeout answers with a web page, not JSON. Say something a person can act on.
+  function readReply(res) {
+    return res.json()
+      .catch(() => ({ ok: false, error: 'The server did not reply properly. Please contact the HR team before trying again' }))
+      .then(data => ({ status: res.status, data }));
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     
@@ -386,6 +399,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const submitBtn = document.getElementById('hrSubmitBtn');
     submitBtn.disabled = true;
+
+    if (pendingUpload) {
+      // Files may have been removed, replaced or added since the last attempt.
+      const remaining = Object.keys(fileCache).filter(name => uploadedFiles[name] !== fileCache[name]);
+      uploadFilesSequential(pendingUpload.registration, remaining, 0);
+      return;
+    }
+
     submitBtn.textContent = 'Submitting...';
     
     const statusEl = form.querySelector('[data-form-status]');
@@ -430,7 +451,7 @@ document.addEventListener('DOMContentLoaded', function () {
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(metaPayload)
     })
-    .then(res => res.json().then(data => ({ status: res.status, data })))
+    .then(readReply)
     .then(res => {
       try {
         if (res.status !== 200 || !res.data.ok) {
@@ -462,12 +483,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const regData = res.data;
         if (regData.duplicate) {
-          showDuplicateScreen(regData.recordId);
+          showDuplicateScreen();
           return;
+        }
+        // Without a record there is nothing to attach documents to.
+        if (!regData.recordId) {
+          throw new Error('Your details were not saved. Please click Submit again, or contact the HR team.');
         }
 
         const fileFields = Object.keys(fileCache);
-        uploadFilesSequential(regData.recordId, regData.folderId, fileFields, 0);
+        uploadFilesSequential(regData, fileFields, 0);
       } catch (innerErr) {
         console.error("Registration error:", innerErr);
         if (statusEl) {
@@ -502,7 +527,7 @@ document.addEventListener('DOMContentLoaded', function () {
   };
 
   // Upload files sequentially to avoid concurrent Drive locks, using a clean status UI
-  function uploadFilesSequential(recordId, folderId, fields, index) {
+  function uploadFilesSequential(registration, fields, index) {
     const statusEl = form.querySelector('[data-form-status]');
     const submitBtn = document.getElementById('hrSubmitBtn');
     
@@ -513,16 +538,20 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (index >= fields.length) {
-      showSuccessScreen(recordId);
+      pendingUpload = null;
+      showSuccessScreen(registration.recordId);
       return;
     }
+
+    pendingUpload = { registration, fields, index };
 
     const fieldName = fields[index];
     const file = fileCache[fieldName];
     const subfolder = FOLDER_MAPPING[fieldName];
 
     const uData = new FormData();
-    uData.append('folderId', folderId);
+    uData.append('folderId', registration.folderId);
+    uData.append('uploadToken', registration.uploadToken);
     uData.append('subfolderName', subfolder);
     uData.append('file', file);
 
@@ -530,13 +559,14 @@ document.addEventListener('DOMContentLoaded', function () {
       method: 'POST',
       body: uData
     })
-    .then(res => res.json().then(data => ({ status: res.status, data })))
+    .then(readReply)
     .then(res => {
       if (res.status !== 200 || !res.data.ok) {
         throw new Error(res.data.error || 'Failed uploading ' + file.name);
       }
+      uploadedFiles[fieldName] = file;
       // Proceed to next upload
-      uploadFilesSequential(recordId, folderId, fields, index + 1);
+      uploadFilesSequential(registration, fields, index + 1);
     })
     .catch(err => {
       submitBtn.disabled = false;
@@ -570,7 +600,7 @@ document.addEventListener('DOMContentLoaded', function () {
             recordId +
           '</div>' +
           '<p class="hr-feedback-muted">' +
-            'Our HR team has been notified. You can safely close this tab.' +
+            'Your details have been saved in our HR records. You can safely close this tab.' +
           '</p>' +
         '</div>';
     } catch (err) {
@@ -579,9 +609,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // Display duplicate alert screen
-  function showDuplicateScreen(recordId) {
+  function showDuplicateScreen() {
     try {
-      alert("A profile with this email address is already registered under Record ID: " + recordId);
       if (!container) {
         throw new Error('onboardingContainer element not found in DOM.');
       }
@@ -590,18 +619,12 @@ document.addEventListener('DOMContentLoaded', function () {
           '<div class="hr-duplicate-icon-wrap">' +
             '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>' +
           '</div>' +
-          '<h2 class="hr-feedback-title">Duplicate Profile Found</h2>' +
+          '<h2 class="hr-feedback-title">We Could Not Complete This Form</h2>' +
           '<div class="hr-duplicate-box">' +
-            'A profile with this email address is already registered.' +
+            'Your details were not saved again.' +
           '</div>' +
           '<p class="hr-feedback-text">' +
-            'An onboarding record already exists with Record ID:' +
-          '</p>' +
-          '<div class="hr-duplicate-record-id">' +
-            recordId +
-          '</div>' +
-          '<p class="hr-feedback-muted">' +
-            'Please contact the HR team if you need to update your submitted documents.' +
+            'Please contact the HR team. They can check your record or update your documents.' +
           '</p>' +
         '</div>';
     } catch (err) {

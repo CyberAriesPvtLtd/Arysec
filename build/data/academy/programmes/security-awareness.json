@@ -11,6 +11,10 @@
   "cardSummary": "Behaviour-first awareness training for every employee, with role-specific tracks for finance, HR and support teams.",
   "heroHeadline": "Training That Changes What People Do at 4pm on a Friday",
   "heroSub": "Most awareness training is watched, passed and forgotten. Ours is built around the attacks your staff actually receive, uses your own systems and vocabulary in the examples, and is measured against reporting behaviour rather than quiz scores.",
+  "definition": {
+    "question": "What is security awareness training for employees?",
+    "answer": "It is training that teaches everyone in an organisation to spot and report common attacks, such as fake emails, invoice fraud and unexpected login prompts. At Arysec Academy it starts with a 90-minute session and continues with 30-minute refreshers each quarter, delivered live online or on-site, with self-paced modules in between."
+  },
   "highlights": [
     {
       "value": "90 min",
@@ -100,7 +104,7 @@
     },
     {
       "title": "Faster Incident Detection",
-      "description": "Most breaches are noticed first by an employee. Cutting the time between a suspicious message arriving and someone raising it is the cheapest detection improvement available."
+      "description": "Staff often see the first sign of an attack. Cutting the time between a suspicious message arriving and someone reporting it is a low-cost way to spot attacks sooner."
     },
     {
       "title": "Evidence for Auditors and Insurers",
@@ -128,11 +132,11 @@
     },
     {
       "question": "Can you run it in languages other than English?",
-      "answer": "Live sessions are delivered in English and Hindi, and we have run Marathi sessions for operations and facilities teams. Self-paced material is English with the option to caption. Tell us the mix and we will confirm what we can cover."
+      "answer": "Live sessions are available in English and Hindi. Ask us about other languages, including Marathi. Self-paced material is English with the option to caption. Tell us the mix and we will confirm what we can cover."
     },
     {
       "question": "How long before we see a difference?",
-      "answer": "Reporting rates move first, usually within a quarter, because the barrier to reporting drops immediately. Click rates on simulations typically fall over two to three cycles. Anyone promising a single-session transformation is selling attendance, not behaviour."
+      "answer": "Reporting rates usually move first, because staff now know how to report. Click rates take longer. We compare each quarter with your starting point, so you can see what changed. We do not promise a figure or a date."
     }
   ],
   "related": [

@@ -19,6 +19,35 @@ function int(value, fallback) {
 const env = process.env.NODE_ENV || 'production';
 const isProd = env === 'production';
 
+/** True inside a Vercel Function. The platform sets VERCEL itself. */
+const onVercel = Boolean(process.env.VERCEL);
+
+/**
+ * Origins that may post to the API when ALLOWED_ORIGINS is not set. On Vercel the
+ * public hosts are known, so the check is on by default there rather than inert.
+ * The VERCEL_* values are this deployment's own hostnames, which keeps forms
+ * working on preview deployments.
+ */
+function defaultOrigins() {
+  if (!onVercel) return [];
+  return ['https://www.arysec.in', 'https://arysec.in', 'https://academy.arysec.in'].concat(
+    [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL]
+      .filter(Boolean)
+      .map((host) => `https://${host}`)
+  );
+}
+
+function originList(value) {
+  const listed = (value || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return listed.length ? listed : defaultOrigins();
+}
+
+const smtpPort = int(process.env.SMTP_PORT, 587);
+const smtpUser = process.env.SMTP_USER || '';
+
 const config = {
   env,
   isProd,
@@ -29,18 +58,19 @@ const config = {
    * Number of reverse proxies in front of the app. Rate limiting reads the client IP
    * from X-Forwarded-For, so this MUST match the real deployment: too high and a
    * client can spoof its own IP to evade limits.
+   *
+   * Vercel puts exactly one proxy in front of a function and overwrites any
+   * X-Forwarded-For the client sent, so 1 is correct there. With 0, every visitor
+   * shares the proxy's address and therefore one rate-limit allowance.
    */
-  trustProxy: int(process.env.TRUST_PROXY, 0),
+  trustProxy: int(process.env.TRUST_PROXY, onVercel ? 1 : 0),
 
   /**
    * Origins allowed to POST to the API. Requests carrying an Origin or Referer header
    * that is not on this list are rejected — a simple, dependency-free CSRF defence for
    * an API that uses no cookies or ambient authority.
    */
-  allowedOrigins: (process.env.ALLOWED_ORIGINS || '')
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean),
+  allowedOrigins: originList(process.env.ALLOWED_ORIGINS),
 
   publicDir: path.join(__dirname, '..', 'public'),
 
@@ -67,23 +97,34 @@ const config = {
     .filter(Boolean),
   academyDir: 'academy',
   /**
-   * Vercel Functions can only write under /tmp, and /tmp is wiped between cold
-   * starts and not shared across concurrent instances — so this keeps the API from
-   * throwing (EROFS) on every submission, but it is not durable storage on Vercel.
-   * Set DB_FILE / UPLOAD_DIR to a real persistent store (a hosted Postgres, Vercel
-   * Blob, S3, etc.) before relying on this for anything beyond "don't crash".
+   * Vercel Functions can only write under /tmp, and /tmp is wiped between cold starts
+   * and not shared between instances. This keeps the API from failing on every
+   * submission, but nothing written there lasts. No other path works on Vercel, so
+   * DB_FILE and UPLOAD_DIR are ignored there and only apply when self-hosting.
    */
-  uploadDir: process.env.UPLOAD_DIR || (process.env.VERCEL ? '/tmp/arysec-uploads' : path.join(__dirname, 'uploads')),
-  dbFile:
-    process.env.DB_FILE || (process.env.VERCEL ? '/tmp/arysec-submissions.db' : path.join(__dirname, 'data', 'submissions.db')),
+  uploadDir: onVercel ? '/tmp/arysec-uploads' : process.env.UPLOAD_DIR || path.join(__dirname, 'uploads'),
+  dbFile: onVercel
+    ? '/tmp/arysec-submissions.db'
+    : process.env.DB_FILE || path.join(__dirname, 'data', 'submissions.db'),
+  /**
+   * True when a stored submission will not outlive this function instance. Email is
+   * then the only copy anyone will ever see, so the API must not tell a visitor their
+   * message was received unless that email was accepted. See confirmReceipt() in
+   * routes/api.js.
+   */
+  storageIsEphemeral: onVercel,
 
   /** Max accepted JSON body. Form payloads are small; anything larger is abuse. */
   jsonLimit: process.env.JSON_LIMIT || '32kb',
-  maxUploadBytes: int(process.env.MAX_UPLOAD_BYTES, 5 * 1024 * 1024),
+  /**
+   * Vercel rejects any request body over 4.5 MB before the function runs, so the
+   * limit has to sit below that. Keep it in step with the limits quoted on the
+   * careers and onboarding forms and checked in build/static/js/.
+   */
+  maxUploadBytes: int(process.env.MAX_UPLOAD_BYTES, 4 * 1024 * 1024),
 
   /** Minimum seconds between page load and submit. Bots post instantly. */
   minFormSeconds: int(process.env.MIN_FORM_SECONDS, 3),
-  maxFormAgeSeconds: int(process.env.MAX_FORM_AGE_SECONDS, 60 * 60 * 6),
 
   rateLimit: {
     windowMs: int(process.env.RATE_WINDOW_MS, 15 * 60 * 1000),
@@ -92,13 +133,15 @@ const config = {
   },
 
   mail: {
-    enabled: bool(process.env.SMTP_HOST, false),
+    enabled: Boolean((process.env.SMTP_HOST || '').trim()),
     host: process.env.SMTP_HOST || '',
-    port: int(process.env.SMTP_PORT, 587),
-    secure: bool(process.env.SMTP_SECURE, false),
-    user: process.env.SMTP_USER || '',
+    port: smtpPort,
+    // Port 465 is encrypted from the first byte; the others start plain and upgrade.
+    secure: smtpPort === 465 || bool(process.env.SMTP_SECURE, false),
+    user: smtpUser,
     pass: process.env.SMTP_PASS || '',
-    from: process.env.MAIL_FROM || 'Arysec Website <no-reply@arysec.in>',
+    // Most providers refuse a sender that is not the mailbox that logged in.
+    from: process.env.MAIL_FROM || `Arysec Website <${smtpUser.includes('@') ? smtpUser : 'no-reply@arysec.in'}>`,
     to: process.env.MAIL_TO || 'info@arysec.in',
     careersTo: process.env.MAIL_CAREERS_TO || 'careers@arysec.in',
     /** Academy enquiries. Falls back to the general mailbox until a
@@ -132,7 +175,9 @@ function validate() {
     }
     if (!config.mail.enabled) {
       problems.push(
-        'SMTP_HOST is not set: submissions will be stored in the database but nobody will be notified by email.'
+        config.storageIsEphemeral
+          ? 'SMTP_HOST is not set and storage is temporary: every form will return an error until email is configured.'
+          : 'SMTP_HOST is not set: submissions will be stored in the database but nobody will be notified by email.'
       );
     }
   }

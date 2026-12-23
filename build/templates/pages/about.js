@@ -3,6 +3,7 @@
 const { esc, each } = require('../../lib/html');
 const { icon } = require('../../lib/icons');
 const C = require('../components');
+const schema = require('../../lib/schema');
 const co = require('../../data/company');
 
 module.exports = function aboutPage(ctx) {
@@ -16,7 +17,7 @@ module.exports = function aboutPage(ctx) {
   const content = `
 ${C.pageHero({
   trail,
-  eyebrow: 'About Us',
+  kicker: `About ${company.name}`,
   title: 'Trusted Partners in a',
   titleAccent: 'Connected World',
   sub: `${company.name} is an IT and information security firm headquartered in ${company.city}, working with organisations across India and international markets to govern risk, meet regulation, and keep technology running.`,
@@ -30,13 +31,12 @@ ${C.pageHero({
             <h2>Built to Make Security Practical</h2>
             <p>
               Too many organisations are told what is wrong with their security and left to work out what to do
-              about it. Arysec was formed to close that gap — pairing rigorous assessment with the engineering
-              and leadership capacity to actually fix what we find.
+              about it. Arysec was formed to close that gap. We assess, and we have the engineers to help fix what we find.
+              When the fixed work needs an audit, someone else should do it.
             </p>
             <p>
-              We operate as an extension of our clients' teams. That means owning outcomes rather than issuing
-              reports: standing up a compliance function, sitting in the board pack, taking the call at 2am when
-              something goes wrong.
+              We work alongside our clients' teams. That can mean setting up a compliance function, presenting to the
+              board, or, for retainer clients, taking the call at 2am when something goes wrong.
             </p>
             <p>
               Today we deliver governance, security, and IT services from ${esc(company.city)} to clients across
@@ -68,7 +68,7 @@ ${C.pageHero({
               <p class="founder-role">${esc(company.founderRole)}</p>
               <h3>${esc(company.founder)}</h3>
               <p>
-                ${esc(company.founder)} founded ${esc(company.name)} to make senior security leadership accessible
+                ${esc(company.founder)} co-founded ${esc(company.name)} to make senior security leadership accessible
                 to the organisations that need it most. She has built her career at the intersection of information
                 security, internal audit, and data protection — leading security programmes, standing up compliance
                 functions from the ground up, and advising executive teams and boards on cyber risk.
@@ -117,10 +117,10 @@ ${C.pageHero({
                 Anshu Tiwari leads technology strategy and engineering architecture for the firm. He oversees the development of robust technology platforms, modern infrastructure systems, and technical delivery standards that support digital transformation initiatives.
               </p>
               <p>
-                His focus includes secure software design, scalable systems engineering, and the seamless integration of modern technologies. Working closely with delivery teams, he ensures technology investments remain reliable, scalable, and closely aligned with organizational objectives.
+                His focus includes secure software design, scalable systems engineering, and the integration of modern technologies. Working closely with delivery teams, he ensures technology investments remain reliable, scalable, and closely aligned with organizational objectives.
               </p>
               <blockquote class="founder-quote">
-                Modern technology architecture should deliver resilient foundations and seamless execution, turning complex engineering into sustainable business capability.
+                Modern technology architecture should deliver resilient foundations and dependable execution, turning complex engineering into sustainable business capability.
               </blockquote>
             </div>
           </div>
@@ -133,7 +133,7 @@ ${C.pageHero({
         ${C.sectionHead({
           eyebrow: 'Our Team',
           title: '50+ Certified Security Professionals',
-          sub: 'Every engagement is staffed by practitioners holding advanced, internationally recognised certifications — not generalists learning on your environment.',
+          sub: 'Our team holds the internationally recognised certifications listed below. We tell you who will work on your project before it starts.',
         })}
         <div class="grid-3">
           ${each(
@@ -215,7 +215,7 @@ ${C.ctaBanner({
     path: '/about/',
     title: 'About Us | Arysec Consultancy LLP',
     description:
-      'Learn about Arysec Consultancy LLP, a leading IT and cybersecurity consulting firm in Mumbai, providing certified security expertise.',
+      'Who runs Arysec Consultancy LLP, how we work and what we do: a Mumbai information security and IT consultancy covering governance, audit, privacy and managed IT.',
     content,
     jsonLd: [
       C.breadcrumbJsonLd(company.domain, trail),
@@ -224,12 +224,7 @@ ${C.ctaBanner({
         '@type': 'AboutPage',
         name: 'About ' + company.name,
         url: company.domain + '/about/',
-        mainEntity: {
-          '@type': 'Organization',
-          name: company.name,
-          alternateName: [company.shortName, 'CyberAries', 'CyberAries Pvt Ltd', 'Cyber Aries'],
-          founder: { '@type': 'Person', name: company.founder, jobTitle: company.founderRole },
-        },
+        mainEntity: schema.orgRef(company, ctx.config.organisation.type),
       },
     ],
   };

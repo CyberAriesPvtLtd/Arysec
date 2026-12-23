@@ -8,6 +8,10 @@
   "cardSummary": "A managed IT function covering tiered service desk, endpoint and patch management, device provisioning, Microsoft 365 and Google Workspace administration, identity lifecycle and service level reporting.",
   "heroHeadline": "Everyday IT, Run to an Agreed Standard",
   "heroSub": "We take operational ownership of your endpoints, identities, cloud tenants and vendors, run them against agreed service levels, and report on what actually happened each month. Security controls are part of the daily routine, not a separate project.",
+  "definition": {
+    "question": "What are managed IT services?",
+    "answer": "Managed IT services means an outside company looks after your day-to-day technology for an agreed monthly fee. It normally covers a help desk for staff, updates and patches, laptops and accounts, Microsoft 365, backups and monitoring. The level of service is written into a contract, so you know how quickly problems will be handled and what is included."
+  },
   "highlights": [
     {
       "value": "Tiered",
@@ -26,7 +30,7 @@
     "heading": "What Managed Means Here",
     "paragraphs": [
       "Working IT is invisible, which is why it is usually under-resourced until it fails. The common pattern in a growing organisation is one or two capable generalists, a folder of passwords, an asset list that stopped being accurate two hires ago, and a patching routine that depends on somebody remembering. Nothing looks wrong from the outside. Then a laptop goes missing with no record of whether it was encrypted, a leaver's mailbox is still forwarding six weeks after the exit interview, a renewal invoice arrives for forty seats when thirty-one people work here, and a firewall turns out to be running firmware three years old because the engineer who owned it moved on. None of these is dramatic on its own. Together they are how most avoidable incidents and most audit findings begin.",
-      "A managed service means we take operational ownership of a defined estate and run it to a written standard. That covers a service desk with tiered first, second and third line support and a priority matrix your staff can predict; managed agents pushing patches to operating systems and third-party software in staged rings; device provisioning through Windows Autopilot, Apple Business Manager or Android zero-touch enrolment, so a new joiner receives a machine already built, encrypted and enrolled in mobile device management; Microsoft 365 and Google Workspace tenant administration; and identity lifecycle work driven from an agreed HR trigger rather than an email to whoever is free. Endpoint baselines follow CIS Benchmarks, and the controls we operate map to CIS Controls v8 and NIST CSF 2.0, so the standard has a public reference point instead of resting on our judgement alone.",
+      "A managed service means we take operational ownership of a defined estate and run it to a written standard. That covers a service desk with tiered first, second and third line support and a priority matrix your staff can predict; managed agents pushing patches to operating systems and third-party software in staged rings; device provisioning through Windows Autopilot, Apple Business Manager or Android zero-touch enrolment, so a new joiner receives a machine already built, encrypted and enrolled in mobile device management; Microsoft 365 and Google Workspace tenant administration; and identity lifecycle work driven from an agreed HR trigger rather than an email to whoever is free. Endpoint baselines follow CIS Benchmarks, and the controls we operate map to CIS Controls v8.1 and NIST CSF 2.0, so the standard has a public reference point instead of resting on our judgement alone.",
       "Two things decide whether an arrangement like this survives years rather than months. The first is that security is not sold back to you later as an upgrade. Patch latency, local administrator rights, multi-factor coverage, backup restore testing and how quickly a leaver loses access are ordinary IT tasks, and they are also the controls an ISO/IEC 27001:2022 or SOC 2 assessor asks about first, so we run them as scheduled work and evidence them every month. The second is commercial. A fixed monthly fee against a scope written into the agreement removes any incentive to bill hours and lets you plan a budget, and what falls outside that scope is stated at the start rather than discovered in an invoice. Monthly service reporting shows performance against the agreed targets, and a quarterly business review turns recurring faults, ageing hardware and your licence position into a plan you can fund."
     ]
   },
@@ -51,7 +55,7 @@
       },
       {
         "title": "Identity and Access Lifecycle",
-        "description": "Joiner, mover and leaver requests run from an agreed HR trigger: group-based entitlements, multi-factor enrolment, separated administrative accounts, same-day revocation on exit, and periodic access reviews you can hand to an auditor."
+        "description": "Joiner, mover and leaver requests run from an agreed HR trigger: group-based entitlements, multi-factor enrolment, separated administrative accounts, removal on exit within agreed times, and periodic access reviews you can hand to an auditor."
       },
       {
         "title": "Assets, Licences and Vendors",
@@ -80,11 +84,11 @@
     },
     {
       "title": "Transition",
-      "description": "Tooling and agents are deployed in waves, credentials reset into your own tenants, and runbooks written. Cutover from the incumbent is staged with a defined date and followed by a hypercare period."
+      "description": "Tooling and agents are deployed in waves, credentials reset into your own tenants, and runbooks written. Cutover from the incumbent is staged with a defined date and followed by a period of closer support."
     },
     {
       "title": "Operate",
-      "description": "Day to day the service desk takes tickets, patch rings run on schedule, monitoring raises problems before users do, and joiner and leaver requests are actioned against the agreed timetable."
+      "description": "Day to day the service desk takes tickets, patch rings run on schedule, monitoring aims to catch problems before users notice them, and joiner and leaver requests are actioned against the agreed timetable."
     },
     {
       "title": "Improve",
@@ -98,7 +102,7 @@
     },
     {
       "title": "Security in the Routine",
-      "description": "Multi-factor coverage, patch latency and same-day leaver revocation get done on a schedule and evidenced monthly, so an assessment finds records waiting instead of gaps to explain."
+      "description": "Multi-factor coverage, patching and removal of leavers' access are done on a schedule and recorded monthly, so the evidence is ready when an assessor asks for it."
     },
     {
       "title": "Knowledge Outside One Head",
@@ -118,11 +122,11 @@
   "faqs": [
     {
       "question": "We have one internal IT manager already. Does this mean replacing them?",
-      "answer": "Usually not. Most engagements are co-managed: we take the repeatable, tooling-heavy work such as patching, monitoring, provisioning, tenant administration and first-line tickets, while your manager keeps what needs business context, including application decisions, supplier relationships, budget and internal projects. We agree a responsibility matrix at the start so nothing falls into the gap between us. Where an organisation has no internal IT at all, we provide the whole function and a named account lead."
+      "answer": "Usually not. The work can be co-managed: we take the repeatable, tooling-heavy work such as patching, monitoring, provisioning, tenant administration and first-line tickets, while your manager keeps what needs business context, including application decisions, supplier relationships, budget and internal projects. We agree a responsibility matrix at the start so nothing falls into the gap between us. Where an organisation has no internal IT at all, we provide the whole function and a named account lead."
     },
     {
-      "question": "Your SLA quotes four hours. Is that response or resolution, and what happens when you miss it?",
-      "answer": "Response is committed; resolution is targeted. A four-hour figure that promises resolution is not credible when the cause is a dead motherboard or an upstream ISP fault, so the agreement separates the two and sets resolution targets per priority. It also defines what qualifies as a priority one, the covered hours, when the clock pauses awaiting your input or a third party, and the remedy if we miss. Performance is reported from raw ticket data each month, not from a summary we assemble by hand."
+      "question": "Do your service levels cover response or resolution, and what happens when you miss them?",
+      "answer": "Response is committed; resolution is targeted. Nobody can honestly promise a fixed repair time when the cause is a dead motherboard or an internet provider's fault, so the agreement separates the two and sets resolution targets per priority. It also defines what qualifies as a priority one, the covered hours, when the clock pauses awaiting your input or a third party, and the remedy if we miss. Performance is reported from raw ticket data each month, not from a summary we assemble by hand."
     },
     {
       "question": "How is this charged, and what falls outside the monthly fee?",
@@ -130,11 +134,19 @@
     },
     {
       "question": "Our incumbent provider holds the documentation and the administrator credentials. How disruptive is switching?",
-      "answer": "Plan for weeks, not a weekend. We begin with a discovery audit and rebuild the picture independently, covering tenants, devices, network kit, backups, licences and contracts, so the transition does not depend on a handover that may never arrive. Administrative credentials are reset into tenants you own and stored in a vault you control. Agent rollout and cutover run in waves, followed by hypercare. The same terms apply in reverse: if you leave us, the documentation and the keys are yours."
+      "answer": "Plan for weeks, not a weekend. We begin with a discovery audit and rebuild the picture independently, covering tenants, devices, network kit, backups, licences and contracts, so the transition does not depend on a handover that may never arrive. Administrative credentials are reset into tenants you own and stored in a vault you control. Agent rollout and cutover run in waves, followed by a period of closer support. The same terms apply in reverse: if you leave us, the documentation and the keys are yours."
     },
     {
       "question": "You sell security audits. Is it a conflict for you to run our IT and then assess it?",
-      "answer": "It is a fair challenge, and we keep the two apart. The team operating your estate is not the team that gives an independent opinion on it, and where you need assurance for a certification body, a customer or your board, we will say plainly that an assessor outside the delivery relationship carries more weight. What managed IT contributes is evidence: patch records, access reviews, joiner and leaver logs, backup restore tests and configuration baselines that any auditor can examine."
+      "answer": "Yes, it would be, so we do not offer independent assurance on IT that we run. If a certification body, a customer or your board needs that estate audited, use a separate firm and we will supply the records. What managed IT gives you is evidence: patch records, access reviews, joiner and leaver logs, backup restore tests and configuration baselines that any auditor can examine."
+    },
+    {
+      "question": "What is the difference between managed IT and break-fix support?",
+      "answer": "With break-fix support you call someone when something fails and pay for the visit. With managed IT you pay a regular fee and the provider works to stop things failing in the first place through patching, monitoring and maintenance. Managed IT makes costs predictable and gives the provider a reason to prevent problems instead of billing for them."
+    },
+    {
+      "question": "When should a company outsource IT support?",
+      "answer": "Common signs are that one person holds all the knowledge, patches and backups are not checked, new joiners wait days for a working laptop, or senior people spend time fixing IT problems. Outsourcing does not have to mean replacing your team. Many companies keep one internal IT lead and hand over the help desk and routine maintenance."
     }
   ],
   "related": [

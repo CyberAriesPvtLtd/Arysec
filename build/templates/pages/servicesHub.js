@@ -26,9 +26,9 @@ module.exports = function servicesHubPage(ctx) {
   const content = `
 ${C.pageHero({
   trail,
-  eyebrow: 'Services',
-  title: 'Comprehensive IT &',
-  titleAccent: 'Security Services',
+  kicker: 'Arysec Services',
+  title: 'IT &',
+  titleAccent: 'Cybersecurity Services',
   sub: `Fifteen services across governance, audit, security operations, and everyday IT — delivered by certified practitioners from our ${company.city} headquarters to clients across India and worldwide.`,
   actions: C.btn('/contact/', 'Request a Consultation', 'btn-primary') + C.btn('/solutions/', 'See Packaged Solutions', 'btn-outline'),
 })}

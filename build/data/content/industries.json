@@ -2,7 +2,7 @@
   "metaTitle": "Industries We Serve: Sector-Specific Security",
   "metaDescription": "Arysec brings sector context to security and compliance for banking, insurance, healthcare, SaaS, manufacturing, retail, logistics and professional services.",
   "heroHeadline": "Security Built Around Your Sector",
-  "heroSub": "Threats, regulators and operating constraints differ by industry. We bring the sector context to the engagement rather than learning it on your time, and we recommend you confirm your own regulatory position with counsel.",
+  "heroSub": "Threats, regulators and operating constraints differ by industry. We bring knowledge of your sector to the work. Some regulators and exchanges, such as SEBI and NSE for stock brokers, require certain tests and audits to be done by a CERT-In empanelled auditor. That is a separate appointment, and we will tell you when you need one. Please confirm your own position with your lawyer.",
   "industries": [
     {
       "slug": "banking-financial-services",
@@ -21,7 +21,7 @@
         },
         {
           "title": "Payment Stack Testing",
-          "description": "Application, API and network testing across net banking, UPI and card flows, run against OWASP ASVS and PCI DSS 4.0 requirements, with retesting included after your fixes land."
+          "description": "Application, API and network testing across net banking, UPI and card flows, with a retest after your fixes. This helps you find and fix problems before a formal audit. It does not replace a test your regulator wants from a CERT-In empanelled auditor."
         },
         {
           "title": "Fraud Detection Engineering",
@@ -34,8 +34,8 @@
       ],
       "regulations": [
         "RBI IT governance and cyber resilience directions",
-        "SEBI Cyber Security and Cyber Resilience Framework",
-        "PCI DSS 4.0",
+        "SEBI Cybersecurity and Cyber Resilience Framework (CSCRF)",
+        "PCI DSS 4.0.1",
         "DPDP Act 2023",
         "ISO/IEC 27001:2022"
       ]
@@ -69,7 +69,7 @@
         }
       ],
       "regulations": [
-        "IRDAI Information and Cyber Security Guidelines",
+        "IRDAI Information and Cybersecurity Guidelines, 2026",
         "DPDP Act 2023",
         "ISO/IEC 27001:2022",
         "SOC 2"
@@ -144,7 +144,7 @@
         "ISO/IEC 27001:2022",
         "DPDP Act 2023",
         "EU GDPR",
-        "PCI DSS 4.0"
+        "PCI DSS 4.0.1"
       ]
     },
     {
@@ -194,7 +194,7 @@
       ],
       "howWeHelp": [
         {
-          "title": "PCI DSS 4.0 Readiness",
+          "title": "PCI DSS 4.0.1 Readiness",
           "description": "Scoping, gap assessment and control work across the cardholder data environment, including the client-side script controls that catch many merchants out, ahead of your assessor's visit."
         },
         {
@@ -211,7 +211,7 @@
         }
       ],
       "regulations": [
-        "PCI DSS 4.0",
+        "PCI DSS 4.0.1",
         "DPDP Act 2023",
         "ISO/IEC 27001:2022",
         "EU GDPR"

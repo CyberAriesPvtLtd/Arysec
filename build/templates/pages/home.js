@@ -3,6 +3,7 @@
 const { esc, each } = require('../../lib/html');
 const { icon } = require('../../lib/icons');
 const C = require('../components');
+const schema = require('../../lib/schema');
 const co = require('../../data/company');
 
 module.exports = function homePage(ctx) {
@@ -20,13 +21,12 @@ module.exports = function homePage(ctx) {
         <div class="orb orb-2"></div>
       </div>
       <div class="container hero-content">
-        <p class="hero-eyebrow reveal">Mumbai HQ &middot; Serving India &amp; Global Clients</p>
-        <h1 class="reveal delay-1">Secure Technology.<br><span class="text-gradient">Confident Business.</span></h1>
-        <p class="hero-sub reveal delay-2">
+        <h1>${C.kicker('Cybersecurity & IT Consultancy in Mumbai')}Secure Technology.<br><span class="text-gradient">Confident Business.</span></h1>
+        <p class="hero-sub">
           ${esc(company.name)} is an IT and information security firm built around a team of ${esc(company.teamSize)}
           certified professionals. From virtual CISO leadership and data protection officer services to penetration
-          testing, managed IT, and internal audit, we help organisations govern risk, meet regulation, and operate
-          without interruption.
+          testing, managed IT, and internal audit, we help organisations manage risk, prepare for
+          regulation and keep their systems running well.
         </p>
         <div class="hero-actions reveal delay-3">
           ${C.btn('/services/', 'Explore Our Services', 'btn-primary')}
@@ -36,7 +36,7 @@ module.exports = function homePage(ctx) {
           ${each(
             co.stats,
             (s) => `<div class="stat">
-            <span class="stat-number" data-count="${s.count}">0</span><span class="stat-suffix">${esc(s.suffix)}</span>
+            <span class="stat-number" data-count="${s.count}">${s.count}</span><span class="stat-suffix">${esc(s.suffix)}</span>
             <span class="stat-label">${esc(s.label)}</span>
           </div>`
           )}
@@ -104,8 +104,8 @@ module.exports = function homePage(ctx) {
             </p>
             <p>
               We work from our Mumbai headquarters with clients across India and international markets,
-              combining recognised frameworks with hands-on engineering to deliver outcomes that stand up to
-              scrutiny — from the boardroom to the audit floor.
+              combining recognised frameworks with hands-on engineering, so your board and your auditors
+              can see what was done and why.
             </p>
             <a href="/about/" class="text-link">More about our team <span aria-hidden="true">&rarr;</span></a>
           </div>
@@ -127,7 +127,7 @@ module.exports = function homePage(ctx) {
       <div class="container">
         ${C.sectionHead({
           eyebrow: 'What Sets Us Apart',
-          title: 'Why Clients Stay With Us',
+          title: 'What You Can Expect From Us',
         })}
         <div class="grid-4">
           ${each(
@@ -147,7 +147,7 @@ module.exports = function homePage(ctx) {
         ${C.sectionHead({
           eyebrow: 'Industries',
           title: 'Sector Experience That Shortens the Learning Curve',
-          sub: 'We already know the threats, regulators, and operational constraints of the sectors we serve.',
+          sub: 'The sectors we focus on, and the threats and rules that matter in each one.',
         })}
         <div class="industry-grid">
           ${each(
@@ -174,7 +174,7 @@ module.exports = function homePage(ctx) {
       <div class="container">
         ${C.sectionHead({
           eyebrow: 'Case Studies',
-          title: 'Work We Have Delivered',
+          title: 'How Typical Engagements Run',
           sub: ctx.content['case-studies'].disclaimer,
         })}
         <div class="grid-3">
@@ -232,23 +232,10 @@ ${C.ctaBanner({
 
   return {
     path: '/',
-    title: `Arysec Consultancy LLP | IT & Cybersecurity Services, Mumbai`,
+    title: 'Arysec Consultancy LLP | IT & Cybersecurity Services, Mumbai',
     description:
-      'Arysec Consultancy LLP is a premier IT & cybersecurity consultancy in Mumbai. We provide expert vCISO, DPO as a Service, VAPT, and ISO 27001 compliance services.',
+      'Arysec Consultancy LLP is a cybersecurity and IT consultancy in Mumbai: virtual CISO, DPO as a Service, internal audit, ISO 27001, DPDP readiness and managed IT.',
     content,
-    jsonLd: [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: company.name,
-        alternateName: [company.shortName, 'CyberAries', 'CyberAries Pvt Ltd', 'Cyber Aries'],
-        url: company.domain + '/',
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: company.domain + '/services/?q={search_term_string}',
-          'query-input': 'required name=search_term_string',
-        },
-      },
-    ],
+    jsonLd: [schema.website(ctx.config)],
   };
 };

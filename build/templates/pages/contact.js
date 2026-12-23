@@ -3,6 +3,7 @@
 const { esc, each } = require('../../lib/html');
 const { icon } = require('../../lib/icons');
 const C = require('../components');
+const schema = require('../../lib/schema');
 
 /** Shared markup for the honeypot + timing anti-spam fields every form carries. */
 function antiSpamFields() {
@@ -28,10 +29,10 @@ module.exports = function contactPage(ctx) {
   const content = `
 ${C.pageHero({
   trail,
-  eyebrow: 'Contact',
+  kicker: `Contact ${company.name}`,
   title: "Let's",
   titleAccent: 'Talk',
-  sub: 'Tell us about your environment and what you are trying to achieve. We respond to every enquiry within one business day.',
+  sub: 'Tell us about your environment and what you are trying to achieve. We aim to reply within one business day.',
 })}
 
     <section class="section-sm">
@@ -69,7 +70,7 @@ ${C.pageHero({
           </div>
 
           <form class="contact-form reveal delay-1" id="contactForm" novalidate
-                data-endpoint="/api/contact" data-success="Thank you — your enquiry has been received. Our team will respond within one business day.">
+                method="post" action="/api/contact" data-endpoint="/api/contact" data-success="Thank you. We have received your enquiry and aim to reply within one business day.">
             <h2 class="form-title">Send an Enquiry</h2>
             <div class="form-row">
               <div class="form-field">
@@ -133,9 +134,9 @@ ${C.ctaBanner({
 
   return {
     path: '/contact/',
-    title: 'Contact Us',
+    title: 'Contact Arysec Consultancy LLP, Mumbai',
     description:
-      'Contact Arysec Consultancy LLP — call +91 90048 57727, email info@arysec.in, or send an enquiry. Headquartered in Mumbai, serving clients across India and globally.',
+      'Contact Arysec Consultancy LLP — call +91 90048 57727, email info@arysec.in or send an enquiry. Office in Powai, Mumbai, working with clients across India and abroad.',
     content,
     jsonLd: [
       C.breadcrumbJsonLd(company.domain, trail),
@@ -143,20 +144,7 @@ ${C.ctaBanner({
         '@context': 'https://schema.org',
         '@type': 'ContactPage',
         url: company.domain + '/contact/',
-        mainEntity: {
-          '@type': 'Organization',
-          name: company.name,
-          contactPoint: [
-            {
-              '@type': 'ContactPoint',
-              telephone: company.phoneDisplay,
-              email: company.email,
-              contactType: 'sales',
-              areaServed: 'IN',
-              availableLanguage: ['en', 'hi', 'mr'],
-            },
-          ],
-        },
+        mainEntity: schema.orgRef(company, ctx.config.organisation.type),
       },
     ],
   };

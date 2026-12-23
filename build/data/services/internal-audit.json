@@ -5,19 +5,32 @@
   "category": "Governance & Advisory",
   "metaTitle": "Internal Audit & Assurance: Outsourced or Co-Sourced",
   "metaDescription": "Arysec runs internal audit outsourced or co-sourced: a risk-based annual plan, ITGC and process control testing, findings tracked to verified closure.",
-  "cardSummary": "Independent testing of the controls your management says are working, planned against risk, reported to your audit committee, and followed up until findings genuinely close.",
+  "cardSummary": "Testing of the controls your management relies on, by people who did not build them. Planned against risk, reported to your audit committee and followed up to closure.",
   "heroHeadline": "Assurance Your Audit Committee Can Rely On",
   "heroSub": "We run or supplement your internal audit function: a risk-based plan agreed with your audit committee, controls tested against evidence rather than assertions, and every finding tracked to a documented closure.",
+  "definition": {
+    "question": "What is an outsourced internal audit?",
+    "answer": "An outsourced internal audit is when an outside firm runs some or all of your internal audit work. The auditors plan reviews around your biggest risks, test whether controls work in practice, report what they find to management and the audit committee, and check that problems are fixed. In a co-sourced arrangement, the same firm works alongside your own audit team."
+  },
   "highlights": [
-    { "value": "Risk-Based", "label": "Annual audit plan" },
-    { "value": "ITGC", "label": "Access, change and operations" },
-    { "value": "Tracked to closure", "label": "Findings closed on evidence" }
+    {
+      "value": "Risk-Based",
+      "label": "Annual audit plan"
+    },
+    {
+      "value": "ITGC",
+      "label": "Access, change and operations"
+    },
+    {
+      "value": "Tracked to closure",
+      "label": "Findings closed on evidence"
+    }
   ],
   "intro": {
     "heading": "What Internal Audit Actually Owes You",
     "paragraphs": [
       "Internal audit sits in a different place from the two things it is most often confused with. The statutory audit is bounded by company law and speaks to shareholders. A penetration test asks whether a particular system can be broken into on a particular day. Internal audit answers a broader question for your board: are the controls management says exist actually designed correctly and operating over a period, across finance, operations, technology and compliance.",
-      "We provide that function on an outsourced basis, where we are your internal audit team, or co-sourced, where we work alongside your in-house auditors and bring the technology and analytics skills that are hardest to recruit. Either way the work is planned against risk rather than habit. The annual plan is built from your risk register, your regulatory obligations, prior findings and the places where the organisation has recently changed — a new ERP, an acquisition, a move to cloud hosting, a large outsourcing arrangement.",
+      "We provide that function on an outsourced basis, where we are your internal audit team, or co-sourced, where we work alongside your in-house auditors and bring the technology and analytics skills that are hardest to recruit. Either way, we do not audit controls that Arysec designed, set up or ran. If your plan includes any, we tell your audit committee so another firm can cover them. The plan follows risk rather than habit. The annual plan is built from your risk register, your regulatory obligations, prior findings and the places where the organisation has recently changed — a new ERP, an acquisition, a move to cloud hosting, a large outsourcing arrangement.",
       "Our methodology follows the Institute of Internal Auditors' Global Internal Audit Standards and tests controls against the COSO Internal Control Integrated Framework, with COBIT 2019 and ISO/IEC 27001:2022 Annex A applied where the subject matter is technology. Evidence discipline separates a useful audit from a comfortable one. Inquiry alone proves nothing, so we inspect, reperform and sample, we test the completeness of the populations we sample from, and every conclusion in the report traces back to a working paper a reviewer can follow."
     ]
   },
@@ -52,7 +65,7 @@
   },
   "deliverables": {
     "heading": "Reports, Papers and Registers",
-    "intro": "Every review produces a documented trail your audit committee, your statutory auditor and your regulator can follow without asking us to explain it.",
+    "intro": "Every review produces a clear documented trail for your audit committee, your statutory auditor and your regulator.",
     "items": [
       "Internal audit charter and approved annual audit plan",
       "Risk and control matrix for each process in scope",
@@ -85,11 +98,11 @@
   "benefits": [
     {
       "title": "A Smoother External Audit",
-      "description": "Statutory auditors can consider internal audit work when it meets the standards for objectivity and evidence quality. Well-documented testing reduces duplicated requests on your finance and IT teams."
+      "description": "Statutory auditors can consider internal audit work when it meets the standards for objectivity and evidence quality. Well-documented testing can reduce duplicated requests on your finance and IT teams."
     },
     {
       "title": "Findings That Actually Close",
-      "description": "Issues stop reappearing in successive reports because each one carries a root cause, an owner and a date, and closure requires evidence that we retest rather than a status update."
+      "description": "Each issue carries a root cause, an owner and a date. We close it only on evidence we have retested, not on a status update."
     },
     {
       "title": "Specialist Skills On Demand",
@@ -103,7 +116,7 @@
   "whoItsFor": [
     "Companies required to appoint an internal auditor under the Companies Act 2013",
     "Listed entities and audit committees needing independent testing beyond the statutory audit scope",
-    "Banks, NBFCs and insurers whose regulators expect a periodic information systems audit",
+    "Banks, NBFCs and insurers that want internal reviews before an audit their regulator requires",
     "In-house audit teams that need co-sourced technology, cloud and data analytics capability"
   ],
   "faqs": [
@@ -121,12 +134,24 @@
     },
     {
       "question": "Can an outsourced provider be genuinely independent of our management?",
-      "answer": "Independence comes from the reporting line, not the payroll. We work to an internal audit charter under which the audit committee approves the plan, receives our reports directly and decides whether we continue, so management cannot narrow a scope or bury a finding. We decline work that would compromise that: if we designed a control or implemented a system for you, we do not audit it in the same period. Where a regulation names who must sign an audit, we tell you at scoping rather than take the work."
+      "answer": "Independence comes from the reporting line and from who did the work. Under our charter, the audit committee approves the plan, gets our reports directly and decides whether we continue. We do not audit controls that Arysec designed, set up or ran. If your plan includes any, we tell the committee in writing and recommend another firm for that part. Where a regulation names who must sign an audit, we tell you at scoping."
     },
     {
       "question": "Our last internal audit produced a long report and nothing changed. Why would this be different?",
       "answer": "Usually because the findings had no owner, no date, and no verification step. We agree management actions in the closing meeting with the person who controls the resource, not with whoever attends. The findings register ages every open item, and the quarterly audit committee pack shows overdue actions by owner, which changes behaviour faster than any report wording. Closure requires evidence we retest. If management accepts a risk instead of fixing it, that is a legitimate answer, but it gets recorded as an acceptance with a name against it."
+    },
+    {
+      "question": "What is the difference between an internal audit and an external audit?",
+      "answer": "An internal audit is done for your own management and audit committee, to find and fix weaknesses. An external audit is done by an independent party so that someone outside, such as a regulator, customer or certification body, can rely on the result. The two should not be done by the same firm on the same scope, because nobody should assess their own work."
+    },
+    {
+      "question": "How often should an IT internal audit be done?",
+      "answer": "Most organisations review high-risk areas every year and cover lower-risk areas over two to three years. ISO/IEC 27001 clause 9.2 requires internal audits at planned intervals, and certified organisations normally cover the full management system across the certificate cycle. If you are regulated, check your regulator's rules too, because some set a fixed frequency."
     }
   ],
-  "related": ["security-audit-compliance", "iso-27001", "vciso"]
+  "related": [
+    "security-audit-compliance",
+    "iso-27001",
+    "vciso"
+  ]
 }

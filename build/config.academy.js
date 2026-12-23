@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Configuration for academy.arysec.in — the training and certification arm.
+ * Configuration for academy.arysec.in, the website of Arysec Academy LLP, a separate company.
  *
  * Same shape as build/config.js. The generator renders both sites through the
  * shared layout, so anything the layout reads must exist in both files.
@@ -27,6 +27,7 @@ const company = {
    * before this goes further; see the comments on each field.
    */
   name: 'Arysec Academy',
+  legalName: 'Arysec Academy LLP',
   shortName: 'Arysec Academy',
   tagline: 'Security training that changes what people actually do.',
   domain: 'https://academy.arysec.in',
@@ -46,11 +47,15 @@ const company = {
   city: main.company.city,
   region: main.company.region,
   country: main.company.country,
+  streetAddress: main.company.streetAddress,
+  postalCode: main.company.postalCode,
   addressLine: main.company.addressLine,
+  /** Academy's own profile pages only. See the note in config.js. */
+  profiles: [],
   /** ASSUMPTION: same founder/director as Arysec Consultancy LLP. Confirm or replace. */
   founder: main.company.founder,
   founderRole: 'Managing Director',
-  supportHours: 'Mon–Fri, 09:00–18:00 IST. Cohort support runs for the length of the programme.',
+  supportHours: 'Mon–Fri, 09:00–18:00 IST',
   established: main.company.established,
   /**
    * arysec.in, linked as an affiliate site from the header and footer — not
@@ -58,12 +63,14 @@ const company = {
    */
   affiliateSite: main.company.domain,
   affiliateName: 'Arysec Consultancy LLP',
+  /** Printed in the footer of every academy page. */
+  companyNote: 'Arysec Academy LLP is a separate company from Arysec Consultancy LLP.',
   /**
    * Academy does not yet have its own Privacy/Terms/Cookie policy, so this
    * points at the affiliate's copy as an interim measure. That document
-   * names Arysec Consultancy LLP as the data controller — inaccurate for
-   * data Academy collects as a separate entity. Needs its own policy, once
-   * its registered name and address are confirmed; do not treat this link
+   * now names Arysec Academy LLP as the company that runs academy.arysec.in,
+   * and the privacy policy says it is responsible for the data sent through
+   * that site. The Academy still needs its own policy; do not treat this link
    * as a long-term fix.
    */
   cookiePolicyHref: main.company.domain + '/cookie-policy/',
@@ -73,13 +80,13 @@ const company = {
 const brand = { sublabel: 'Academy' };
 
 /** Alt text for the shared social card. */
-const ogImageAlt = 'Arysec Academy — Cybersecurity Training & Certification';
+const ogImageAlt = 'Arysec Academy: Cybersecurity Training for Organisations';
 
 /** Organisation-level JSON-LD, emitted on every academy page. */
 const organisation = {
   type: 'EducationalOrganization',
   description:
-    'Cybersecurity training and certification for organisations: security awareness, phishing ' +
+    'Arysec Academy provides cybersecurity training for organisations: security awareness, phishing ' +
     'simulation drills, secure coding, ISO/IEC 27001 and DPDP Act programmes, and incident ' +
     'response exercises, delivered in-person and online across India.',
   knowsAbout: [
@@ -92,6 +99,12 @@ const organisation = {
   ],
 };
 
+/** Facts AI assistants most often get wrong. Published in llms.txt. */
+const llmsNotes = [
+  'Certificates are issued by Arysec Academy LLP. They are not issued under an accredited personnel certification scheme.',
+  'Arysec Consultancy LLP (https://www.arysec.in) is a separate company that provides consulting services.',
+];
+
 /** Programme categories, in display order. Drives the hub and the nav panel. */
 const programmeCategories = [
   {
@@ -102,7 +115,7 @@ const programmeCategories = [
   {
     id: 'certification',
     name: 'Certification Tracks',
-    blurb: 'Structured courses ending in an assessment and a certificate your auditor accepts.',
+    blurb: 'Courses that end in an assessment and our own certificate.',
   },
   {
     id: 'technical',
@@ -180,18 +193,19 @@ const footerColumns = [
     // Arysec Consultancy LLP is a separate company, not our own — labelled
     // per link so this reads as a cross-link to an affiliate, not a section
     // of our own site.
-    heading: 'Affiliate',
+    heading: 'Arysec Consultancy LLP',
     links: [
-      { label: 'Arysec Consultancy — Security Consulting', href: main.company.domain + '/services/' },
-      { label: 'Arysec Consultancy — About', href: main.company.domain + '/about/' },
-      { label: 'Arysec Consultancy — Careers', href: main.company.domain + '/careers/' },
-      { label: 'arysec.in', href: main.company.domain + '/' },
+      { label: 'Consulting Services', href: main.company.domain + '/services/' },
+      { label: 'About the Consultancy', href: main.company.domain + '/about/' },
+      { label: 'Consultancy Careers', href: main.company.domain + '/careers/' },
+      { label: 'www.arysec.in', href: main.company.domain + '/' },
     ],
   },
 ];
 
 /**
- * Legal documents live on the main site: one entity, one set of policies.
+ * Legal documents live on www.arysec.in and are shared by two separate companies.
+ * Each document must name Arysec Academy LLP as the operator of academy.arysec.in.
  * These are absolute so the subdomain footer reaches them.
  */
 const legalLinks = main.legalLinks.map((l) => ({ label: l.label, href: main.company.domain + l.href }));
@@ -200,9 +214,7 @@ const legalLinks = main.legalLinks.map((l) => ({ label: l.label, href: main.comp
 const frameworks = [
   { name: 'ISO/IEC 27001:2022', desc: 'Lead implementer and internal auditor tracks mapped to the current Annex A.' },
   { name: 'DPDP Act, 2023', desc: 'Data fiduciary duties, consent, breach intimation and data principal rights.' },
-  { name: 'NIST CSF 2.0', desc: 'Used as the reference model in leadership briefings and maturity sessions.' },
   { name: 'OWASP Top 10', desc: 'The backbone of the secure coding track, with language-specific labs.' },
-  { name: 'MITRE ATT&CK', desc: 'Drives the SOC and incident response exercises and their scenario design.' },
   { name: 'CIS Benchmarks', desc: 'Hardening baselines used across the cloud security labs.' },
 ];
 
@@ -212,6 +224,7 @@ module.exports = {
   catalogue,
   ogImageAlt,
   organisation,
+  llmsNotes,
   programmeCategories,
   programmes,
   nav,
