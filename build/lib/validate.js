@@ -118,8 +118,8 @@ function validateService(data, file, validSlugs) {
     if (slug === data.slug) errors.push(`${file}: related must not include its own slug`);
   });
 
-  if (data.metaDescription && data.metaDescription.length > 175) {
-    errors.push(`${file}: metaDescription is ${data.metaDescription.length} chars (max 175)`);
+  if (data.metaDescription && data.metaDescription.length > 165) {
+    errors.push(`${file}: metaDescription is ${data.metaDescription.length} chars (max 165)`);
   }
 
   checkText(data, file, errors);
@@ -184,8 +184,8 @@ function validateProgramme(data, file, validSlugs) {
     if (slug === data.slug) errors.push(`${file}: related must not include its own slug`);
   });
 
-  if (data.metaDescription && data.metaDescription.length > 175) {
-    errors.push(`${file}: metaDescription is ${data.metaDescription.length} chars (max 175)`);
+  if (data.metaDescription && data.metaDescription.length > 165) {
+    errors.push(`${file}: metaDescription is ${data.metaDescription.length} chars (max 165)`);
   }
 
   checkText(data, file, errors);
@@ -233,8 +233,8 @@ function validateAcademyPage(data, file, extraKeys) {
     errors.push(`${file}: "faqs" must have at least 4 entries`);
   }
   (data.faqs || []).forEach((f, i) => requireKeys(f, ['question', 'answer'], file, errors, `faqs[${i}]`));
-  if (data.metaDescription && data.metaDescription.length > 175) {
-    errors.push(`${file}: metaDescription is ${data.metaDescription.length} chars (max 175)`);
+  if (data.metaDescription && data.metaDescription.length > 165) {
+    errors.push(`${file}: metaDescription is ${data.metaDescription.length} chars (max 165)`);
   }
   checkText(data, file, errors);
   return errors;
@@ -259,8 +259,8 @@ function validateDocument(data, file, extraKeys) {
     });
   }
 
-  if (data.metaDescription && data.metaDescription.length > 175) {
-    errors.push(`${file}: metaDescription is ${data.metaDescription.length} chars (max 175)`);
+  if (data.metaDescription && data.metaDescription.length > 165) {
+    errors.push(`${file}: metaDescription is ${data.metaDescription.length} chars (max 165)`);
   }
 
   checkText(data, file, errors);

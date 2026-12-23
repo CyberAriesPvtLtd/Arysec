@@ -21,7 +21,7 @@ module.exports = function academyContactPage(ctx) {
   const content = `
 ${C.pageHero({
   trail,
-  eyebrow: 'Contact',
+  kicker: 'Contact Arysec Academy',
   title: 'Scope a',
   titleAccent: 'Programme',
   sub: 'Tell us who needs training, roughly how many people, and what prompted the question. We aim to reply within one business day.',
@@ -135,8 +135,8 @@ ${C.ctaBanner({
     path: '/contact/',
     title: 'Contact the Academy',
     description:
-      'Enquire about corporate cybersecurity training from Arysec Academy. Tell us the audience, the numbers and ' +
-      'the timescale, and we will scope a cohort or an annual programme.',
+      'Ask Arysec Academy about cybersecurity training for your organisation. Tell us who it is for, ' +
+      'how many people and when, and we will suggest a plan.',
     content,
     jsonLd: [
       C.breadcrumbJsonLd(company.domain, trail),

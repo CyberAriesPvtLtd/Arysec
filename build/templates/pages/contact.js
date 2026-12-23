@@ -136,7 +136,7 @@ ${C.ctaBanner({
     path: '/contact/',
     title: 'Contact Arysec Consultancy LLP, Mumbai',
     description:
-      'Contact Arysec Consultancy LLP — call +91 90048 57727, email info@arysec.in or send an enquiry. Office in Powai, Mumbai, working with clients across India and abroad.',
+      'Contact Arysec Consultancy LLP: call +91 90048 57727, email info@arysec.in or send an enquiry. Our office is in Powai, Mumbai. We work across India and abroad.',
     content,
     jsonLd: [
       C.breadcrumbJsonLd(company.domain, trail),

@@ -72,8 +72,8 @@ ${C.ctaBanner({
     path: '/programmes/',
     title: 'Cybersecurity Training Programmes',
     description:
-      'Every Arysec Academy programme: security awareness, phishing drills, ISO 27001 implementer ' +
-      'and auditor, DPDP privacy, secure coding, cloud security and incident response.',
+      'Every Arysec Academy programme: security awareness, phishing drills, ISO 27001, DPDP privacy, ' +
+      'secure coding, cloud security, incident response and board briefings.',
     content,
     jsonLd: [
       C.breadcrumbJsonLd(company.domain, trail),

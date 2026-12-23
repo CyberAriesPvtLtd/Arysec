@@ -18,9 +18,9 @@ module.exports = function aboutPage(ctx) {
 ${C.pageHero({
   trail,
   kicker: `About ${company.name}`,
-  title: 'Trusted Partners in a',
-  titleAccent: 'Connected World',
-  sub: `${company.name} is an IT and information security firm headquartered in ${company.city}, working with organisations across India and international markets to govern risk, meet regulation, and keep technology running.`,
+  title: 'Practical Security and IT,',
+  titleAccent: 'From Mumbai',
+  sub: `${company.name} is an IT and information security firm in ${company.city}. We help organisations in India and abroad manage risk, meet regulations and keep their technology running.`,
 })}
 
     <section class="section">

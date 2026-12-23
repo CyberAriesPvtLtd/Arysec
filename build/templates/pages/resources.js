@@ -19,10 +19,10 @@ module.exports = function resourcesPage(ctx) {
   const content = `
 ${C.pageHero({
   trail,
-  eyebrow: 'Resources',
-  title: 'Insights &',
-  titleAccent: 'Knowledge',
-  sub: 'Practical guidance from our consultants and auditors to help you make informed technology, security, and compliance decisions.',
+  kicker: 'Resources',
+  title: 'Guides, Checklists',
+  titleAccent: '& FAQs',
+  sub: 'Practical guides and checklists from our consultants, and answers to the questions we are asked most about security, compliance and IT.',
   actions: C.btn('#request', 'Request a Resource', 'btn-primary') + C.btn('/insights/', 'Read Our Articles', 'btn-outline'),
 })}
 
