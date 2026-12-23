@@ -21,6 +21,8 @@ function getTransporter() {
     connectionTimeout: 10000,
     greetingTimeout: 10000,
     socketTimeout: 20000,
+    // Never send the mailbox password over a connection that did not switch to encryption.
+    requireTLS: Boolean(config.mail.user) && !config.mail.secure,
     secure: config.mail.secure,
     auth: config.mail.user ? { user: config.mail.user, pass: config.mail.pass } : undefined,
     // Reject invalid certificates. Never disable this to work around a broken host.

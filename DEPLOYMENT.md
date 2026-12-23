@@ -281,10 +281,13 @@ expressible in `vercel.json`:
 | `MAIL_CAREERS_TO` | The inbox for job applications. Default `careers@arysec.in` |
 | `MAIL_ACADEMY_TO` | The inbox for Academy enquiries. Default: the same as `MAIL_TO` |
 | `IP_HASH_SALT` | Any long random text |
+| `HR_API_SECRET`, `HR_GOOGLE_SCRIPT_URL`, `HR_GOOGLE_SHEET_ID`, `HR_SUBMISSIONS_FOLDER_ID` | Only for the staff onboarding form. Without them it fails after the joiner has filled it in |
 
 `DB_FILE` and `UPLOAD_DIR` do nothing on Vercel. If the staff onboarding form is in use and
-`server/AppsScript.gs` has changed, paste the new version into the Apps Script project and
-deploy it again. Merging does not update it.
+`server/AppsScript.gs` has changed, paste the new version into the Apps Script project. Merging
+does not update that project. Then choose Deploy > Manage deployments, edit the existing
+deployment, set Version to "New version" and deploy. Do not choose "New deployment": it creates
+a different web address, and `HR_GOOGLE_SCRIPT_URL` would still point at the old code.
 
 Until the domain is attached, the rewrite has no host to match and the academy is
 only reachable through the redirect from the main domain.

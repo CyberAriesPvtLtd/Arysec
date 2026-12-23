@@ -403,7 +403,7 @@ function writeLlmsTxt(root, siteConfig, sections) {
 
 function writeSecurityTxt() {
   const domain = config.company.domain;
-  // The first of this month, a year on. RFC 9116 asks for less than a year; a fixed day
+  // The first of this month, a year on. A fixed day
   // keeps the file unchanged between builds in the same month.
   const built = new Date(BUILD_DATE);
   const expires = new Date(Date.UTC(built.getUTCFullYear() + 1, built.getUTCMonth(), 1)).toISOString();
@@ -513,7 +513,7 @@ function build() {
       links: [
         { title: 'About', path: '/about/' },
         { title: 'Industries', path: '/industries/' },
-        { title: 'Case studies (anonymised)', path: '/case-studies/' },
+        { title: 'Case studies (representative examples)', path: '/case-studies/' },
         { title: 'FAQs', path: '/resources/#faq' },
         { title: 'Careers', path: '/careers/' },
         { title: 'Contact', path: '/contact/' },

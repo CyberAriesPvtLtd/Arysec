@@ -22,7 +22,7 @@ const NONE = {
 function run(env, code) {
   const out = execFileSync(process.execPath, ['-e', code], {
     cwd: ROOT,
-    env: { ...process.env, NODE_ENV: 'test', ...NONE, ...env },
+    env: { ...process.env, NODE_ENV: 'test', ...NONE, ...env }, timeout: 15000,
     encoding: 'utf8',
   });
   return JSON.parse(out.trim().split('\n').pop());
@@ -42,6 +42,8 @@ test('port 465 uses a secure connection without a second setting', () => {
   assert.equal(settings({ SMTP_HOST: 'smtp.example.com', SMTP_PORT: '587' }).mail.secure, false);
   assert.equal(settings({ SMTP_HOST: 'smtp.example.com' }).mail.secure, false);
   assert.equal(settings({ SMTP_HOST: 'smtp.example.com', SMTP_SECURE: 'true' }).mail.secure, true);
+  // Left over from a copied example file: port 465 cannot work any other way.
+  assert.equal(settings({ SMTP_HOST: 'smtp.example.com', SMTP_PORT: '465', SMTP_SECURE: 'false' }).mail.secure, true);
 });
 
 test('mail is sent from the mailbox that logs in, unless another sender is set', () => {
@@ -74,7 +76,7 @@ test('a failed or skipped email never writes the visitor’s name to the logs', 
   for (const env of [{}, { SMTP_HOST: '127.0.0.1', SMTP_PORT: '1' }]) {
     const out = execFileSync(process.execPath, ['-e', `process.stderr.write = process.stdout.write.bind(process.stdout); ${send}`], {
       cwd: ROOT,
-      env: { ...process.env, NODE_ENV: 'test', ...NONE, ...env },
+      env: { ...process.env, NODE_ENV: 'test', ...NONE, ...env }, timeout: 15000,
       encoding: 'utf8',
     });
     assert.match(out, /mail\.(skipped|failed)/);
@@ -125,4 +127,31 @@ test('an enquiry reaches a real mail server', async () => {
   assert.match(received, /To: team@example\.com/);
   assert.match(received, /Reply-To: visitor@example\.com/);
   assert.match(received, /Test Person/);
+});
+
+test('a password is never sent over an unencrypted connection', () => {
+  const options = (env) =>
+    run({ SMTP_HOST: 'smtp.example.com', ...env }, "console.log(JSON.stringify(require('./server/lib/mailer').getTransporter().options))");
+  assert.equal(options({ SMTP_USER: 'website@example.com', SMTP_PASS: 'x' }).requireTLS, true);
+  assert.equal(options({}).requireTLS, false);
+});
+
+test('on Vercel a database fault does not stop the email', () => {
+  const status = run(
+    { VERCEL: '1', SMTP_HOST: 'smtp.example.com', LOG_LEVEL: 'silent', MIN_FORM_SECONDS: '0' },
+    `const { config } = require('./server/config');
+     config.dbFile = '/dev/null/submissions.db';
+     const mailer = require('./server/lib/mailer');
+     let mails = 0;
+     mailer.sendNotification = async () => { mails += 1; return true; };
+     const server = require('./server/app').createApp().listen(0, '127.0.0.1', async () => {
+       const base = 'http://127.0.0.1:' + server.address().port;
+       const send = (path, body) => fetch(base + path, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://www.arysec.in' }, body: JSON.stringify(body) });
+       const a = await send('/api/contact', { name: 'Test Person', email: 'test@example.com', message: 'A long enough message.', consent: 'yes' });
+       const b = await send('/api/newsletter', { email: 'test@example.com', consent: 'yes' });
+       console.log(JSON.stringify([a.status, b.status, mails]));
+       process.exit(0);
+     });`
+  );
+  assert.deepEqual(status, [200, 200, 2]);
 });

@@ -133,11 +133,11 @@ const config = {
   },
 
   mail: {
-    enabled: Boolean(process.env.SMTP_HOST),
+    enabled: Boolean((process.env.SMTP_HOST || '').trim()),
     host: process.env.SMTP_HOST || '',
     port: smtpPort,
     // Port 465 is encrypted from the first byte; the others start plain and upgrade.
-    secure: bool(process.env.SMTP_SECURE, smtpPort === 465),
+    secure: smtpPort === 465 || bool(process.env.SMTP_SECURE, false),
     user: smtpUser,
     pass: process.env.SMTP_PASS || '',
     // Most providers refuse a sender that is not the mailbox that logged in.

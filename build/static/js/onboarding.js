@@ -18,6 +18,8 @@ document.addEventListener('DOMContentLoaded', function () {
   // Set while a registered profile still has files to upload. A retry resumes from
   // here: registering again would be refused as a duplicate and strand the files.
   let pendingUpload = null;
+  // The exact file last sent for each field, so a replacement is sent again.
+  const uploadedFiles = {};
 
   // Tab switcher action
   const tabEmployee = document.getElementById('tabEmployee');
@@ -375,6 +377,13 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // Form Submit Handler
+  // A timeout answers with a web page, not JSON. Say something a person can act on.
+  function readReply(res) {
+    return res.json()
+      .catch(() => ({ ok: false, error: 'The server did not reply properly. Please contact the HR team before trying again' }))
+      .then(data => ({ status: res.status, data }));
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     
@@ -393,9 +402,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (pendingUpload) {
       // Files may have been removed, replaced or added since the last attempt.
-      const done = pendingUpload.fields.slice(0, pendingUpload.index);
-      const remaining = Object.keys(fileCache).filter(name => !done.includes(name));
-      uploadFilesSequential(pendingUpload.registration, done.concat(remaining), done.length);
+      const remaining = Object.keys(fileCache).filter(name => uploadedFiles[name] !== fileCache[name]);
+      uploadFilesSequential(pendingUpload.registration, remaining, 0);
       return;
     }
 
@@ -443,7 +451,7 @@ document.addEventListener('DOMContentLoaded', function () {
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(metaPayload)
     })
-    .then(res => res.json().then(data => ({ status: res.status, data })))
+    .then(readReply)
     .then(res => {
       try {
         if (res.status !== 200 || !res.data.ok) {
@@ -551,11 +559,12 @@ document.addEventListener('DOMContentLoaded', function () {
       method: 'POST',
       body: uData
     })
-    .then(res => res.json().then(data => ({ status: res.status, data })))
+    .then(readReply)
     .then(res => {
       if (res.status !== 200 || !res.data.ok) {
         throw new Error(res.data.error || 'Failed uploading ' + file.name);
       }
+      uploadedFiles[fieldName] = file;
       // Proceed to next upload
       uploadFilesSequential(registration, fields, index + 1);
     })
