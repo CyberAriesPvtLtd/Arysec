@@ -40,7 +40,7 @@
       ]
     },
     {
-      "source": "/css/(.*)",
+      "source": "/(css/site\\.c889a59c\\.css|js/site\\.596464e4\\.js|css/onboarding\\.9e021db8\\.css|js/onboarding\\.0102e223\\.js|js/book\\.404afe85\\.js|assets/fonts/anek-latin\\.woff2)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -49,20 +49,11 @@
       ]
     },
     {
-      "source": "/js/(.*)",
+      "source": "/((?!css/site\\.c889a59c\\.css|js/site\\.596464e4\\.js|css/onboarding\\.9e021db8\\.css|js/onboarding\\.0102e223\\.js|js/book\\.404afe85\\.js|assets/fonts/anek-latin\\.woff2)(?:css|js|assets/fonts)/.*)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/assets/fonts/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
+          "value": "no-store, max-age=0"
         }
       ]
     }

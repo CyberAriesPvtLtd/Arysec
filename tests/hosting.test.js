@@ -248,6 +248,25 @@ test('static pages carry the same security policy as the server', () => {
   assert.equal(header('Referrer-Policy'), 'strict-origin-when-cross-origin');
 });
 
+test('only files that exist may be cached for a year', () => {
+  // Vercel adds these headers to a "not found" answer as well. A year-long "not found" for a
+  // stylesheet, picked up by a CDN while a release was going out, left pages without styling.
+  const { headers } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'vercel.json'), 'utf8'));
+  const cacheFor = (address) => headers
+    .filter((rule) => new RegExp(`^${rule.source}$`).test(address))
+    .flatMap((rule) => rule.headers).filter((h) => h.key === 'Cache-Control').map((h) => h.value);
+
+  const root = path.join(__dirname, '..', 'public');
+  const files = ['css', 'js', 'assets/fonts'].flatMap((dir) => fs.readdirSync(path.join(root, dir)).map((f) => `/${dir}/${f}`))
+    .filter((f) => /\.(css|js|woff2)$/.test(f));
+  assert.ok(files.length >= 6);
+  for (const file of files) assert.deepEqual(cacheFor(file), ['public, max-age=31536000, immutable'], file);
+  for (const file of ['/css/site.00000000.css', '/js/site.00000000.js', '/js/book.js', '/assets/fonts/new.woff2', '/css/', '/css/a/b.css']) {
+    assert.deepEqual(cacheFor(file), ['no-store, max-age=0'], file);
+  }
+  assert.deepEqual(cacheFor('/about/'), []);
+});
+
 test('an address that matches nothing gets the 404 page, not the home page', () => {
   // Vercel sees Express in package.json and appends its own "/(.*)" -> "/" rule, which
   // served the home page with a 200 for every mistyped address. These two rewrites must

@@ -320,9 +320,16 @@ the previous stylesheet from their own browser cache for hours after a deploy,
 so a redesign arrived as new markup styled by the old CSS. Do not reintroduce
 fixed names for these files.
 
+Only files that exist may be cached for a year. Vercel applies the headers in `vercel.json` by
+address, to a "not found" answer as well, so `npm run build` writes the exact file names into
+the two caching rules there. Commit `vercel.json` together with `public/`. Everything else under
+`css/`, `js/` and `assets/fonts/` is sent with `no-store`. With a blanket rule, a CDN that asked
+for a new stylesheet seconds too early kept the "not found" for a year.
+
 ```bash
 curl -s https://www.arysec.in/ | grep -o 'href="/css/[^"]*"'    # a hashed name
-curl -sI https://www.arysec.in/css/site.<hash>.css | grep -i cache-control
+curl -sI https://www.arysec.in/css/site.<hash>.css | grep -i cache-control    # immutable
+curl -sI https://www.arysec.in/css/none.css | grep -i cache-control           # no-store
 ```
 
 ---

@@ -50,6 +50,7 @@ const ROOT = path.join(__dirname, '..');
 const DATA = path.join(__dirname, 'data');
 const SRC_STATIC = path.join(__dirname, 'static');
 const OUT = path.join(ROOT, 'public');
+const VERCEL_CONFIG = path.join(ROOT, 'vercel.json');
 
 /**
  * The academy is a separate site on academy.arysec.in. It is emitted inside the
@@ -236,6 +237,27 @@ function fingerprintAssets() {
     assets[entry.key] = { name, href: `/${entry.dir}/${name}`, dir: entry.dir, from: entry.file };
   }
   return assets;
+}
+
+/**
+ * Name, in vercel.json, exactly the files that may be cached for a year.
+ *
+ * vercel.json sets headers by address, whether or not the file exists. A blanket rule for
+ * /css/ therefore puts "keep for a year" on a "not found" answer too. While a release is
+ * going out, one server can already ask for a new file that the next does not have yet, and
+ * a CDN then keeps that "not found", so visitors get a page without its styling.
+ */
+function writeCachingRules(assets) {
+  const fonts = fs.readdirSync(path.join(SRC_STATIC, 'assets', 'fonts')).filter((f) => f.endsWith('.woff2')).sort();
+  const files = [...Object.values(assets).map((a) => `${a.dir}/${a.name}`), ...fonts.map((f) => `assets/fonts/${f}`)]
+    .map((file) => file.replace(/\./g, '\\.')).join('|');
+  const text = fs.readFileSync(VERCEL_CONFIG, 'utf8');
+  const { headers } = JSON.parse(text);
+  const sourceOf = (value) => JSON.stringify(headers.find((rule) => rule.headers.some((h) => h.value === value)).source);
+  const updated = text
+    .replace(sourceOf('public, max-age=31536000, immutable'), () => JSON.stringify(`/(${files})`))
+    .replace(sourceOf('no-store, max-age=0'), () => JSON.stringify(`/((?!${files})(?:css|js|assets/fonts)/.*)`));
+  if (updated !== text) fs.writeFileSync(VERCEL_CONFIG, updated);
 }
 
 /** Rename the copied assets in an output root to their fingerprinted names. */
@@ -436,6 +458,7 @@ function build() {
   // Hashes are needed while rendering, so compute them from the source files
   // before any page is written, then rename the copies in each output root.
   const assets = fingerprintAssets();
+  writeCachingRules(assets);
   ctx.assets = assets;
   academyCtx.assets = assets;
 
