@@ -748,6 +748,8 @@ async function uploadToGoogleDrive(file, folderId, subfolderName) {
   return response.json();
 }
 
+router.use('/booking', require('./booking'));
+
 // ---------------------------------------------------------------------------
 
 router.get('/health', (req, res) => {

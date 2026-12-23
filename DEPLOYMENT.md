@@ -310,7 +310,7 @@ only reachable through the redirect from the main domain.
 
 ## 5b. Asset caching
 
-`css/styles.css`, `js/main.js` and `js/onboarding.js` are content-hashed at build time — the output
+The stylesheets and scripts in `css/` and `js/` are content-hashed at build time — the output
 is `styles.<hash>.css` and `main.<hash>.js`, referenced from the always-revalidated
 HTML. A rebuild therefore takes effect the moment the HTML is refetched, and the
 assets themselves are served `immutable` for a year.
@@ -324,6 +324,102 @@ fixed names for these files.
 curl -s https://www.arysec.in/ | grep -o 'href="/css/[^"]*"'    # a hashed name
 curl -sI https://www.arysec.in/css/styles.<hash>.css | grep -i cache-control
 ```
+
+---
+
+## 5c. Booking calendar
+
+The `/book/` page puts calls straight into one Google calendar. It never shows "booked"
+unless Google confirms the event. Until the steps below are done, it shows the phone number
+and email address instead.
+
+Do this signed in as the Google account whose calendar should receive the bookings. Use the
+main calendar of the person who takes the calls: only that calendar is checked for clashes.
+Google changes its screens from time to time, so a label may differ slightly.
+
+**In Google (about 20 minutes)**
+
+1. Open `console.cloud.google.com`. Create a project called "Arysec website bookings".
+2. APIs & Services > Library. Find "Google Calendar API" and press Enable.
+3. Open Google Auth Platform and press Get started. Give the app a name and a support email.
+   - Google Workspace account: choose **Internal**. Use this for real bookings. The privacy
+     policy says every supplier that handles personal data is bound by a written agreement, so
+     check in the Workspace Admin console that Google's data processing terms are accepted.
+   - Ordinary Gmail account: only for testing, because it comes without such an agreement.
+     Choose **External**. After the setup, open Audience and press **Publish app**. If you leave
+     it in "Testing", bookings stop working after 7 days.
+4. Clients > Create client > **Web application**. Under Authorised redirect URIs add
+   `https://developers.google.com/oauthplayground` and `https://www.arysec.in/`. Create it and
+   keep the client ID and client secret on screen. Google shows the full secret only once.
+5. Open `developers.google.com/oauthplayground`. Press the gear icon. Set Access type to
+   Offline, tick "Use your own OAuth credentials", and paste the client ID and secret.
+6. In the box for your own scopes paste this line, then press Authorize APIs and allow access:
+
+   ```
+   https://www.googleapis.com/auth/calendar.freebusy https://www.googleapis.com/auth/calendar.events.owned
+   ```
+
+   Google may show a warning that the app is not verified. It is your own app, so choose
+   Advanced, then continue to it. If Google lists the two permissions with tick boxes, tick both.
+
+7. Press "Exchange authorization code for tokens". Copy the **refresh token** straight into
+   Vercel (below). Do not email it, paste it in a chat or save it in a file.
+8. Go back to the client from step 4 and remove the oauthplayground address.
+
+**In Vercel** (project arysec > Settings > Environment Variables, for Production)
+
+| Variable | What to put there |
+| --- | --- |
+| `GOOGLE_CLIENT_ID` | The client ID from step 4 |
+| `GOOGLE_CLIENT_SECRET` | The client secret from step 4. Mark it Sensitive |
+| `GOOGLE_REFRESH_TOKEN` | The refresh token from step 7. Mark it Sensitive |
+| `BOOKING_CALENDAR_ID` | Leave out for that account's main calendar |
+| `BOOKING_FALLBACK_URL` | Optional. A Google booking page to offer if ours fails. In Google Calendar: Create > Appointment schedule, then Share > Copy link |
+| `BOOKING_DAYS`, `BOOKING_START`, `BOOKING_END` | Optional. Default `1,2,3,4,5`, `09:00`, `18:00`. India time. In `BOOKING_DAYS`, 0 is Sunday and 6 is Saturday |
+| `BOOKING_MINUTES`, `BOOKING_NOTICE_HOURS`, `BOOKING_DAYS_AHEAD` | Optional. Default 30, 12 and 21 |
+| `BOOKING_DAILY_LIMIT` | Optional. Default 20. The most calls the page books in 24 hours, so nobody can fill your calendar |
+
+Then redeploy. Variables only reach the site with a new deployment.
+
+**Test it once, as a visitor**
+
+1. Open `/book/`, book a **video call** with an email address outside the company.
+2. Check four things: the event is in the right calendar, the Meet link on the page opens, the
+   invitation arrived, and the team inbox got the "New consultation booked" email.
+3. Book a **phone call** and check that the number is on the event.
+4. Delete both events in Google Calendar and choose to tell the guests. The times open up again.
+
+**Day to day**
+
+- Anything marked **Busy** on the calendar blocks that time. Google marks all-day entries as
+  **Free** by default, so set holidays and leave to Busy, or people can book them.
+- To move or cancel a call, change the event in Google Calendar and let it notify the guest.
+- Delete old bookings when they are no longer needed. The privacy policy says we do.
+- The invitation holds the visitor's name, email, phone and topic. What they wrote about
+  their organisation, and any note, comes only in the team email, so nobody can use the form to
+  send their own message to a stranger from your account.
+- One person can hold two coming calls at a time. After that the page asks them to contact you.
+
+**If bookings stop**
+
+The team inbox gets an email when the page cannot reach the calendar, and another with the
+visitor's details when a booking fails. The email and the Vercel logs give a reason:
+
+| Reason | What it means |
+| --- | --- |
+| `google-sign-in`, `invalid_grant` | The permission was withdrawn or ran out. Follow the steps below |
+| Any reason with 403 | Usually a box in step 6 was not ticked, or the Calendar API is switched off |
+| `google-unsure` | Google gave no clear answer. Check the calendar: the event may be there |
+| `no-times-in-settings` | The `BOOKING_` settings leave no times to offer |
+
+To give the permission again:
+
+1. Add `https://developers.google.com/oauthplayground` back to the client from step 4.
+2. Add a new client secret there.
+3. Repeat steps 5 to 7.
+4. Replace `GOOGLE_CLIENT_SECRET` and `GOOGLE_REFRESH_TOKEN` in Vercel.
+5. Redeploy, and make one test booking.
+6. Remove the oauthplayground address and delete the old secret.
 
 ---
 

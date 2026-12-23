@@ -38,7 +38,7 @@ ${C.pageHero({
   title: d.heroHeadline,
   sub: d.heroSub,
   actions:
-    C.btn('/contact/', 'Request a Consultation', 'btn-primary') +
+    C.btn('/book/', 'Request a Consultation', 'btn-primary') +
     C.btn(company.phoneHref, company.phoneDisplay, 'btn-outline'),
   highlights: d.highlights,
 })}
@@ -114,7 +114,7 @@ ${C.ctaBanner({
   title: `Ready to Discuss ${d.shortName}?`,
   text: 'Tell us where you are today. We will tell you honestly what the engagement would involve.',
   actions:
-    C.btn('/contact/', 'Book a Free Consultation', 'btn-light') +
+    C.btn('/book/', 'Book a Free Consultation', 'btn-light') +
     C.btn(`mailto:${company.email}`, company.email, 'btn-outline'),
 })}`;
 

@@ -86,7 +86,7 @@ function originCheck(req, res, next) {
 }
 
 /** Shared rate-limiter factory. Keys on the client IP resolved through trust proxy. */
-function makeLimiter({ windowMs, max, name }) {
+function makeLimiter({ windowMs, max, name, answer }) {
   return rateLimit({
     windowMs,
     max,
@@ -96,16 +96,19 @@ function makeLimiter({ windowMs, max, name }) {
     skip: (req) => process.env.NODE_ENV !== 'test' && (!config.isProd || ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.ip)),
     handler: (req, res) => {
       log('warn', 'ratelimit.hit', { limiter: name, path: req.path, ipHash: hashIp(req.ip) });
-      res.status(429).json({
-        ok: false,
-        error: 'Too many requests from this address. Please try again shortly, or email us directly.',
-      });
+      res.status(429).json(
+        answer || {
+          ok: false,
+          error: 'Too many requests from this address. Please try again shortly, or email us directly.',
+        }
+      );
     },
   });
 }
 
-const formLimiter = () =>
-  makeLimiter({ windowMs: config.rateLimit.windowMs, max: config.rateLimit.formMax, name: 'form' });
+/** `answer` replaces the usual JSON when a form has to say more than "too many requests". */
+const formLimiter = (answer) =>
+  makeLimiter({ windowMs: config.rateLimit.windowMs, max: config.rateLimit.formMax, name: 'form', answer });
 
 const hrLimiter = () =>
   makeLimiter({ windowMs: config.rateLimit.windowMs, max: 100, name: 'hr' });

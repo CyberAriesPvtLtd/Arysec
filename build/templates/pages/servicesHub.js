@@ -30,7 +30,7 @@ ${C.pageHero({
   title: 'IT &',
   titleAccent: 'Cybersecurity Services',
   sub: `Fifteen services across governance, audit, security operations, and everyday IT — delivered by certified practitioners from our ${company.city} headquarters to clients across India and worldwide.`,
-  actions: C.btn('/contact/', 'Request a Consultation', 'btn-primary') + C.btn('/solutions/', 'See Packaged Solutions', 'btn-outline'),
+  actions: C.btn('/book/', 'Request a Consultation', 'btn-primary') + C.btn('/solutions/', 'See Packaged Solutions', 'btn-outline'),
 })}
 
     <section class="section-sm">
@@ -49,7 +49,7 @@ ${C.join(groups)}
 ${C.ctaBanner({
   title: 'Not Sure Where to Start?',
   text: 'A short discovery call is usually enough for us to tell you which of these matter most for your business right now.',
-  actions: C.btn('/contact/', 'Book a Free Consultation', 'btn-light') + C.btn(company.phoneHref, company.phoneDisplay, 'btn-outline'),
+  actions: C.btn('/book/', 'Book a Free Consultation', 'btn-light') + C.btn(company.phoneHref, company.phoneDisplay, 'btn-outline'),
 })}`;
 
   return {

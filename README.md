@@ -120,7 +120,7 @@ related-service slug is a build error, not a broken page.
 
 ## Backend
 
-Five submission endpoints, all `POST`, all rate-limited:
+Submission endpoints, all `POST` and rate-limited unless marked:
 
 | Endpoint | Purpose |
 | --- | --- |
@@ -129,6 +129,8 @@ Five submission endpoints, all `POST`, all rate-limited:
 | `/api/resource-request` | Resource download requests |
 | `/api/careers` | Job applications (multipart, optional CV upload) |
 | `/api/newsletter` | Newsletter subscription |
+| `/api/booking` | Consultation bookings for `/book/`, held in Google Calendar and not in the database |
+| `/api/booking/slots` | Free times (GET) |
 | `/api/health` | Health check (GET) |
 
 Submissions are written to SQLite **and** emailed. If SMTP is unavailable the submission is still

@@ -470,6 +470,141 @@ a[href^='tel:'] { white-space: nowrap; }
 @keyframes arrive { from { opacity: 0; transform: translateX(-18px); } }
 @keyframes unfold { from { clip-path: polygon(0 0, 0 0, 0 64px, 0 100%, 0 100%); } }
 
+/* --- Form fields --------------------------------------------------------------------------------- */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.trap { position: absolute; left: -9999px; }
+fieldset { border: 0; min-width: 0; }
+.field label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
+.field label span { font-weight: 400; color: var(--quiet); }
+.field input:not([type='checkbox']), .field select, .field textarea {
+  width: 100%; min-height: 52px; padding: 0.75rem 0.9rem 0.65rem;
+  font: inherit; color: var(--ink); background: var(--white);
+  border: 1px solid #6d8590; border-radius: 0; appearance: none;
+  transition: box-shadow 0.2s var(--ease), border-color 0.2s;
+}
+.field textarea { resize: vertical; }
+.field select {
+  padding-right: 2.6rem;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 14'%3E%3Cpath d='M8 14L0 0h16z' fill='%230c2530'/%3E%3C/svg%3E") right 1rem center / 12px 11px no-repeat;
+}
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 0; border-color: var(--ink); }
+.field [aria-invalid='true'] { border-color: var(--rust); box-shadow: inset 5px 0 0 var(--rust); }
+.field-hint { margin-top: 0.35rem; font-size: 1rem; color: var(--quiet); }
+.field-error { margin-top: 0.4rem; font-weight: 600; color: var(--rust); }
+.consent label { display: grid; grid-template-columns: 26px 1fr; gap: 0.8rem; font-weight: 400; cursor: pointer; }
+.consent label span { color: var(--text); }
+.consent input { width: 26px; height: 26px; margin-top: 1px; accent-color: var(--ink); }
+.consent a { text-underline-offset: 0.2em; }
+
+/* --- Booking ---------------------------------------------------------------------------------------- */
+.book { background: var(--white); padding-block: clamp(2.2rem, 5vw, 4.5rem) var(--pad); }
+.book-lead { margin-top: 1.2rem; }
+.book-note { margin-top: 2.4rem; padding: 1.6rem; background: var(--mist); }
+.book-note > * + * { margin-top: 0.7rem; }
+.ways { display: flex; flex-wrap: wrap; gap: 0.4rem 1.8rem; }
+.ways a { display: inline-block; padding-block: 0.4rem; font-weight: 600; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 0.28em; }
+
+.book-form { display: grid; gap: clamp(2.2rem, 4vw, 3.2rem); margin-top: clamp(2rem, 4vw, 3.4rem); }
+.book-form[hidden] { display: none; }
+@media (scripting: none) { .book-form { display: none; } }
+.pick legend { display: flow-root; width: 100%; padding-bottom: 0.7rem; margin-bottom: 1.1rem; border-bottom: 3px solid var(--ink); font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.8rem); font-weight: 700; line-height: 1.15; }
+.legend-note { float: right; padding: 0.35em 0 0 1rem; font-size: 1rem; font-weight: 550; color: var(--rust); }
+.pick-hint, .book-wait { color: var(--quiet); }
+
+/* A choice is a real radio button under its label, so arrow keys and screen readers just work. */
+.opt { position: relative; display: block; cursor: pointer; }
+.opt input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.opt > span {
+  --cut: 0px;
+  display: flex; flex-direction: column; justify-content: center; min-height: 100%; padding: 0.7rem 0.9rem 0.6rem;
+  line-height: 1.2; background: var(--mist);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+  transition: background-color 0.18s, color 0.18s, clip-path 0.28s var(--ease);
+}
+.opt small { font-size: 1rem; color: var(--quiet); }
+.opt:hover > span { background: #cfdde1; }
+.opt input:checked + span { --cut: 14px; background: var(--orange); color: var(--ink); }
+.opt input:checked + span small { color: var(--ink); }
+.opt input:focus-visible + span { box-shadow: inset 0 0 0 3px var(--ink); }
+.opt.is-off, .opt.is-off input { cursor: default; }
+.opt.is-off > span { background: none; color: var(--slate); }
+/* Windows contrast themes drop backgrounds and shadows, so choices need real borders. */
+@media (forced-colors: active) {
+  .btn { border: 2px solid; clip-path: none; }
+  .opt > span { border: 1px solid ButtonBorder; clip-path: none; }
+  .opt input:checked + span { border: 4px solid Highlight; }
+  .opt input:focus-visible + span { outline: 3px solid; outline-offset: 2px; }
+  .opt.is-off > span { border-color: transparent; color: GrayText; }
+}
+.picks-two { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.4rem), 1fr)); }
+.picks-two .opt > span { padding: 1.1rem 1.2rem 0.95rem; }
+.picks-two b { font-size: 1.3rem; font-weight: 650; }
+
+.days { display: grid; gap: 6px; grid-template-columns: repeat(5, 1fr); }
+.days:empty { min-height: 330px; } /* holds the space while free times load */
+.days-1, .days-2, .days-3, .days-4 { grid-template-columns: repeat(4, 1fr); }
+.days-6 { grid-template-columns: repeat(6, 1fr); }
+.days-7 { grid-template-columns: repeat(7, 1fr); }
+.day-name { padding-bottom: 0.2rem; font-weight: 600; text-align: center; color: var(--quiet); }
+.days .opt > span { min-height: 66px; padding: 0.5rem 0.2rem 0.35rem; text-align: center; }
+.days b { font-size: 1.4rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.days .is-off b { font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px; }
+.time-part { margin-bottom: 0.5rem; font-weight: 600; color: var(--quiet); }
+.times { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); }
+.times + .time-part { margin-top: 1.2rem; }
+.times .opt > span { min-height: 52px; padding-inline: 0.3rem; white-space: nowrap; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.slip { padding: clamp(1.5rem, 3vw, 2.2rem); color: var(--text); background: var(--petrol); clip-path: polygon(0 0, 100% 0, 100% 100%, 44px 100%, 0 calc(100% - 44px)); }
+.slip h2 { font-size: 1.6rem; font-stretch: 100%; letter-spacing: 0; }
+.slip dl { margin: 0.7rem 0 1.2rem; }
+.slip dl div { display: grid; grid-template-columns: 22px 3.4rem 1fr; gap: 0.9rem; align-items: center; min-height: 54px; border-bottom: 1px solid var(--line); line-height: 1.25; }
+.slip dt { color: var(--quiet); }
+.slip dd { font-weight: 600; overflow-wrap: anywhere; }
+.slip div:has(.tri:not(.is-done)) dd { font-weight: 400; color: var(--quiet); }
+.slip-note { padding-left: 1.8rem; font-size: 1rem; color: var(--quiet); }
+.slip-note a { color: var(--white); }
+
+.fields { display: grid; gap: 1.4rem 1.6rem; }
+.details .consent { margin-top: 1.6rem; }
+.details .btn { margin-top: 1.6rem; cursor: pointer; font: inherit; font-size: 1.25rem; font-weight: 650; background: none; padding: 1.1rem 2.2rem 1rem; }
+.btn[aria-disabled='true'] { cursor: progress; }
+.btn[aria-disabled='true']::before { background: #f9a673; }
+.book-problem:not(:empty) { margin-top: 1.6rem; padding: 1.2rem 1.3rem 1rem; background: #fbe6db; border-left: 5px solid var(--rust); font-weight: 600; }
+.book-problem .ways { margin-top: 0.4rem; }
+@media (min-width: 40em) {
+  .fields { grid-template-columns: 1fr 1fr; }
+  .field[data-field='note'] { grid-column: 1 / -1; }
+}
+@media (min-width: 64.01em) {
+  .book-form { grid-template-columns: minmax(0, 1fr) 400px; column-gap: clamp(3rem, 6vw, 5.5rem); }
+  .book-form > * { grid-column: 1; }
+  .book-form > .slip { grid-column: 2; grid-row: 1 / span 4; align-self: start; position: sticky; top: 112px; }
+}
+
+.booked { background: var(--orange); --quiet: var(--ink); --line: rgb(12 37 48 / 0.45); --under: var(--ink); padding-block: clamp(2.2rem, 5vw, 4.5rem) var(--pad); }
+#booked-h { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-stretch: 100%; letter-spacing: 0; line-height: 1.2; }
+#booked-h:focus-visible { outline: none; }
+.booked-when { max-width: none; margin: 0.6rem 0 0.8rem; font-size: min(15vw, clamp(3rem, 1.4rem + 7.4vw, 7rem)); font-weight: 750; font-stretch: 112%; line-height: 0.98; letter-spacing: -0.025em; }
+.booked-when span { display: block; }
+.booked-grid { display: grid; gap: 2rem clamp(1.5rem, 4vw, 4rem); margin: clamp(2rem, 4vw, 3.4rem) 0 1.8rem; }
+.booked-grid > div { padding-top: 1rem; border-top: 3px solid var(--ink); }
+[data-sent-to] { overflow-wrap: anywhere; }
+.booked-grid h2 { margin-bottom: 0.6rem; font-size: 1.5rem; font-stretch: 100%; letter-spacing: 0; }
+.booked-key { margin-top: 0.3rem; font-size: 1.35rem; font-weight: 650; overflow-wrap: anywhere; }
+.booked-key a { display: inline-block; padding-block: 0.3rem; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
+.booked-go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.6rem; margin-top: 1.1rem; }
+.booked .tri.is-done path { fill: var(--ink); stroke: var(--ink); }
+@media (min-width: 56.25em) { .booked-grid { grid-template-columns: 1fr 1.15fr 1.15fr; } }
+@media (prefers-reduced-motion: no-preference) {
+  .booked:not([hidden]) { animation: board-in 0.7s var(--ease) both; }
+}
+
+.book-more { background: var(--mist); padding-block: var(--pad); }
+.more-grid { display: grid; gap: 1.6rem clamp(1.5rem, 4vw, 4rem); margin: clamp(1.4rem, 3vw, 2.4rem) 0 1.8rem; }
+.more-grid > div { padding-top: 1rem; border-top: 3px solid var(--ink); }
+.more-grid h3 { margin-bottom: 0.3rem; }
+@media (min-width: 50em) { .more-grid { grid-template-columns: repeat(3, 1fr); } }
+
 /* A phone with the browser's text size turned well up: one thing per line. */
 @media (max-width: 17em) {
   .lockup, .menu-btn { gap: 0.35rem; }
@@ -479,6 +614,8 @@ a[href^='tel:'] { white-space: nowrap; }
   .svc-group ul, .foot-grid, .talk-grid, .talk-facts div { grid-template-columns: minmax(0, 1fr); }
   .board-rows li { grid-template-columns: 22px minmax(0, 1fr); row-gap: 0; padding-block: 0.4rem; }
   .board-state { grid-column: 2; min-width: 0; text-align: left; }
+  .slip dl div { grid-template-columns: 22px minmax(0, 1fr); row-gap: 0; padding-block: 0.4rem; }
+  .slip dl dd { grid-column: 2; }
 }
 
 /* Windows contrast themes drop background colours, so say again what is open. */
@@ -486,6 +623,7 @@ a[href^='tel:'] { white-space: nowrap; }
   .ask summary::after, .faq summary::after, .ask[open] summary::after, .faq[open] summary::after { forced-color-adjust: none; background: CanvasText; }
   .ask[open] summary { border-left: 5px solid Highlight; }
   .ask-body::before { clip-path: none; border: 1px solid CanvasText; }
+  .field select { appearance: auto; background: none; }
 }
 
 /* Without scripts the menu button cannot work: show the plain links in the header, and let the

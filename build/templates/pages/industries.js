@@ -65,7 +65,7 @@ ${C.join(blocks)}
 ${C.ctaBanner({
   title: 'Every Sector Has Its Own Threat Model',
   text: 'Tell us what you do and who regulates you. We will bring the sector context to the first conversation.',
-  actions: C.btn('/contact/', 'Book a Free Consultation', 'btn-light') + C.btn(company.phoneHref, company.phoneDisplay, 'btn-outline'),
+  actions: C.btn('/book/', 'Book a Free Consultation', 'btn-light') + C.btn(company.phoneHref, company.phoneDisplay, 'btn-outline'),
 })}`;
 
   return {

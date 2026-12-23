@@ -148,7 +148,7 @@ function articlePage(ctx, slug) {
 ${C.ctaBanner({
   title: 'Need Help Applying This?',
   text: 'Our consultants can help you apply this to your own organisation.',
-  actions: C.btn('/contact/', 'Book a Free Consultation', 'btn-light') + C.btn('/services/', 'Browse Services', 'btn-outline'),
+  actions: C.btn('/book/', 'Book a Free Consultation', 'btn-light') + C.btn('/services/', 'Browse Services', 'btn-outline'),
 })}`;
 
   return {

@@ -57,11 +57,15 @@
   },
   "https://www.arysec.in/": {
     "date": "2026-12-23",
-    "hash": "72ea8f2ce07f5fac"
+    "hash": "6a1498f38213d61b"
   },
   "https://www.arysec.in/about/": {
     "date": "2026-12-23",
-    "hash": "49f586ab23e25dfc"
+    "hash": "c5fbaaee12c85e39"
+  },
+  "https://www.arysec.in/book/": {
+    "date": "2026-12-23",
+    "hash": "a84104df38fb6aea"
   },
   "https://www.arysec.in/careers/": {
     "date": "2026-12-23",
@@ -69,7 +73,7 @@
   },
   "https://www.arysec.in/case-studies/": {
     "date": "2026-12-23",
-    "hash": "c946fdce9763a48a"
+    "hash": "5ccb38240131fbb1"
   },
   "https://www.arysec.in/contact/": {
     "date": "2026-12-23",
@@ -81,7 +85,7 @@
   },
   "https://www.arysec.in/industries/": {
     "date": "2026-12-23",
-    "hash": "14b20507400718f0"
+    "hash": "8ca89c0197b0ce0f"
   },
   "https://www.arysec.in/insights/": {
     "date": "2026-12-23",
@@ -89,43 +93,43 @@
   },
   "https://www.arysec.in/insights/cloud-misconfiguration-risk/": {
     "date": "2026-12-23",
-    "hash": "687e558036bd9380"
+    "hash": "b885492df83b16dd"
   },
   "https://www.arysec.in/insights/do-you-need-a-vciso/": {
     "date": "2026-12-23",
-    "hash": "b15c9b0256d2acc4"
+    "hash": "1b669f145ddf22d4"
   },
   "https://www.arysec.in/insights/dpdp-act-in-practice/": {
     "date": "2026-12-23",
-    "hash": "48b266c9d48ca2d2"
+    "hash": "5bcb29ef6b4e7b82"
   },
   "https://www.arysec.in/insights/dpdp-rules-2025-timeline/": {
     "date": "2026-12-23",
-    "hash": "fa9e56a1bf8695e5"
+    "hash": "eaf623dd975e3664"
   },
   "https://www.arysec.in/insights/first-hour-of-a-ransomware-incident/": {
     "date": "2026-12-23",
-    "hash": "384968f51be52d4a"
+    "hash": "259d5bb5450b45c0"
   },
   "https://www.arysec.in/insights/internal-audit-vs-external-audit/": {
     "date": "2026-12-23",
-    "hash": "7134e3b81137fd04"
+    "hash": "639fe45565d17128"
   },
   "https://www.arysec.in/insights/iso-27001-2022-transition/": {
     "date": "2026-12-23",
-    "hash": "c6a969a1b85736e1"
+    "hash": "4e81ff9f25d8ea00"
   },
   "https://www.arysec.in/insights/iso-27001-certification-process-india/": {
     "date": "2026-12-23",
-    "hash": "b4af72a64511069b"
+    "hash": "4a177d604bd82f16"
   },
   "https://www.arysec.in/insights/what-happens-during-a-penetration-test/": {
     "date": "2026-12-23",
-    "hash": "4050e94b524726d1"
+    "hash": "31889f6fb9a14293"
   },
   "https://www.arysec.in/privacy-policy/": {
     "date": "2026-12-23",
-    "hash": "29eb683571051909"
+    "hash": "810542064c5160d3"
   },
   "https://www.arysec.in/resources/": {
     "date": "2026-12-23",
@@ -137,71 +141,71 @@
   },
   "https://www.arysec.in/services/": {
     "date": "2026-12-23",
-    "hash": "a247c612ee5e6a86"
+    "hash": "380e8120d1f95806"
   },
   "https://www.arysec.in/services/cloud-security/": {
     "date": "2026-12-23",
-    "hash": "15cc6e505ca7b34c"
+    "hash": "ff17b190f713be98"
   },
   "https://www.arysec.in/services/cybersecurity-consulting/": {
     "date": "2026-12-23",
-    "hash": "0e93933052ca328f"
+    "hash": "c4dace1aeea899a7"
   },
   "https://www.arysec.in/services/data-protection/": {
     "date": "2026-12-23",
-    "hash": "a51d8f7a37c82ea5"
+    "hash": "cb8b17b41f227a6f"
   },
   "https://www.arysec.in/services/dpo/": {
     "date": "2026-12-23",
-    "hash": "989ec08dadea2c1e"
+    "hash": "55473b9841c5742f"
   },
   "https://www.arysec.in/services/incident-response/": {
     "date": "2026-12-23",
-    "hash": "cf1952c9de77123f"
+    "hash": "5ba4e37f0c29a91d"
   },
   "https://www.arysec.in/services/internal-audit/": {
     "date": "2026-12-23",
-    "hash": "ba9a032c50774ff5"
+    "hash": "4a2da0c251d58461"
   },
   "https://www.arysec.in/services/iso-27001/": {
     "date": "2026-12-23",
-    "hash": "ef68b654c2114f7b"
+    "hash": "ddc3f7dd0b029d23"
   },
   "https://www.arysec.in/services/it-infrastructure/": {
     "date": "2026-12-23",
-    "hash": "a78ab693fa6b87c4"
+    "hash": "564e46f364227b9f"
   },
   "https://www.arysec.in/services/managed-it/": {
     "date": "2026-12-23",
-    "hash": "ea3b7c50fa811917"
+    "hash": "0247f98e2af0b158"
   },
   "https://www.arysec.in/services/network-security/": {
     "date": "2026-12-23",
-    "hash": "49b4eb041640d826"
+    "hash": "c251c6f5e9ba6fbc"
   },
   "https://www.arysec.in/services/security-audit-compliance/": {
     "date": "2026-12-23",
-    "hash": "33c9aa54c56b98c6"
+    "hash": "bf51d048b525f156"
   },
   "https://www.arysec.in/services/security-awareness-training/": {
     "date": "2026-12-23",
-    "hash": "ed9874abb8515121"
+    "hash": "e59ec4a0e4281912"
   },
   "https://www.arysec.in/services/software-development/": {
     "date": "2026-12-23",
-    "hash": "7b11ee433c3f094b"
+    "hash": "eb2f76506e3d601a"
   },
   "https://www.arysec.in/services/vapt/": {
     "date": "2026-12-23",
-    "hash": "016d4ea6a708e9ce"
+    "hash": "abe46af7055e1a2e"
   },
   "https://www.arysec.in/services/vciso/": {
     "date": "2026-12-23",
-    "hash": "ffd53f19683d3af8"
+    "hash": "2f1f0d28cf32267d"
   },
   "https://www.arysec.in/solutions/": {
     "date": "2026-12-23",
-    "hash": "452621cd88eb7696"
+    "hash": "68ba64679ff1c4f8"
   },
   "https://www.arysec.in/terms-of-service/": {
     "date": "2026-12-23",
