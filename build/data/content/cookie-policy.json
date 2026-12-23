@@ -27,7 +27,7 @@
         "We also count visits. The counting tool is supplied by our hosting provider and runs from our own web address. It sets no cookie and stores nothing on your device. Each visit is counted using a code worked out from the request itself, which is discarded after 24 hours. We do not combine it with the messages you send us. It runs on every visit."
       ],
       "list": [
-        "Strictly necessary: one item in your browser's local storage, named arysec.cookieNotice, that records you have closed the notice. If our hosting provider needs to block an attack, it may also set a short-lived security cookie.",
+        "Strictly necessary: one item in your browser's local storage, named arysec.cookieNotice, that records you have closed the notice. Cloudflare, the service that protects this site, or our hosting provider may also set a security cookie when it has to tell a real visitor from an attack.",
         "Analytics and performance: optional storage that would let us recognise a returning device over time. We do not currently set anything in this category. Our visitor measurement does not need it, and if we ever adopt a tool that does, we will ask before it is set."
       ]
     },
@@ -44,7 +44,7 @@
       "heading": "First-Party and Third-Party Cookies",
       "paragraphs": [
         "A first-party cookie is set by the site you are visiting. A third-party cookie is set by another organisation whose code runs inside the page, such as an analytics provider, an embedded video player or a map. The distinction matters because a third party can, in principle, observe activity across every site that includes its code.",
-        "The only item our site stores is first-party. The only outside code in our pages is the visit counter supplied by our hosting provider, Vercel, and it stores nothing on your device. Vercel may set a short-lived security cookie if it needs to block an attack.",
+        "The only item our site stores is first-party. The only outside code in our pages is the visit counter supplied by our hosting provider, Vercel, and a small script from Cloudflare that makes our email address readable. Both store nothing on your device. Vercel or Cloudflare may set a security cookie when it has to block an attack.",
         "We do not embed videos, maps or other outside content on this site."
       ]
     },
@@ -52,7 +52,7 @@
       "heading": "How Long Cookies Stay on Your Device",
       "paragraphs": [
         "Cookies fall into two groups by lifetime. Session cookies exist only while your browser is open and vanish when you close it. Persistent cookies carry an expiry date and survive until that date passes or until you delete them yourself.",
-        "The note that you closed the notice is kept in your browser's local storage. It has no expiry date and stays until you clear this site's stored data. A security cookie, if our hosting provider sets one, is short-lived.",
+        "The note that you closed the notice is kept in your browser's local storage. It has no expiry date and stays until you clear this site's stored data. A security cookie, if one is set, expires by itself within a year at most.",
         "Rather than print a table of durations that would drift out of date, we suggest you check directly. Every modern browser has a storage inspector that lists the name, origin and exact expiry of every cookie currently set for a site. That view is always accurate, and it covers anything a page has stored, not only what we anticipated when writing this."
       ]
     },

@@ -292,7 +292,7 @@ a different web address, and `HR_GOOGLE_SCRIPT_URL` would still point at the old
 ### Cloudflare in front of Vercel
 
 Both domains pass through Cloudflare, which changes pages on their way out. The server already
-allows for this when it limits repeat requests (`server/lib/client-ip.js`). Three Cloudflare
+allows for this when it limits repeat requests (`server/lib/client-ip.js`). Four Cloudflare
 settings are worth changing for `arysec.in`. They sit under Security or AI settings, and
 Cloudflare renames them now and then.
 
@@ -300,7 +300,8 @@ Cloudflare renames them now and then.
 | --- | --- | --- |
 | Managed `robots.txt` | Puts its own rules above ours and tells GPTBot, ClaudeBot, Google-Extended and other AI training crawlers to stay away | Off, if you want AI tools to learn about Arysec |
 | Email Address Obfuscation | Replaces every email address in the page with "[email protected]" until a script runs, so search and AI crawlers never see it | Off |
-| JavaScript Detections (part of the bot settings) | Adds an inline script, which our security policy blocks. Harmless, but it logs an error on every page | Off |
+| JavaScript Detections (part of the bot settings) | Adds an inline script that gives every visitor a one-year `cf_clearance` cookie. Our security policy blocks it, which logs an error on every page | Off |
+| Web Analytics (automatic setup) | Adds a second visit counter. Our security policy blocks it, which logs an error on every page | Off |
 
 Until the domain is attached, the rewrite has no host to match and the academy is
 only reachable through the redirect from the main domain.
