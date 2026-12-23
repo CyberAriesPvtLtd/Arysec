@@ -220,7 +220,7 @@ ${registerBoard()}
       <div class="wrap faqs-grid">
         <h2 id="faqs-h">Common questions</h2>
         <div class="faq-list2">
-          ${each(H.faqs, (f) => `<details class="faq" name="faq"><summary>${esc(f.question)}</summary><p>${esc(f.answer)}</p></details>`)}
+          ${each(H.faqs, (f) => `<details class="faq"><summary>${esc(f.question)}</summary><p>${esc(f.answer)}</p></details>`)}
         </div>
       </div>
     </section>
