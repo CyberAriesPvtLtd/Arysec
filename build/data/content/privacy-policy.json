@@ -15,7 +15,7 @@
     {
       "heading": "What This Policy Covers",
       "paragraphs": [
-        "This policy covers www.arysec.in, which Arysec Consultancy LLP runs. It applies to the enquiries and applications you send us through the site, and to the personal data we handle for our own purposes as a business. Arysec Academy LLP is a separate company that runs academy.arysec.in. It follows this policy too, and is responsible for the personal data you send through that site. The two companies share the email address info@arysec.in and the phone number +91 90048 57727, so people at Arysec Consultancy LLP may see an enquiry you send to the Academy. This policy covers visitors to both sites, prospective and current clients, people who request our resources, newsletter subscribers, candidates who apply for a role with us, and people joining us as employees or interns.",
+        "This policy covers www.arysec.in, which Arysec Consultancy LLP runs. It applies to the enquiries, call bookings and applications you send us through the site, and to the personal data we handle for our own purposes as a business. Arysec Academy LLP is a separate company that runs academy.arysec.in. It follows this policy too, and is responsible for the personal data you send through that site. The two companies share the email address info@arysec.in and the phone number +91 90048 57727, so people at Arysec Consultancy LLP may see an enquiry you send to the Academy. This policy covers visitors to both sites, prospective and current clients, people who request our resources, newsletter subscribers, candidates who apply for a role with us, and people joining us as employees or interns.",
         "It does not cover personal data that sits inside a client's own systems and that we access only to deliver a service under contract. That data stays under the client's control, and the client's own privacy notice governs it. A separate section below explains how we treat such data.",
         "Our website may link to material published by other organisations. We do not control how those organisations handle personal data, so read their own privacy notices before you share anything with them."
       ]
@@ -28,6 +28,7 @@
       ],
       "list": [
         "Enquiry form submissions: your name, work email address, phone number, organisation name, and whatever you choose to write in the message field.",
+        "Call bookings: your name, work email address, phone number, organisation name, the topic and note you add, and the date, time and type of call. We need the phone number only if you ask us to call you.",
         "Resource requests: the name, email address and organisation you give us when you ask for a whitepaper, checklist or similar document.",
         "Careers applications: your CV, contact details, work history, qualifications, and any covering note or portfolio link you send.",
         "Newsletter sign-ups: your email address, which is the only field the sign-up form has.",
@@ -46,6 +47,7 @@
       ],
       "list": [
         "Responding to enquiries and preparing proposals, so that we can answer your question and scope the work you asked about.",
+        "Arranging and holding the calls you book, which includes sending you a calendar invitation and, for a video call, a Google Meet link.",
         "Sending you the resources you requested.",
         "Assessing job applications, arranging interviews, and keeping a record of our hiring decisions.",
         "Sending the newsletter and other marketing you have opted in to, until you tell us to stop.",
@@ -78,7 +80,7 @@
         "The general pattern we follow is set out below."
       ],
       "list": [
-        "Enquiry and proposal records stay with us while a commercial conversation is live, and for a limited period afterwards so that we can pick the discussion back up.",
+        "Enquiry, call booking and proposal records stay with us while a commercial conversation is live, and for a limited period afterwards so that we can pick the discussion back up.",
         "Contract, invoicing and tax records are held for the minimum period Indian law requires for books of account and related documents.",
         "Unsuccessful job applications are deleted once recruitment for the role has finished, unless you have asked us to keep them longer.",
         "Staff joining records are kept while you work with us, and then for any further period the law requires.",
@@ -98,7 +100,7 @@
         "Cloudflare, which all traffic to this website passes through. It filters out attacks, so it handles your IP address and whatever you send us through the site.",
         "Email delivery and communication providers, who transmit our replies, resource downloads and newsletter.",
         "Recruitment and applicant tracking tools, where those are used to manage job applications.",
-        "Google, which stores our staff joining records.",
+        "Google, which stores our staff joining records, holds the calendar your call is booked in, sends you the calendar invitation and provides the video link.",
         "Professional advisers such as accountants, auditors and lawyers, where they need the data in order to advise us.",
         "Government bodies, regulators, courts and law enforcement agencies, where a legal obligation requires disclosure."
       ]
@@ -106,7 +108,7 @@
     {
       "heading": "International Transfers",
       "paragraphs": [
-        "Some of the providers described above operate infrastructure outside India, so your personal data may be stored or processed in another country. The website's form service may run on servers outside India, including in the United States, so what you send us may pass through them before it reaches our mailbox.",
+        "Some of the providers described above operate infrastructure outside India, so your personal data may be stored or processed in another country. The website's form service may run on servers outside India, including in the United States, so what you send us may pass through them before it reaches our mailbox. Google may also store call bookings outside India.",
         "The DPDP Act 2023 permits transfer of personal data outside India except to territories that the Central Government restricts by notification. We track those notifications and adjust our arrangements if a restriction affects a provider we use.",
         "For personal data protected by the GDPR, transfers outside the European Economic Area are made under an adequacy decision where one exists, and otherwise under Standard Contractual Clauses together with any additional safeguards the particular transfer requires. Ask us and we will tell you which mechanism applies to a given transfer."
       ]

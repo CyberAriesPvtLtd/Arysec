@@ -68,7 +68,7 @@ ${C.join(blocks)}
 ${C.ctaBanner({
   title: 'Your Situation Is Probably Not Unique',
   text: 'Tell us what you are facing. We will tell you whether we can help and what it would involve.',
-  actions: C.btn('/contact/', 'Book a Free Consultation', 'btn-light') + C.btn('/services/', 'Browse Services', 'btn-outline'),
+  actions: C.btn('/book/', 'Book a Free Consultation', 'btn-light') + C.btn('/services/', 'Browse Services', 'btn-outline'),
 })}`;
 
   return {

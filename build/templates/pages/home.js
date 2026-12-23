@@ -58,7 +58,7 @@ function industrySentence() {
 
 module.exports = function homePage(ctx) {
   const company = ctx.config.company;
-  const book = ctx.config.bookingHref || '/contact/';
+  const book = ctx.config.bookingHref;
   const latest = ctx.config.articles.slice(0, 3).map((slug) => ({ slug, ...ctx.content[`article-${slug}`] }));
 
   const content = `

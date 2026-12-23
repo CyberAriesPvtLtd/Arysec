@@ -45,6 +45,18 @@ function originList(value) {
   return listed.length ? listed : defaultOrigins();
 }
 
+/** '09:30' as minutes after midnight. */
+const clockMinutes = (value, fallback) => {
+  const m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec((value || '').trim());
+  return m ? Number(m[1]) * 60 + Number(m[2]) : fallback;
+};
+
+/** '1,2,3' as weekday numbers, 0 being Sunday. Monday to Friday when nothing valid is given. */
+const bookingDays = (value) => {
+  const days = (value || '').split(',').filter((d) => /^\s*[0-6]\s*$/.test(d)).map(Number);
+  return days.length ? days : [1, 2, 3, 4, 5];
+};
+
 const smtpPort = int(process.env.SMTP_PORT, 587);
 const smtpUser = process.env.SMTP_USER || '';
 
@@ -149,6 +161,29 @@ const config = {
     academyTo: process.env.MAIL_ACADEMY_TO || process.env.MAIL_TO || 'info@arysec.in',
   },
 
+  /**
+   * Consultation bookings (server/lib/booking.js). Off until the three GOOGLE_ values are
+   * set. Hours are India time; the defaults match the office hours printed on the site.
+   */
+  booking: {
+    clientId: process.env.GOOGLE_CLIENT_ID || '',
+    clientSecret: process.env.GOOGLE_CLIENT_SECRET || '',
+    refreshToken: process.env.GOOGLE_REFRESH_TOKEN || '',
+    calendarId: process.env.BOOKING_CALENDAR_ID || 'primary',
+    /** A Google appointment page to offer when our own booking cannot be made. */
+    fallbackUrl: /^https:\/\//.test(process.env.BOOKING_FALLBACK_URL || '') ? process.env.BOOKING_FALLBACK_URL : '',
+    /** 0 is Sunday. */
+    days: bookingDays(process.env.BOOKING_DAYS),
+    start: clockMinutes(process.env.BOOKING_START, 9 * 60),
+    end: clockMinutes(process.env.BOOKING_END, 18 * 60),
+    minutes: Math.max(10, int(process.env.BOOKING_MINUTES, 30)),
+    noticeHours: int(process.env.BOOKING_NOTICE_HOURS, 12),
+    daysAhead: Math.min(60, int(process.env.BOOKING_DAYS_AHEAD, 21)),
+    /** Bookings the page accepts in any 24 hours, so nobody can fill the calendar. */
+    dailyLimit: int(process.env.BOOKING_DAILY_LIMIT, 20),
+    meetWaitMs: process.env.NODE_ENV === 'test' ? 5 : 900,
+  },
+
   hr: {
     secret: process.env.HR_API_SECRET || '',
     scriptUrl: process.env.HR_GOOGLE_SCRIPT_URL || '',
@@ -184,4 +219,4 @@ function validate() {
   return problems;
 }
 
-module.exports = { config, validate };
+module.exports = { config, validate, bookingDays };

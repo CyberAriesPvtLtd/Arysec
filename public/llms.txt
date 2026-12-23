@@ -50,4 +50,5 @@
 - [Case studies (representative examples)](https://www.arysec.in/case-studies/)
 - [FAQs](https://www.arysec.in/resources/#faq)
 - [Careers](https://www.arysec.in/careers/)
+- [Book a free consultation](https://www.arysec.in/book/)
 - [Contact](https://www.arysec.in/contact/)

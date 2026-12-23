@@ -208,7 +208,7 @@ ${C.pageHero({
 ${C.ctaBanner({
   title: "Let's Talk About Your Environment",
   text: 'Tell us what you are trying to protect and where you are today. We will tell you honestly what it takes.',
-  actions: C.btn('/contact/', 'Book a Free Consultation', 'btn-light') + C.btn('/careers/', 'Join Our Team', 'btn-outline'),
+  actions: C.btn('/book/', 'Book a Free Consultation', 'btn-light') + C.btn('/careers/', 'Join Our Team', 'btn-outline'),
 })}`;
 
   return {

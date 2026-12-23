@@ -33,6 +33,7 @@ const { insightsIndex, articlePage } = require('./templates/pages/insights');
 const resourcesPage = require('./templates/pages/resources');
 const careersPage = require('./templates/pages/careers');
 const contactPage = require('./templates/pages/contact');
+const bookPage = require('./templates/pages/book');
 const onboardingPage = require('./templates/pages/onboarding');
 const legalPage = require('./templates/pages/legal');
 const notFoundPage = require('./templates/pages/notFound');
@@ -220,10 +221,11 @@ const FINGERPRINTED = [
   { dir: 'css', file: 'site.css', key: 'siteCss' },
   { dir: 'js', file: 'site.js', key: 'siteJs' },
   { dir: 'js', file: 'onboarding.js', key: 'onboardingJs' },
+  { dir: 'js', file: 'book.js', key: 'bookJs' },
 ];
 
 /** Files the academy site does not use: the HR form's script, and the new design for now. */
-const MAIN_ONLY = ['onboarding.js', 'site.css', 'site.js', 'anek-latin.woff2', 'ANEK-LICENSE.txt'];
+const MAIN_ONLY = ['onboarding.js', 'book.js', 'site.css', 'site.js', 'anek-latin.woff2', 'ANEK-LICENSE.txt'];
 
 function fingerprintAssets() {
   const assets = {};
@@ -454,6 +456,7 @@ function build() {
     resourcesPage(ctx),
     careersPage(ctx),
     contactPage(ctx),
+    bookPage(ctx),
     onboardingPage(ctx),
     ...LEGAL_DOCS.map((key) => legalPage(ctx, key, config.legalDates[key])),
     notFoundPage(ctx),
@@ -518,6 +521,7 @@ function build() {
         { title: 'Case studies (representative examples)', path: '/case-studies/' },
         { title: 'FAQs', path: '/resources/#faq' },
         { title: 'Careers', path: '/careers/' },
+        { title: 'Book a free consultation', path: '/book/' },
         { title: 'Contact', path: '/contact/' },
       ],
     },

@@ -88,7 +88,7 @@ function header(ctx, path) {
         <ul class="nav-list">
 ${navItems(ctx, path)}
         </ul>
-        <a class="btn btn-main btn-small" href="${esc(ctx.config.bookingHref || '/contact/')}">Book a free consultation</a>
+        <a class="btn btn-main btn-small" href="${esc(ctx.config.bookingHref)}">Book a free consultation</a>
       </nav>
     </div>
   </header>`;

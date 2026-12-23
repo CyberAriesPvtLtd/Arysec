@@ -44,7 +44,7 @@ ${C.pageHero({
   title: 'Security Functions,',
   titleAccent: 'Delivered as a Service',
   sub: 'Building an in-house security, privacy, and audit function takes years and a headcount most organisations cannot justify. Our packaged solutions give you that capability sooner, from certified practitioners. If we act as your vCISO or DPO, we do not also carry out the internal audit of that work.',
-  actions: C.btn('/contact/', 'Request a Consultation', 'btn-primary') + C.btn('/services/', 'Browse All Services', 'btn-outline'),
+  actions: C.btn('/book/', 'Request a Consultation', 'btn-primary') + C.btn('/services/', 'Browse All Services', 'btn-outline'),
 })}
 
     <section class="section">
@@ -100,7 +100,7 @@ ${C.join(featureBlocks)}
 ${C.ctaBanner({
   title: 'Which Solution Fits Your Business?',
   text: 'Tell us your obligations and constraints. We will recommend the shortest path to where you need to be.',
-  actions: C.btn('/contact/', 'Book a Free Consultation', 'btn-light') + C.btn(company.phoneHref, company.phoneDisplay, 'btn-outline'),
+  actions: C.btn('/book/', 'Book a Free Consultation', 'btn-light') + C.btn(company.phoneHref, company.phoneDisplay, 'btn-outline'),
 })}`;
 
   return {

@@ -209,7 +209,9 @@ const nav = [
 ];
 
 /** The primary call to action in the header. */
-const navCta = { href: '/contact/', label: 'Get a Consultation' };
+/** Where every "Book a free consultation" button leads. */
+const bookingHref = '/book/';
+const navCta = { href: bookingHref, label: 'Get a Consultation' };
 
 /** The separate training company's site. */
 const academyUrl = 'https://academy.arysec.in/';
@@ -281,6 +283,7 @@ module.exports = {
   legalDates,
   nav,
   navCta,
+  bookingHref,
   academyUrl,
   footerColumns,
   legalLinks,
