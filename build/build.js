@@ -217,11 +217,13 @@ function loadAcademyData() {
 const FINGERPRINTED = [
   { dir: 'css', file: 'styles.css', key: 'css' },
   { dir: 'js', file: 'main.js', key: 'js' },
+  { dir: 'css', file: 'site.css', key: 'siteCss' },
+  { dir: 'js', file: 'site.js', key: 'siteJs' },
   { dir: 'js', file: 'onboarding.js', key: 'onboardingJs' },
 ];
 
-/** The HR onboarding form exists on the main site only. */
-const MAIN_ONLY = ['onboarding.js'];
+/** Files the academy site does not use: the HR form's script, and the new design for now. */
+const MAIN_ONLY = ['onboarding.js', 'site.css', 'site.js', 'anek-latin.woff2', 'ANEK-LICENSE.txt'];
 
 function fingerprintAssets() {
   const assets = {};

@@ -211,6 +211,9 @@ const nav = [
 /** The primary call to action in the header. */
 const navCta = { href: '/contact/', label: 'Get a Consultation' };
 
+/** The separate training company's site. */
+const academyUrl = 'https://academy.arysec.in/';
+
 /** Footer link columns. */
 const footerColumns = [
   {
@@ -278,6 +281,7 @@ module.exports = {
   legalDates,
   nav,
   navCta,
+  academyUrl,
   footerColumns,
   legalLinks,
   frameworks,

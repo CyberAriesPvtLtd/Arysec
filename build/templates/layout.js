@@ -4,6 +4,7 @@ const { esc, escJson, each, join } = require('../lib/html');
 const { icon } = require('../lib/icons');
 const brand = require('../lib/brand');
 const schema = require('../lib/schema');
+const shell = require('./shell');
 
 const CHEVRON =
   '<svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
@@ -187,7 +188,8 @@ function renderCookieBanner(ctx) {
  * Render a complete page.
  *
  * @param {object} ctx    Build context: { config, services, content }
- * @param {object} page   { title, description, path, content, bodyClass?, jsonLd?, ogType?, noindex? }
+ * @param {object} page   { title, description, path, content, bodyClass?, jsonLd?, ogType?, noindex?, design? }
+ *                        `design: 'site'` renders the page in the new design (see shell.js).
  */
 function layout(ctx, page) {
   const c = ctx.config.company;
@@ -197,6 +199,7 @@ function layout(ctx, page) {
   const title = page.title.includes(c.shortName) ? page.title : `${page.title} | ${c.shortName}`;
   const jsonLdBlocks = [schema.organisation(ctx.config)].concat(page.jsonLd || []);
   const ogImage = `${c.domain}/assets/og-image.png`;
+  const isNew = page.design === 'site';
 
   return `<!DOCTYPE html>
 <html lang="en-IN">
@@ -235,14 +238,14 @@ ${
   <meta name="twitter:description" content="${esc(page.description)}">
   <meta name="twitter:image" content="${esc(ogImage)}">
 
-  <meta name="theme-color" content="#b7410e">
+  <meta name="theme-color" content="${isNew ? '#ffffff' : '#b7410e'}">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
-  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${esc(ctx.assets.css.href)}">
+  <link rel="preload" href="/assets/fonts/${isNew ? 'anek-latin' : 'inter-latin'}.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${esc(isNew ? ctx.assets.siteCss.href : ctx.assets.css.href)}">
 
 ${jsonLdBlocks
   .map((block) => `  <script type="application/ld+json">${escJson(block)}</script>`)
@@ -250,15 +253,14 @@ ${jsonLdBlocks
 </head>
 <body${page.bodyClass ? ` class="${esc(page.bodyClass)}"` : ''}>
   <a href="#main" class="skip-link">Skip to main content</a>
-${renderHeader(ctx, page.path)}
+${isNew ? shell.header(ctx, page.path) : renderHeader(ctx, page.path)}
 
   <main id="main">
 ${page.content}
   </main>
-${renderFooter(ctx)}
-${renderCookieBanner(ctx)}
+${isNew ? shell.footer(ctx) : renderFooter(ctx) + '\n' + renderCookieBanner(ctx)}
 
-  <script src="${esc(ctx.assets.js.href)}" defer></script>
+  <script src="${esc(isNew ? ctx.assets.siteJs.href : ctx.assets.js.href)}" defer></script>
 </body>
 </html>
 `;
