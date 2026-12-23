@@ -119,6 +119,13 @@ test('a real Word document is accepted as a CV', async () => {
   assert.equal(res.status, 200);
 });
 
+test('a CV keeps its file name when the name is not in English', async () => {
+  mailAccepted = true;
+  const res = await applyWith('%PDF-1.4', 'application/pdf', 'परिचय José.pdf');
+  assert.equal(res.status, 200);
+  assert.equal(outbox[0].attachments[0].filename, 'परिचय José.pdf');
+});
+
 test('a file that only claims to be a Word document is refused', async () => {
   mailAccepted = true;
   const res = await applyWith('MZ not a document', DOCX, 'cv.docx');

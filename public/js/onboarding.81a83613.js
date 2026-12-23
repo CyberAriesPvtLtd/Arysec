@@ -392,7 +392,10 @@ document.addEventListener('DOMContentLoaded', function () {
     submitBtn.disabled = true;
 
     if (pendingUpload) {
-      uploadFilesSequential(pendingUpload.registration, pendingUpload.fields, pendingUpload.index);
+      // Files may have been removed, replaced or added since the last attempt.
+      const done = pendingUpload.fields.slice(0, pendingUpload.index);
+      const remaining = Object.keys(fileCache).filter(name => !done.includes(name));
+      uploadFilesSequential(pendingUpload.registration, done.concat(remaining), done.length);
       return;
     }
 
@@ -472,8 +475,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const regData = res.data;
         if (regData.duplicate) {
-          showDuplicateScreen(regData.recordId);
+          showDuplicateScreen();
           return;
+        }
+        // Without a record there is nothing to attach documents to.
+        if (!regData.recordId) {
+          throw new Error('Your details were not saved. Please click Submit again, or contact the HR team.');
         }
 
         const fileFields = Object.keys(fileCache);
@@ -584,7 +591,7 @@ document.addEventListener('DOMContentLoaded', function () {
             recordId +
           '</div>' +
           '<p class="hr-feedback-muted">' +
-            'Our HR team has been notified. You can safely close this tab.' +
+            'Your details have been saved in our HR records. You can safely close this tab.' +
           '</p>' +
         '</div>';
     } catch (err) {
@@ -593,9 +600,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // Display duplicate alert screen
-  function showDuplicateScreen(recordId) {
+  function showDuplicateScreen() {
     try {
-      alert("A profile with this email address is already registered under Record ID: " + recordId);
       if (!container) {
         throw new Error('onboardingContainer element not found in DOM.');
       }
@@ -604,18 +610,12 @@ document.addEventListener('DOMContentLoaded', function () {
           '<div class="hr-duplicate-icon-wrap">' +
             '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>' +
           '</div>' +
-          '<h2 class="hr-feedback-title">Duplicate Profile Found</h2>' +
+          '<h2 class="hr-feedback-title">We Could Not Complete This Form</h2>' +
           '<div class="hr-duplicate-box">' +
-            'A profile with this email address is already registered.' +
+            'Your details were not saved again.' +
           '</div>' +
           '<p class="hr-feedback-text">' +
-            'An onboarding record already exists with Record ID:' +
-          '</p>' +
-          '<div class="hr-duplicate-record-id">' +
-            recordId +
-          '</div>' +
-          '<p class="hr-feedback-muted">' +
-            'Please contact the HR team if you need to update your submitted documents.' +
+            'Please contact the HR team. They can check your record or update your documents.' +
           '</p>' +
         '</div>';
     } catch (err) {

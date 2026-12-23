@@ -180,8 +180,8 @@ test('onboarding registration handles duplicate profiles', async () => {
   const data = await res.json();
   assert.equal(data.ok, true);
   assert.equal(data.duplicate, true);
-  assert.equal(data.recordId, 'EMP-2026-001');
-  // Anyone can type someone else's address, so a duplicate never reveals the folder.
+  // Anyone can type someone else's address, so a duplicate never reveals the record or folder.
+  assert.equal(data.recordId, undefined);
   assert.equal(data.folderUrl, undefined);
   assert.equal(data.folderId, undefined);
   assert.equal(data.uploadToken, undefined);

@@ -57,6 +57,7 @@ const upload = multer({
       cb(null, `${Date.now()}-${crypto.randomBytes(16).toString('hex')}${ext}`);
     },
   }),
+  defParamCharset: 'utf8', // otherwise a file name in Hindi arrives as nonsense
   limits: { fileSize: config.maxUploadBytes, files: 1, fields: 30, parts: 40 },
   fileFilter: (req, file, cb) => {
     if (!ALLOWED_UPLOAD.has(file.mimetype)) {
@@ -77,6 +78,7 @@ const hrUpload = multer({
       cb(null, `hr-${Date.now()}-${crypto.randomBytes(16).toString('hex')}${ext}`);
     },
   }),
+  defParamCharset: 'utf8',
   limits: { fileSize: config.maxUploadBytes, files: 1, fields: 10, parts: 20 },
   fileFilter: (req, file, cb) => {
     if (!ALLOWED_HR_UPLOAD.has(file.mimetype)) {
@@ -641,10 +643,10 @@ router.post('/hr/register', hrLimiter(), originCheck, async (req, res, next) => 
       return res.status(400).json({ ok: false, error: result.error || 'Registration failed.' });
     }
 
-    // The Drive folder address stays on the server. A duplicate gets no folder at all:
-    // anyone can type someone else's email address into this form.
+    // The Drive folder address stays on the server. A duplicate gets no folder and no
+    // record ID: anyone can type someone else's email address into this form.
     if (result.duplicate) {
-      return res.json({ ok: true, duplicate: true, recordId: result.recordId });
+      return res.json({ ok: true, duplicate: true });
     }
 
     return res.json({

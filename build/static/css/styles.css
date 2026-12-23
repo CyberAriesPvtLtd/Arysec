@@ -2011,18 +2011,6 @@ body.nav-open .cookie-banner { display: none; }
   font-size: 0.95rem;
   font-weight: 500;
 }
-.hr-duplicate-record-id {
-  background: var(--bg-dark);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1rem;
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-  letter-spacing: 0.05em;
-  display: inline-block;
-  margin-bottom: 2.5rem;
-}
 
 /* Inline style utility replacements */
 .hr-radio-input {

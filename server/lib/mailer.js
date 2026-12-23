@@ -15,6 +15,12 @@ function getTransporter() {
   transporter = nodemailer.createTransport({
     host: config.mail.host,
     port: config.mail.port,
+    // Give up well inside the hosting time limit, so the visitor gets our own message
+    // with the email address and phone number rather than a hosting error page.
+    dnsTimeout: 5000,
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 20000,
     secure: config.mail.secure,
     auth: config.mail.user ? { user: config.mail.user, pass: config.mail.pass } : undefined,
     // Reject invalid certificates. Never disable this to work around a broken host.
@@ -64,7 +70,7 @@ function renderBody(title, fields) {
 async function sendNotification({ subject, title, fields, replyTo, to, attachments }) {
   const tx = getTransporter();
   if (!tx) {
-    log('info', 'mail.skipped', { reason: 'smtp-not-configured', subject: stripControl(subject) });
+    log('info', 'mail.skipped', { reason: 'smtp-not-configured', title });
     return false;
   }
 
@@ -82,7 +88,8 @@ async function sendNotification({ subject, title, fields, replyTo, to, attachmen
     });
     return true;
   } catch (err) {
-    log('error', 'mail.failed', { subject: stripControl(subject), error: err.message });
+    // The subject holds the visitor's name, so it stays out of the logs.
+    log('error', 'mail.failed', { title, error: err.message });
     return false;
   }
 }
@@ -99,4 +106,4 @@ async function verifyTransport() {
   }
 }
 
-module.exports = { sendNotification, verifyTransport, renderBody };
+module.exports = { sendNotification, verifyTransport, renderBody, getTransporter };

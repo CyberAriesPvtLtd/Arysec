@@ -45,6 +45,9 @@ function originList(value) {
   return listed.length ? listed : defaultOrigins();
 }
 
+const smtpPort = int(process.env.SMTP_PORT, 587);
+const smtpUser = process.env.SMTP_USER || '';
+
 const config = {
   env,
   isProd,
@@ -94,22 +97,22 @@ const config = {
     .filter(Boolean),
   academyDir: 'academy',
   /**
-   * Vercel Functions can only write under /tmp, and /tmp is wiped between cold
-   * starts and not shared across concurrent instances — so this keeps the API from
-   * throwing (EROFS) on every submission, but it is not durable storage on Vercel.
-   * Set DB_FILE / UPLOAD_DIR to a real persistent store (a hosted Postgres, Vercel
-   * Blob, S3, etc.) before relying on this for anything beyond "don't crash".
+   * Vercel Functions can only write under /tmp, and /tmp is wiped between cold starts
+   * and not shared between instances. This keeps the API from failing on every
+   * submission, but nothing written there lasts. No other path works on Vercel, so
+   * DB_FILE and UPLOAD_DIR are ignored there and only apply when self-hosting.
    */
-  uploadDir: process.env.UPLOAD_DIR || (onVercel ? '/tmp/arysec-uploads' : path.join(__dirname, 'uploads')),
-  dbFile:
-    process.env.DB_FILE || (onVercel ? '/tmp/arysec-submissions.db' : path.join(__dirname, 'data', 'submissions.db')),
+  uploadDir: onVercel ? '/tmp/arysec-uploads' : process.env.UPLOAD_DIR || path.join(__dirname, 'uploads'),
+  dbFile: onVercel
+    ? '/tmp/arysec-submissions.db'
+    : process.env.DB_FILE || path.join(__dirname, 'data', 'submissions.db'),
   /**
    * True when a stored submission will not outlive this function instance. Email is
    * then the only copy anyone will ever see, so the API must not tell a visitor their
    * message was received unless that email was accepted. See confirmReceipt() in
    * routes/api.js.
    */
-  storageIsEphemeral: onVercel && !process.env.DB_FILE,
+  storageIsEphemeral: onVercel,
 
   /** Max accepted JSON body. Form payloads are small; anything larger is abuse. */
   jsonLimit: process.env.JSON_LIMIT || '32kb',
@@ -122,7 +125,6 @@ const config = {
 
   /** Minimum seconds between page load and submit. Bots post instantly. */
   minFormSeconds: int(process.env.MIN_FORM_SECONDS, 3),
-  maxFormAgeSeconds: int(process.env.MAX_FORM_AGE_SECONDS, 60 * 60 * 6),
 
   rateLimit: {
     windowMs: int(process.env.RATE_WINDOW_MS, 15 * 60 * 1000),
@@ -131,13 +133,15 @@ const config = {
   },
 
   mail: {
-    enabled: bool(process.env.SMTP_HOST, false),
+    enabled: Boolean(process.env.SMTP_HOST),
     host: process.env.SMTP_HOST || '',
-    port: int(process.env.SMTP_PORT, 587),
-    secure: bool(process.env.SMTP_SECURE, false),
-    user: process.env.SMTP_USER || '',
+    port: smtpPort,
+    // Port 465 is encrypted from the first byte; the others start plain and upgrade.
+    secure: bool(process.env.SMTP_SECURE, smtpPort === 465),
+    user: smtpUser,
     pass: process.env.SMTP_PASS || '',
-    from: process.env.MAIL_FROM || 'Arysec Website <no-reply@arysec.in>',
+    // Most providers refuse a sender that is not the mailbox that logged in.
+    from: process.env.MAIL_FROM || `Arysec Website <${smtpUser.includes('@') ? smtpUser : 'no-reply@arysec.in'}>`,
     to: process.env.MAIL_TO || 'info@arysec.in',
     careersTo: process.env.MAIL_CAREERS_TO || 'careers@arysec.in',
     /** Academy enquiries. Falls back to the general mailbox until a

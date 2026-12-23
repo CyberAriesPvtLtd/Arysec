@@ -403,7 +403,10 @@ function writeLlmsTxt(root, siteConfig, sections) {
 
 function writeSecurityTxt() {
   const domain = config.company.domain;
-  const expires = new Date(Date.UTC(new Date(BUILD_DATE).getUTCFullYear() + 1, 0, 1)).toISOString();
+  // The first of this month, a year on. RFC 9116 asks for less than a year; a fixed day
+  // keeps the file unchanged between builds in the same month.
+  const built = new Date(BUILD_DATE);
+  const expires = new Date(Date.UTC(built.getUTCFullYear() + 1, built.getUTCMonth(), 1)).toISOString();
   const body = [
     `Contact: mailto:${config.company.securityEmail}`,
     `Expires: ${expires}`,
