@@ -227,11 +227,17 @@ const FINGERPRINTED = [
 /** Files the academy site does not use: the HR form and the booking page. */
 const MAIN_ONLY = ['onboarding.js', 'onboarding.css', 'book.js'];
 
+/**
+ * Raise this by one to give every stylesheet and script a new address without changing it.
+ * Use it when a CDN holds a bad copy of one of them: no visitor asks for the old address again.
+ */
+const ASSET_RELEASE = 2;
+
 function fingerprintAssets() {
   const assets = {};
   for (const entry of FINGERPRINTED) {
     const source = path.join(SRC_STATIC, entry.dir, entry.file);
-    const hash = crypto.createHash('sha256').update(fs.readFileSync(source)).digest('hex').slice(0, 8);
+    const hash = crypto.createHash('sha256').update(`${ASSET_RELEASE}\n`).update(fs.readFileSync(source)).digest('hex').slice(0, 8);
     const ext = path.extname(entry.file);
     const name = `${path.basename(entry.file, ext)}.${hash}${ext}`;
     assets[entry.key] = { name, href: `/${entry.dir}/${name}`, dir: entry.dir, from: entry.file };

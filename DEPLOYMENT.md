@@ -326,6 +326,9 @@ the two caching rules there. Commit `vercel.json` together with `public/`. Every
 `css/`, `js/` and `assets/fonts/` is sent with `no-store`. With a blanket rule, a CDN that asked
 for a new stylesheet seconds too early kept the "not found" for a year.
 
+If a CDN ever holds a bad copy of a stylesheet or script, either purge its cache, or raise
+`ASSET_RELEASE` in `build/build.js` and rebuild, which gives all of them new addresses.
+
 ```bash
 curl -s https://www.arysec.in/ | grep -o 'href="/css/[^"]*"'    # a hashed name
 curl -sI https://www.arysec.in/css/site.<hash>.css | grep -i cache-control    # immutable
