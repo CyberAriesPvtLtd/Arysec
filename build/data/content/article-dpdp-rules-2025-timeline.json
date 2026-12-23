@@ -16,7 +16,7 @@
     {
       "heading": "The three dates at a glance",
       "paragraphs": [
-        "The Digital Personal Data Protection Act became law in August 2023, but it needed Rules before it could work in practice. The Digital Personal Data Protection Rules, 2025 were notified in November 2025. They bring the law into force in three stages, not all at once."
+        "The Digital Personal Data Protection Act became law in August 2023, but it needed Rules before it could work in practice. The Digital Personal Data Protection Rules, 2025 were notified by a gazette notification dated 13 November 2025. A second notification of the same date starts the Act itself. Both take effect in the same three stages, not all at once."
       ],
       "list": [
         "November 2025: definitions and the provisions that set up the Data Protection Board of India (Rules 1, 2 and 17 to 21)",
@@ -41,8 +41,8 @@
         "Give people a clear, separate notice saying what data you collect and why",
         "Get valid consent, or rely on one of the limited legitimate uses in the Act, and make withdrawing consent as easy as giving it",
         "Protect personal data with reasonable security safeguards and keep the logs that show it",
-        "Tell the Board and every affected person about a personal data breach without delay, then send the Board a detailed report within 72 hours",
-        "Delete data when it is no longer needed for its purpose",
+        "Tell the Board and every affected person about a personal data breach without delay, then send the Board a detailed report within 72 hours of becoming aware of it, unless the Board allows more time",
+        "Delete data when it is no longer needed for its purpose, but check first: the Rules also require certain personal data and processing logs to be kept for at least one year",
         "Get verifiable consent from a parent before using a child's data",
         "Give people a way to access, correct and erase their data and to raise a grievance"
       ]
@@ -70,7 +70,7 @@
     {
       "heading": "How to use the time you have left",
       "paragraphs": [
-        "As of late December 2026 there are just under five months left. That is enough if you do things in the right order. The most common mistake is to start by rewriting the privacy policy. You cannot describe what you do with data until you know what you have."
+        "The main duties start on 13 May 2027. That is enough time if you do things in the right order. The most common mistake is to start by rewriting the privacy policy. You cannot describe what you do with data until you know what you have."
       ],
       "list": [
         "January: list the personal data you hold, where it is, why you have it and who you share it with",
@@ -85,6 +85,7 @@
       "heading": "Questions people ask us",
       "paragraphs": [
         "Has the deadline been moved? The government discussed shortening some timelines in early 2026. An order issued in October 2026 clarified wording in sections 9 and 10 of the Act but did not change the dates. Check the Ministry of Electronics and Information Technology website before you rely on any date, including the ones here.",
+        "Does anything apply before 13 May 2027? Yes. Section 43A of the Information Technology Act and the 2011 rules on sensitive personal data still apply until then, along with CERT-In reporting, your sector regulator's rules and your contracts.",
         "Does the law apply to a small company? Yes, if you handle digital personal data. Some reliefs exist for classes of business that the government notifies, including certain startups, but there is no general exemption for being small.",
         "Does the law cover employee data? Yes. The Act allows some use of employee data for employment purposes without consent, but security, deletion and breach duties still matter."
       ]

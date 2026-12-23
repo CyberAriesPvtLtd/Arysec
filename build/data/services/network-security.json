@@ -31,7 +31,7 @@
     "paragraphs": [
       "Most organisations that buy monitoring already own the tools. The gap is rarely the platform; it is the operating discipline around it. A security operations centre is people, use cases, runbooks and shift handovers as much as it is a console. Where that discipline is missing, the queue fills with thousands of events a day, the same benign pattern fires dozens of times a week, and analysts learn to close alerts quickly rather than read them. That is alert fatigue, and it is how a genuine intrusion gets dismissed as noise. Our first job on any monitoring engagement is to make the queue small enough that every item in it deserves a human.",
       "Detection begins with what we can actually see. We inventory log sources against the events that matter: authentication, endpoint process execution, DNS, proxy and firewall traffic, cloud control plane activity, identity provider records and the applications holding your sensitive data. Gaps are closed before a single rule is written. Ingestion is normalised to a common schema so that a username means the same thing whether it arrived from Active Directory, Entra ID or a Linux host. Detection content is then engineered use case by use case and mapped to MITRE ATT&CK techniques, which gives you a coverage picture instead of a rule count. You can see that credential access is well covered, that lateral movement is thin, and decide where the next month of engineering effort should go.",
-      "Monitoring only pays off if the network underneath it is arranged to contain an intruder. We review firewall and next-generation firewall policy for the rules nobody is willing to remove, test whether your segmentation actually holds, and design zones and micro-segmentation around the systems that would hurt most: payment environments, core banking interfaces, operational technology, build infrastructure and the jump hosts administrators log in from. Zero-trust network access replaces flat VPN reachability with per-application authorisation tied to user identity and device posture. Intrusion detection and prevention sensors go where east-west traffic is visible, not only at the perimeter. None of this replaces your staff. Most of our clients run a co-sourced model in which we hold the overnight watch, the detection engineering and the tuning backlog, while their internal team keeps ownership of the estate and the final call on major incidents."
+      "Monitoring only pays off if the network underneath it is arranged to contain an intruder. We review firewall and next-generation firewall policy for the rules nobody is willing to remove, test whether your segmentation actually holds, and design zones and micro-segmentation around the systems that would hurt most: payment environments, core banking interfaces, operational technology, build infrastructure and the jump hosts administrators log in from. Zero-trust network access replaces flat VPN reachability with per-application authorisation tied to user identity and device posture. Intrusion detection and prevention sensors go where east-west traffic is visible, not only at the perimeter. None of this replaces your staff. The work can be co-sourced: we hold the overnight watch, the detection engineering and the tuning backlog, while your internal team keeps ownership of the estate and the final call on major incidents."
     ]
   },
   "capabilities": {
@@ -73,7 +73,7 @@
       "Escalation runbooks with severity definitions and response times",
       "Named contacts and a tested out-of-hours call tree",
       "Firewall rule base review with prioritised change list",
-      "Network segmentation design and validation test results",
+      "Network segmentation design with our own configuration checks",
       "Monthly report covering alerts, incidents, trends and tuning"
     ]
   },
@@ -106,11 +106,11 @@
     },
     {
       "title": "Coverage You Can See",
-      "description": "Detections mapped to MITRE ATT&CK turn a vague sense of readiness into a grid your board and your auditors can read, showing which techniques you would notice."
+      "description": "Detections mapped to MITRE ATT&CK turn a vague sense of readiness into a grid your board and your auditors can read, showing which techniques your detections are built to spot."
     },
     {
       "title": "Contained, Not Just Detected",
-      "description": "Segmentation, zero-trust access and pre-agreed containment actions mean an intrusion stops at one zone instead of moving freely across a flat network while everyone hunts for approval."
+      "description": "Segmentation, zero-trust access and pre-agreed containment actions make it harder for an intruder to move across your network while your team and ours respond."
     }
   ],
   "whoItsFor": [
@@ -122,7 +122,7 @@
   "faqs": [
     {
       "question": "We already have a security team. Will an outside monitoring service just duplicate what they do?",
-      "answer": "Not if the split is written down. The co-sourced model most of our clients use gives us the parts that scale badly in-house: the 24/7 watch, tier one and tier two triage, detection engineering and the tuning backlog. Your team keeps the context we cannot have, meaning asset ownership, change approval, business impact judgement and the final call on a major incident. We agree that boundary in the escalation runbook before go-live, including who we wake and at what severity, so nobody works the same alert twice."
+      "answer": "Not if the split is written down. In a co-sourced model we take the parts that scale badly in-house: the 24/7 watch, tier one and tier two triage, detection engineering and the tuning backlog. Your team keeps the context we cannot have, meaning asset ownership, change approval, business impact judgement and the final call on a major incident. We agree that boundary in the escalation runbook before go-live, including who we wake and at what severity, so nobody works the same alert twice."
     },
     {
       "question": "Our current SIEM generates thousands of alerts a day and nobody trusts it. How do you fix that?",
@@ -130,7 +130,7 @@
     },
     {
       "question": "What actually happens when you find something at 2am, and what response times do you commit to?",
-      "answer": "Severity decides the path. Every alert class has a runbook naming the investigation steps, the response time we commit to and the containment actions we are pre-authorised to take, such as isolating a host or disabling a session. For the highest severity we investigate immediately and telephone your named contact rather than sending mail into an unwatched inbox. Response times are agreed during onboarding and written into the contract, measured from alert to acknowledgement and from acknowledgement to escalation, then reported every month."
+      "answer": "Severity decides the path. Every alert class has a runbook naming the investigation steps, the response time we commit to and the containment actions we are pre-authorised to take, such as isolating a host or disabling a session. For the highest severity we investigate within the contracted time and telephone your named contact rather than relying on email. Response times are agreed during onboarding and written into the contract, measured from alert to acknowledgement and from acknowledgement to escalation, then reported every month."
     },
     {
       "question": "Do we have to replace our tools, and who owns the licences and the log data?",

@@ -7,7 +7,7 @@
   "metaDescription": "Arysec secures the data itself: discovery and classification, encryption and key management, DLP, immutable backup and tested recovery for DPDP and GDPR.",
   "cardSummary": "Discovery and classification, encryption with managed keys, tokenisation, DLP across endpoint, network and cloud, plus immutable backup and recovery tested against agreed RPO and RTO.",
   "heroHeadline": "Protection That Stays With the Data",
-  "heroSub": "Controls follow your sensitive data wherever it moves: classified at source, encrypted with keys you control, watched as it leaves, and recoverable from copies an attacker cannot reach or alter.",
+  "heroSub": "We find and label your sensitive data, encrypt it with keys you control, watch where it leaves, and keep separate backup copies that are much harder for an attacker to reach or change.",
   "definition": {
     "question": "What is data loss prevention?",
     "answer": "Data loss prevention, or DLP, is a mix of rules and software that stops sensitive information leaving your organisation by mistake or on purpose. It recognises data such as customer records, card numbers or source code, and can warn, block or record when someone emails, uploads or copies it. It works best after you have found and labelled the data that matters."
@@ -23,14 +23,14 @@
     },
     {
       "value": "Immutable",
-      "label": "Backups an attacker cannot alter"
+      "label": "Backups locked against changes"
     }
   ],
   "intro": {
     "heading": "Find It, Then Protect It",
     "paragraphs": [
       "You cannot protect data you have not found. Many organisations discover during an audit that customer records also sit in a decade of exports, a reporting database nobody owns, several shadow spreadsheets and a support ticketing system that quietly stores identity documents as attachments. Discovery tooling scans structured stores, file shares, endpoints, mailboxes and cloud object storage, matching on pattern and context together, because an Aadhaar number, a PAN, a card primary account number or a health identifier only means something alongside the fields around it. What comes back is an inventory of where regulated data actually sits, who owns each store, and which copies have no business reason to exist. Classification then attaches a label to every set, and that label is what each later control reads. Retention schedules and disposal follow directly from it. Deleting data you were never required to keep remains the cheapest security control available.",
-      "Encryption is where most programmes stop too early. Storage-level encryption with provider-managed keys defends against a stolen disk and a decommissioned array; it does nothing when an attacker holds valid application credentials, because the platform decrypts on their behalf. We start from the threat you are trying to defeat, then choose the layer: transparent database encryption for the media, column or field-level encryption for the handful of attributes that would cause real harm, and TLS 1.2 or 1.3 with current cipher suites where the transport is the exposure. Key management carries the real weight. We design a key hierarchy using envelope encryption, root keys held in a hardware security module validated to FIPS 140-2 or 140-3, customer-managed keys where the platform supports them, documented rotation and revocation, and administrative separation so that nobody who can read the data can also read the keys. Where a value never needs reversing, tokenisation or format-preserving substitution takes it out of scope, and masked or synthetic data keeps production identities away from development and analytics environments.",
+      "Encryption is where most programmes stop too early. Storage-level encryption with provider-managed keys defends against a stolen disk and a decommissioned array; it does nothing when an attacker holds valid application credentials, because the platform decrypts on their behalf. We start from the threat you are trying to defeat, then choose the layer: transparent database encryption for the media, column or field-level encryption for the handful of attributes that would cause real harm, and TLS 1.2 or 1.3 with current cipher suites where the transport is the exposure. Key management carries the real weight. We design a key hierarchy using envelope encryption, root keys held in a hardware security module validated to FIPS 140-3, customer-managed keys where the platform supports them, documented rotation and revocation, and administrative separation so that nobody who can read the data can also read the keys. Where a value never needs reversing, tokenisation or format-preserving substitution takes it out of scope, and masked or synthetic data keeps production identities away from development and analytics environments.",
       "Stopping egress and surviving a bad day are the other halves of the work. Data loss prevention runs where data leaves: endpoint agents covering removable media, print and clipboard, network inspection of mail and web upload, and API-based controls across sanctioned cloud services through a cloud access security broker, with information rights management for documents that must stay readable only to named recipients after they travel. Backups get the same scrutiny as production. We hold to three copies, two media types and one offsite, then add what ransomware made necessary: at least one immutable copy under object lock or a write-once policy, one copy genuinely offline or logically air-gapped, backup infrastructure on a separate identity plane so domain compromise does not become backup compromise, and credentials your production administrators do not hold. Recovery point and recovery time objectives are set per system with the business rather than assumed by IT, then tested by restoring, since an untested backup is only a hypothesis. Under the DPDP Act 2023 and the EU GDPR, controls of this kind are how a Data Fiduciary or controller evidences reasonable security safeguards; the governance and reporting duties layered above them belong to the privacy function rather than to this service."
     ]
   },
@@ -59,7 +59,7 @@
       },
       {
         "title": "Backup and Recovery Assurance",
-        "description": "Backup architecture reviewed against the three-two-one rule, immutable and offline copies added, database and storage hardening applied, then restores run on schedule to prove recovery point and recovery time objectives are met."
+        "description": "Backup architecture reviewed against the three-two-one rule, immutable and offline copies added, database and storage hardening applied, then restores are tested on schedule to check whether recovery point and recovery time objectives are met."
       }
     ]
   },
@@ -101,8 +101,8 @@
       "description": "Classification lets you spend heavy controls on the small share of data that warrants them, instead of applying the same expensive treatment to everything or to nothing."
     },
     {
-      "title": "Keys Beyond an Attacker's Reach",
-      "description": "Root keys held in a hardware security module, with administrative duties split, mean stolen application credentials return ciphertext rather than readable customer records."
+      "title": "Keys Kept Apart From Data",
+      "description": "Root keys sit in a hardware security module, and no one person controls both keys and data. A stolen disk or database copy is then unreadable without the keys."
     },
     {
       "title": "Recovery You Have Proven",
@@ -134,7 +134,7 @@
     },
     {
       "question": "Where does this stop and your DPO service, or our own security team, begin?",
-      "answer": "The boundary is clean. A Data Protection Officer decides lawful basis, keeps the processing record current, rules on data principal requests and decides when a breach has to be reported. This service builds the technical safeguards sitting underneath those decisions: classification, encryption, key custody, DLP, retention and recovery. Either can be bought alone. Against your internal team, we take the design and the initial build, which is concentrated work that is awkward to staff permanently, then hand over running operations with documented policies, tuning history and runbooks."
+      "answer": "A Data Protection Officer decides lawful basis, keeps the processing record, rules on data principal requests and decides when a breach must be reported. This service builds the safeguards underneath: classification, encryption, key custody, DLP, retention and recovery. Either can be bought alone. If Arysec does both, different people do each, because a DPO should not review their own work. With your internal team, we do the design and first build, then hand over with documented policies, tuning history and runbooks."
     },
     {
       "question": "Is new software required, and what is left with us when you finish?",

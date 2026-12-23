@@ -23,7 +23,7 @@
     "paragraphs": [
       "Buying training by the course usually produces a schedule that satisfies a budget line and misses the actual risk. We start the other way round: what would hurt this organisation, who is in a position to prevent it, and what is the smallest programme that changes their behaviour.",
       "For most organisations that means awareness and phishing drills for everyone, one technical track for the team that builds or runs the systems, and a leadership briefing so the people funding the programme understand what they are funding. Certification tracks come in when there is a specific compliance driver.",
-      "Programmes are quoted per cohort rather than per head, so training the whole team costs the same as training half of it. That is deliberate: per-seat pricing is why organisations train the people who can spare the time rather than the people who need it."
+      "Programmes are quoted per cohort, not per head, so a full group costs the same as a half-full one. You can send the people who need the training, not only the people who can spare the time."
     ]
   },
   "formats": {
@@ -43,7 +43,7 @@
       },
       {
         "title": "Blended Programmes",
-        "description": "A live core session, self-paced reinforcement, and quarterly drills. This is what most annual programmes settle into after the first cycle."
+        "description": "A live core session, self-paced reinforcement, and quarterly drills. This suits organisations that want training spread through the year."
       },
       {
         "title": "Train the Trainer",
@@ -113,7 +113,7 @@
   "faqs": [
     {
       "question": "What is the minimum engagement?",
-      "answer": "A single cohort. Plenty of organisations start with one awareness session or one tabletop exercise, see whether the approach lands, and build a programme from there. We would rather you started small than committed to an annual plan on a first conversation."
+      "answer": "A single cohort. You can start with one awareness session or one tabletop exercise, see whether it works for you, and build a programme from there. We would rather you started small than committed to an annual plan on a first conversation."
     },
     {
       "question": "How much notice do you need?",
@@ -125,11 +125,11 @@
     },
     {
       "question": "Do you work with our existing LMS?",
-      "answer": "Self-paced material is delivered as SCORM packages that drop into most systems, and we have delivered into Moodle, Microsoft Viva Learning and several commercial platforms. If your LMS is unusual, we will test a package before you commit."
+      "answer": "Self-paced material is delivered as SCORM packages, a standard format that most learning systems accept. Tell us which system you use and we will test a package before you commit."
     },
     {
       "question": "What if training is not actually the answer?",
-      "answer": "We will say so. If people are clicking links because there is no email filtering, or bypassing a process because the process is unusable, more training will not help. That conversation happens at scoping, and it sometimes ends with us recommending a consulting engagement instead of a cohort."
+      "answer": "We will say so. If people are clicking links because there is no email filtering, or bypassing a process because the process is unusable, more training will not help. We have that conversation at scoping. If you need a control fixed first, that is work for your own team or a consultant, and we will tell you before you book a cohort."
     }
   ]
 }

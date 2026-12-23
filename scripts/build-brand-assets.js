@@ -55,7 +55,7 @@ function socialCard(site) {
   const copy = academy
     ? {
         label: 'Academy',
-        aria: 'Arysec Academy — Cybersecurity Training and Certification',
+        aria: 'Arysec Academy: Cybersecurity Training for Organisations',
         line1: 'Train the People.',
         line2: 'Reduce the Risk.',
         services:

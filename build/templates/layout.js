@@ -144,6 +144,7 @@ function renderFooter(ctx) {
           <a href="/" class="brand" aria-label="${esc(c.name)} — Home">${BRAND_MARK('Foot')}${BRAND_TEXT(ctx.config)}
           </a>
           <p class="footer-blurb">${esc(c.tagline)} Headquartered in ${esc(c.city)}, delivering across ${esc(c.country)} and worldwide.</p>
+          ${c.companyNote ? `<p class="footer-blurb">${esc(c.companyNote)}</p>` : ''}
           <div class="footer-contact">
             <a href="${esc(c.phoneHref)}">${icon('phone')}<span>${esc(c.phoneDisplay)}</span></a>
             <a href="mailto:${esc(c.email)}">${icon('mail')}<span>${esc(c.email)}</span></a>
@@ -156,7 +157,7 @@ function renderFooter(ctx) {
         </div>`)}
       </div>
       <div class="footer-bottom">
-        <p>&copy; <span id="year">${ctx.config.company.established}</span> ${esc(c.name)}. All rights reserved.</p>
+        <p>&copy; <span id="year">${ctx.config.company.established}</span> ${esc(c.legalName)}. All rights reserved.</p>
         <p class="footer-legal">${ctx.config.legalLinks
           .map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`)
           .join(' <span aria-hidden="true">&middot;</span> ')}</p>
@@ -171,8 +172,8 @@ function renderCookieBanner(ctx) {
   <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie notice" aria-live="polite" hidden>
     <div class="cookie-inner">
       <p>
-        We use strictly necessary cookies to run this site. Our visitor measurement is cookieless
-        and stores nothing on your device. We do not use advertising or cross-site tracking cookies.
+        This site sets no advertising or tracking cookies. When you close this message, we store a small note in your
+        browser so it does not come back. Our visitor count is cookieless.
         <a href="${esc(cookiePolicy)}">Read our Cookie Policy</a>.
       </p>
       <div class="cookie-actions">

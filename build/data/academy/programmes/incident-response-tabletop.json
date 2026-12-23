@@ -34,7 +34,7 @@
     "paragraphs": [
       "Almost every organisation has an incident response plan. Very few have found out what happens when the person named in it is on leave, when the contact list lives on the file server that is now encrypted, or when legal and communications disagree about what to tell customers while the clock is running.",
       "A tabletop exercise puts your actual team in a room with a scenario that unfolds over time. Injects arrive on a schedule — a journalist calls, the backup restore fails, a regulator's deadline appears — and the group has to decide, out loud, with the information they actually have.",
-      "The output is not a certificate. It is a findings report listing what broke, ordered by how much it would have cost, with an owner and a date against each item. Organisations that run these twice a year respond measurably faster, because the first thirty minutes have already been rehearsed."
+      "The output is not a certificate. It is a findings report listing what broke, ordered by how much it would have cost, with an owner and a date against each item. Teams that rehearse know who to call and who decides, so the first thirty minutes of a real incident are less confused."
     ]
   },
   "outcomes": {
@@ -132,7 +132,7 @@
     },
     {
       "question": "Is this a live simulation against our systems?",
-      "answer": "No. A tabletop is discussion-based, so nothing touches production and nobody is on call. If you want a technical exercise against live systems, that is a red team or purple team engagement and is scoped through the main Arysec practice."
+      "answer": "No. A tabletop is discussion-based, so nothing touches production and nobody is on call. If you want a technical exercise against live systems, that is a red team engagement, which Arysec Academy does not run. Arysec Consultancy LLP, a separate company, offers it."
     },
     {
       "question": "How often should we run one?",

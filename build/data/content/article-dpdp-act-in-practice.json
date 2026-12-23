@@ -7,9 +7,9 @@
   "excerpt": "India's DPDP Act 2023 is now backed by notified Rules and a commencement timetable. A practitioner's read on notice, consent, data principal rights, breach intimation, Significant Data Fiduciary duties and the readiness work that has to happen first.",
   "readingTime": "7 min read",
   "keyTakeaways": [
-    "Core DPDP obligations commence 13 May 2027. The Consent Manager registration framework came first and has applied since 13 November 2026.",
+    "The main DPDP duties start on 13 May 2027. Consent Manager registration came earlier and has applied since 13 November 2026.",
     "Consent must be free, specific, informed and unambiguous, and the itemised notice behind it is where most Indian privacy notices fail.",
-    "Breach intimation carries no harm threshold, and its seventy-two hour report clock runs alongside the CERT-In six-hour reporting duty.",
+    "You must report every personal data breach, however small the harm. A detailed report is due to the Board within 72 hours, on top of the six-hour report to CERT-In.",
     "Start with data discovery and processing records; notice rewrites and rights workflows built on guesswork will not survive an inquiry."
   ],
   "sections": [
@@ -84,7 +84,7 @@
       "heading": "Transfers, retention and what failure costs",
       "paragraphs": [
         "The Act takes a permissive default on cross-border transfer. Section 16 allows processing outside India except in countries the Central Government restricts by notification, a negative list rather than an adequacy regime. The qualification matters more than the rule: nothing there displaces a law providing higher protection, so Reserve Bank of India payment data localisation and sectoral requirements still bind you.",
-        "Retention is purpose-bound for most organisations. Erase when consent is withdrawn or as soon as it is reasonable to assume the purpose is no longer served, whichever is earlier, and make your processors erase too. Three classes of large platform get a fixed cap instead: e-commerce and social media intermediaries above two crore users, and online gaming intermediaries above fifty lakh, must erase three years after last engagement, with advance notice.",
+        "Retention is purpose-bound for most organisations. Erase when consent is withdrawn or as soon as it is reasonable to assume the purpose is no longer served, whichever is earlier, and make your processors erase too. Three classes of large platform get a fixed cap instead: e-commerce and social media platforms with at least two crore registered users in India, and online gaming platforms with at least fifty lakh, must erase most personal data three years after the person's last contact or the start of the Rules, whichever is later, and must warn the person at least 48 hours before. The Rules also set a floor: certain personal data, traffic data and processing logs must be kept for at least one year.",
         "Penalties are financial rather than criminal, and graded by failure. Inadequate security safeguards carry the highest ceiling, up to Rs 250 crore, followed by failure to intimate a breach and breaches of the children's data duties at up to Rs 200 crore each, Significant Data Fiduciary duties at up to Rs 150 crore, and a residuary category of up to Rs 50 crore for most other breaches. The Board sets quantum by gravity, duration, repetition, mitigation and proportionality, which is why documenting your effort matters even where you fall short."
       ]
     },
@@ -92,7 +92,7 @@
       "heading": "A readiness sequence that survives contact",
       "paragraphs": [
         "The sequence below is ordered by dependency, not ease. Rewriting notices before you know what you hold is how these programmes stall, because you cannot describe processing you cannot enumerate.",
-        "Test the rights process with real requests against real accounts before commencement, timing each step. Keep evidence as you go, because when the Board weighs proportionality your contemporaneous records are the only version of events that carries weight."
+        "Test the rights process with real requests against real accounts before commencement, timing each step. Keep evidence as you go. If the Board ever looks into a problem, records made at the time are your best proof of what you did."
       ],
       "list": [
         "Data discovery across production systems, warehouses, analytics tools, SaaS platforms, shared drives and backups, with owner interviews closing what scanning misses",

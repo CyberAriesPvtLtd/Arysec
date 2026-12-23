@@ -15,9 +15,9 @@
     {
       "heading": "What This Policy Covers",
       "paragraphs": [
-        "This policy applies to the Arysec website, to the enquiries and applications you send us through it, and to the personal data we handle for our own purposes as a business. It covers visitors to the site, prospective and current clients, people who request our published resources, newsletter subscribers, and candidates who apply for a role with us.",
+        "This policy covers www.arysec.in, which Arysec Consultancy LLP runs. It applies to the enquiries and applications you send us through the site, and to the personal data we handle for our own purposes as a business. Arysec Academy LLP is a separate company that runs academy.arysec.in. It follows this policy too, and is responsible for the personal data you send through that site. The two companies share the email address info@arysec.in and the phone number +91 90048 57727, so people at Arysec Consultancy LLP may see an enquiry you send to the Academy. It covers visitors to the site, prospective and current clients, people who request our published resources, newsletter subscribers, and candidates who apply for a role with us.",
         "It does not cover personal data that sits inside a client's own systems and that we access only to deliver a service under contract. That data stays under the client's control, and the client's own privacy notice governs it. A separate section below explains how we treat such data.",
-        "Our website sometimes links to material published by other organisations. We do not control how those organisations handle personal data, so read their own privacy notices before you share anything with them."
+        "Our website may link to material published by other organisations. We do not control how those organisations handle personal data, so read their own privacy notices before you share anything with them."
       ]
     },
     {
@@ -31,9 +31,10 @@
         "Resource requests: the name, email address and organisation you give us when you ask for a whitepaper, checklist or similar document.",
         "Careers applications: your CV, contact details, work history, qualifications, and any covering note or portfolio link you send.",
         "Newsletter sign-ups: your email address, which is the only field the sign-up form has.",
+        "Staff joining forms: if you are joining us as an employee or intern, your contact details, date of birth, emergency contact, education and work history, bank account, PAN and statutory details, and copies of your identity, address and qualification documents. We use these only for HR, payroll and legal duties, and keep them in Google Sheets and Google Drive.",
         "Correspondence: the content of emails, call notes and meeting notes created when you contact us directly.",
         "Server logs: your IP address, browser type and version, operating system, referring page, the pages you viewed, and the date and time of each request.",
-        "Cookies and similar storage: the record of the cookie choice you made, and, where analytics is running and you have agreed to it, aggregated information about how the site is used."
+        "Browser storage and visit counts: a note in your browser that you closed the cookie notice, and cookieless visit counts such as the page viewed, the referring site, the country and the type of device."
       ]
     },
     {
@@ -45,7 +46,7 @@
       ],
       "list": [
         "Responding to enquiries and preparing proposals, so that we can answer your question and scope the work you asked about.",
-        "Delivering the resources you requested, and following up once to check whether the material was useful.",
+        "Sending you the resources you requested.",
         "Assessing job applications, arranging interviews, and keeping a record of our hiring decisions.",
         "Sending the newsletter and other marketing you have opted in to, until you tell us to stop.",
         "Keeping the website available and secure, which includes detecting abuse, debugging faults and blocking automated attacks.",
@@ -56,9 +57,9 @@
     {
       "heading": "Cookies, Analytics and Server Logs",
       "paragraphs": [
-        "Our website uses a small amount of browser storage, in two categories. The strictly necessary category keeps the site working, holds the record of the cookie choice you made, and supports the protection sitting in front of the site and its forms. The analytics category is optional, and anything in it is set only where you have agreed through our consent control, or where the law that applies to you permits measurement without consent. Our cookie policy describes both categories in detail.",
-        "We do not currently run an analytics provider on this site. If we add one, it will sit behind the consent control, we will configure it to gather as little as the purpose needs, and we will not attempt to identify you from it or match it against your enquiry records.",
-        "You can clear or block cookies and other browser storage through your browser settings at any time. Clearing this site's stored data also clears the answer you gave to our consent control, so you will be asked again on your next visit. Blocking strictly necessary storage may stop parts of the site from working. Server logs are separate: they are generated automatically for security and diagnostics, and they are kept apart from marketing data."
+        "Our website stores one small item in your browser: a note that you have closed the cookie notice. It holds nothing about you. We set no advertising or tracking cookies. Our cookie policy explains this in more detail.",
+        "We count visits using a tool supplied by our hosting provider, Vercel. It runs on every visit. It sets no cookie and stores nothing on your device. Each visit is counted using a code worked out from the request itself, and that code is discarded after 24 hours. We do not use it to identify you or match it with your enquiry.",
+        "You can clear or block cookies and other browser storage through your browser settings at any time. If you clear this site's stored data, or block it, the cookie notice will appear again on your next visit. Everything else will still work. Server logs are separate: they are generated automatically for security and diagnostics, and they are kept apart from marketing data."
       ]
     },
     {
@@ -73,13 +74,13 @@
       "heading": "How Long We Keep Personal Data",
       "paragraphs": [
         "We keep personal data for as long as the purpose it was collected for still applies, and then for any further period the law requires. Because the correct period depends on the type of record and the obligation attached to it, we set retention periods internally by category rather than applying one figure across everything.",
-        "Under the DPDP Act 2023 we must erase personal data once you withdraw consent, or once the purpose it was collected for has ended, unless a law requires us to keep it. We apply that rule as a matter of routine and not only when someone asks.",
+        "From 13 May 2027 the DPDP Act 2023 requires us to erase personal data once you withdraw consent, or once the purpose it was collected for has ended, unless a law requires us to keep it. We already work this way.",
         "The general pattern we follow is set out below."
       ],
       "list": [
         "Enquiry and proposal records stay with us while a commercial conversation is live, and for a limited period afterwards so that we can pick the discussion back up.",
         "Contract, invoicing and tax records are held for the minimum period Indian law requires for books of account and related documents.",
-        "Unsuccessful job applications are kept for a short window in case a suitable role opens, then deleted unless you have asked us to hold them longer.",
+        "Unsuccessful job applications are deleted once recruitment for the role has finished, unless you have asked us to keep them longer.",
         "Newsletter records last until you unsubscribe, together with the record of when and how you subscribed.",
         "Server logs are rotated and deleted on a routine cycle, apart from entries preserved for an open security investigation.",
         "Client engagement data is returned or destroyed at the end of the engagement, in line with the contract that governs it."
@@ -92,10 +93,10 @@
         "Every processor we use is bound by a written agreement that limits them to our instructions, imposes confidentiality, and requires security measures appropriate to the data. If the ownership of our business ever changes, personal data may transfer to the acquiring entity, and we will tell you if that happens and what it means for you. The categories of recipient are these:"
       ],
       "list": [
-        "Hosting and infrastructure providers, who run the servers and content delivery network behind this website.",
+        "Our hosting provider, which runs the servers and content delivery network behind this website, handles the forms you send and supplies our cookieless visit count.",
         "Email delivery and communication providers, who transmit our replies, resource downloads and newsletter.",
-        "Analytics providers, where analytics is running, who process website usage data on our instructions and nothing more.",
         "Recruitment and applicant tracking tools, where those are used to manage job applications.",
+        "Google, which stores our staff joining records.",
         "Professional advisers such as accountants, auditors and lawyers, where they need the data in order to advise us.",
         "Government bodies, regulators, courts and law enforcement agencies, where a legal obligation requires disclosure."
       ]
@@ -103,7 +104,7 @@
     {
       "heading": "International Transfers",
       "paragraphs": [
-        "Some of the providers described above operate infrastructure outside India, so your personal data may be stored or processed in another country. We prefer providers that can host data in India, or in a jurisdiction with a recognised data protection framework, and we check where data will sit before we adopt a service.",
+        "Some of the providers described above operate infrastructure outside India, so your personal data may be stored or processed in another country. The website's form service may run on servers outside India, including in the United States, so what you send us may pass through them before it reaches our mailbox.",
         "The DPDP Act 2023 permits transfer of personal data outside India except to territories that the Central Government restricts by notification. We track those notifications and adjust our arrangements if a restriction affects a provider we use.",
         "For personal data protected by the GDPR, transfers outside the European Economic Area are made under an adequacy decision where one exists, and otherwise under Standard Contractual Clauses together with any additional safeguards the particular transfer requires. Ask us and we will tell you which mechanism applies to a given transfer."
       ]
@@ -120,7 +121,7 @@
         "Access restricted to the people whose work requires it, using unique accounts, role-based permissions and multi-factor authentication on administrative access.",
         "Logging and monitoring of administrative activity, with alerting on unusual behaviour.",
         "Patching and hardening of servers, endpoints and applications on a defined cycle.",
-        "Backups taken regularly and tested by restoration, so that data survives failure or attack.",
+        "Backups of our business systems. Messages you send through our forms reach us by email, and the website's own copy is temporary.",
         "Vetting of suppliers before we adopt them, and periodic review of the ones we continue to use.",
         "Training for our team on handling personal data, recognising phishing, and secure working practices."
       ]
@@ -128,7 +129,7 @@
     {
       "heading": "Your Rights Under India's DPDP Act 2023",
       "paragraphs": [
-        "If you are a Data Principal under the DPDP Act 2023, the Act gives you a set of rights over personal data we process on the basis of your consent or of a legitimate use.",
+        "The DPDP Act 2023 gives individuals, which it calls Data Principals, a set of rights over their personal data. These rights apply by law from 13 May 2027. You can use them with us now.",
         "The Act also asks Data Principals to provide authentic information and to avoid raising false or frivolous complaints. Where we cannot satisfy ourselves about your identity, we may ask for further information before we act on a request. The rights are these:"
       ],
       "list": [
@@ -163,7 +164,7 @@
         "Send your request to info@arysec.in with enough detail for us to find your records. Tell us what you would like done and, where it matters, which website form or engagement your data came from. You can also call +91 90048 57727 during office hours, and we will confirm the request in writing so that both sides have a record of it.",
         "We acknowledge requests, verify identity by proportionate means, and respond within the period the applicable law allows. There is no charge for a reasonable request. Where a request is manifestly unfounded or excessive we may charge a reasonable fee or decline to act, and we will explain that decision to you.",
         "Grievances about the way we have handled your personal data go to our Grievance Officer, contactable at info@arysec.in or on +91 90048 57727. Put the words Grievance Officer in the subject line, or state them at the start of the call, so that the message is routed correctly. Direct resolution is our preferred route, and we would rather fix a problem than have you escalate it.",
-        "If our response does not satisfy you, you can complain to the Data Protection Board of India under the DPDP Act 2023, or, where the GDPR applies to you, to the supervisory authority in your country. Coming to us first does not affect your right to approach a regulator at any stage."
+        "If our response does not satisfy you, you can complain to the Data Protection Board of India once those provisions of the DPDP Act 2023 apply, from 13 May 2027. The Act asks you to raise the matter with us first. Where the GDPR applies to you, you can complain to the supervisory authority in your country at any time."
       ]
     },
     {

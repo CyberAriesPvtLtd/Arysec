@@ -149,8 +149,8 @@ ${C.pageHero({
             <p class="section-eyebrow">Apply</p>
             <h2>Send Us Your Application</h2>
             <p>
-              Attach your CV and tell us which role interests you. We read every application and reply either
-              way, usually within a week.
+              Attach your CV and tell us which role interests you. We read every application and aim to
+              reply within a week.
             </p>
             <p>
               You can also email us directly at
@@ -159,15 +159,15 @@ ${C.pageHero({
             <div class="note-panel">
               <span class="note-icon">${icon('shield-check')}</span>
               <p>
-                We handle applicant data under our <a href="/privacy-policy/">Privacy Policy</a>. CVs are stored
-                securely, accessible only to the hiring team, and deleted once the recruitment process concludes
-                unless you ask us to keep them on file.
+                We handle applicant data under our <a href="/privacy-policy/">Privacy Policy</a>. Your CV is sent by email to our hiring team and is
+                not kept on the website. We delete it once recruitment for the role has finished, unless you ask us
+                to keep it on file.
               </p>
             </div>
           </div>
           <form class="contact-form reveal delay-1" id="careersForm" novalidate enctype="multipart/form-data"
                 data-endpoint="/api/careers"
-                data-success="Thank you — your application has been received. We will be in touch within a week.">
+                data-success="Thank you — your application has been received. We aim to reply within a week.">
             <div class="form-row">
               <div class="form-field">
                 <label for="c-name">Full Name <span class="req" aria-hidden="true">*</span></label>
@@ -230,7 +230,7 @@ ${antiSpamFields()}
 
 ${C.ctaBanner({
   title: 'Not the Right Time?',
-  text: 'Send your CV anyway. We keep good people in mind and roles open up regularly.',
+  text: 'Send your CV anyway, and tell us if we may keep it on file for future roles.',
   actions: C.btn(`mailto:${company.careersEmail}`, company.careersEmail, 'btn-light'),
 })}`;
 

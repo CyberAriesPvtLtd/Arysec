@@ -25,8 +25,8 @@ module.exports = function homePage(ctx) {
         <p class="hero-sub">
           ${esc(company.name)} is an IT and information security firm built around a team of ${esc(company.teamSize)}
           certified professionals. From virtual CISO leadership and data protection officer services to penetration
-          testing, managed IT, and internal audit, we help organisations govern risk, meet regulation, and operate
-          without interruption.
+          testing, managed IT, and internal audit, we help organisations manage risk, prepare for
+          regulation and keep their systems running well.
         </p>
         <div class="hero-actions reveal delay-3">
           ${C.btn('/services/', 'Explore Our Services', 'btn-primary')}
@@ -104,8 +104,8 @@ module.exports = function homePage(ctx) {
             </p>
             <p>
               We work from our Mumbai headquarters with clients across India and international markets,
-              combining recognised frameworks with hands-on engineering to deliver outcomes that stand up to
-              scrutiny — from the boardroom to the audit floor.
+              combining recognised frameworks with hands-on engineering, so your board and your auditors
+              can see what was done and why.
             </p>
             <a href="/about/" class="text-link">More about our team <span aria-hidden="true">&rarr;</span></a>
           </div>
@@ -127,7 +127,7 @@ module.exports = function homePage(ctx) {
       <div class="container">
         ${C.sectionHead({
           eyebrow: 'What Sets Us Apart',
-          title: 'Why Clients Stay With Us',
+          title: 'What You Can Expect From Us',
         })}
         <div class="grid-4">
           ${each(
@@ -147,7 +147,7 @@ module.exports = function homePage(ctx) {
         ${C.sectionHead({
           eyebrow: 'Industries',
           title: 'Sector Experience That Shortens the Learning Curve',
-          sub: 'We already know the threats, regulators, and operational constraints of the sectors we serve.',
+          sub: 'The sectors we focus on, and the threats and rules that matter in each one.',
         })}
         <div class="industry-grid">
           ${each(
@@ -174,7 +174,7 @@ module.exports = function homePage(ctx) {
       <div class="container">
         ${C.sectionHead({
           eyebrow: 'Case Studies',
-          title: 'Work We Have Delivered',
+          title: 'How Typical Engagements Run',
           sub: ctx.content['case-studies'].disclaimer,
         })}
         <div class="grid-3">

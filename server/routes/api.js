@@ -224,7 +224,7 @@ router.post('/contact', formLimiter(), originCheck, async (req, res, next) => {
     return confirmReceipt(
       res,
       sent,
-      'Thank you — your enquiry has been received. Our team will respond within one business day.'
+      'Thank you. We have received your enquiry and aim to reply within one business day.'
     );
   } catch (err) {
     return next(err);
@@ -292,7 +292,7 @@ router.post('/academy-enquiry', formLimiter(), originCheck, async (req, res, nex
     return confirmReceipt(
       res,
       sent,
-      'Thank you — your enquiry has been received. We will come back to you within one business day.'
+      'Thank you. We have received your enquiry and aim to reply within one business day.'
     );
   } catch (err) {
     return next(err);
@@ -343,7 +343,7 @@ router.post('/resource-request', formLimiter(), originCheck, async (req, res, ne
     });
     if (sent) markNotified(result.lastInsertRowid);
 
-    return confirmReceipt(res, sent, 'Thank you — we will email your copy shortly.');
+    return confirmReceipt(res, sent, 'Thank you. We have your request and will email you.');
   } catch (err) {
     return next(err);
   }
@@ -489,7 +489,7 @@ router.post(
       return confirmReceipt(
         res,
         sent,
-        'Thank you — your application has been received. We will be in touch within a week.',
+        'Thank you. We have received your application and aim to reply within a week.',
         config.mail.careersTo
       );
     } catch (err) {

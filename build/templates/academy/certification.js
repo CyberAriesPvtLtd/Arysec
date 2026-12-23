@@ -57,7 +57,7 @@ ${C.pageHero({
         ${C.sectionHead({
           eyebrow: 'Tracks',
           title: 'Programmes That End in an Assessment',
-          sub: 'Workforce awareness and leadership sessions produce attendance records. These three are assessed.',
+          sub: 'These three end in a written paper and an applied submission. Our two technical courses give a certificate for completing an assessed lab. Awareness and leadership sessions produce attendance records.',
         })}
         <div class="services-grid">
           ${each(tracks, (p, i) => {
@@ -93,7 +93,7 @@ ${C.pageHero({
 
 ${C.ctaBanner({
   title: 'Need Assessed Evidence of Competence?',
-  text: 'Tell us who needs certifying and what the driver is — an audit, a customer questionnaire, or a genuine skills gap. The answer is different for each.',
+  text: 'Tell us who needs training and why: an audit, a customer questionnaire or a skills gap. The answer is different for each.',
   actions:
     C.btn('/contact/', 'Talk to the Academy', 'btn-light') +
     C.btn('/programmes/', 'Browse Programmes', 'btn-outline'),

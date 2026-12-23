@@ -32,14 +32,14 @@
   "intro": {
     "heading": "A Vulnerability You Have Exploited Is One You Stop Writing",
     "paragraphs": [
-      "Developers already know SQL injection is bad. What they usually have not done is take a parameterless query, extract a table, and then see how the ORM they use every day quietly reintroduces the same hole when someone builds a dynamic filter. Ten minutes of that changes code review habits more than an hour of guidance.",
+      "Developers already know SQL injection is bad. What they usually have not done is take a query built from raw user input, extract a table, and then see how the ORM they use every day quietly reintroduces the same hole when someone builds a dynamic filter. Ten minutes of that changes code review habits more than an hour of guidance.",
       "Every lab runs in the language and framework your team actually ships. A Spring Boot team works in Spring Boot; a Django team works in Django. The vulnerability classes are the same, but the idioms, the safe APIs and the traps differ, and the traps are the point.",
       "Each lab has three stages: exploit it, fix it, and write the test that fails on the vulnerable version. That last stage is what turns a training day into something your pipeline keeps enforcing after everyone has gone back to their sprint."
     ]
   },
   "outcomes": {
     "heading": "What Your Engineering Team Gains",
-    "intro": "The measurable outcome is fewer findings of the same class in the next penetration test, and shorter remediation cycles when findings do appear.",
+    "intro": "The aim is fewer findings of the same type in your next penetration test, and quicker fixes when findings do appear.",
     "items": [
       "Working knowledge of the OWASP Top 10 in your own framework's idioms",
       "A secure code review checklist tuned to your stack",
@@ -99,7 +99,7 @@
   ],
   "benefits": [
     {
-      "title": "Cheaper Penetration Tests",
+      "title": "Less Time Spent Fixing Findings",
       "description": "A report full of injection and access control findings costs the same to produce as a clean one, but the remediation cycle is where the money and the delay go."
     },
     {
@@ -112,7 +112,7 @@
     },
     {
       "title": "Evidence for Annex A 8.28",
-      "description": "ISO 27001's secure coding control expects developer competence and defined practices. Attendance records and a published checklist answer it directly."
+      "description": "Annex A 8.28 asks you to apply secure coding principles. Attendance records and a team checklist are useful evidence that you do."
     }
   ],
   "whoItsFor": [

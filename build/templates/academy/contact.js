@@ -24,7 +24,7 @@ ${C.pageHero({
   eyebrow: 'Contact',
   title: 'Scope a',
   titleAccent: 'Programme',
-  sub: 'Tell us who needs training, roughly how many people, and what prompted the question. We respond to every enquiry within one business day.',
+  sub: 'Tell us who needs training, roughly how many people, and what prompted the question. We aim to reply within one business day.',
 })}
 
     <section class="section">
@@ -45,7 +45,7 @@ ${C.pageHero({
             </div>
             <div class="contact-item">
               <span class="contact-icon">${icon('pin')}</span>
-              <div><h2>Delivered From</h2><p>${esc(company.name)}<br>${esc(company.addressLine)}</p></div>
+              <div><h2>Office</h2><p>${esc(company.legalName)}<br>${esc(company.addressLine)}</p></div>
             </div>
             <div class="contact-item">
               <span class="contact-icon">${icon('globe')}</span>
@@ -53,14 +53,14 @@ ${C.pageHero({
             </div>
             <div class="contact-item">
               <span class="contact-icon">${icon('briefcase')}</span>
-              <div><h2>Consulting</h2><p>Need the control fixed rather than the training delivered? Our affiliate, Arysec Consultancy, offers <a href="${esc(
+              <div><h2>Consulting</h2><p>Need the control fixed rather than the training delivered? Arysec Consultancy LLP, a separate company, offers <a href="${esc(
                 company.affiliateSite
               )}/services/">security consulting</a>.</p></div>
             </div>
           </div>
 
           <form class="contact-form reveal delay-1" id="academyForm" novalidate
-                data-endpoint="/api/academy-enquiry" data-success="Thank you — your enquiry has been received. We will come back to you within one business day.">
+                data-endpoint="/api/academy-enquiry" data-success="Thank you. We have received your enquiry and aim to reply within one business day.">
             <h2 class="form-title">Training Enquiry</h2>
             <div class="form-row">
               <div class="form-field">
@@ -110,7 +110,7 @@ ${C.pageHero({
             <div class="form-field form-consent">
               <label class="checkbox-label">
                 <input type="checkbox" id="consent" name="consent" value="yes" required>
-                <span>I consent to ${esc(company.name)} storing and using these details to respond to my
+                <span>I consent to ${esc(company.legalName)} storing and using these details to respond to my
                 enquiry, as described in the <a href="${esc(
                   company.cookiePolicyHref.replace('/cookie-policy/', '/privacy-policy/')
                 )}">Privacy Policy</a>. <span class="req" aria-hidden="true">*</span></span>
@@ -127,8 +127,8 @@ ${antiSpamFields()}
 
 ${C.ctaBanner({
   title: 'Not Sure Training Is the Answer?',
-  text: 'If the problem is a missing control rather than a knowledge gap, we will say so — and the Arysec consulting practice can pick it up instead.',
-  actions: C.btn(`${company.affiliateSite}/contact/`, 'Arysec Consultancy (Consulting)', 'btn-light'),
+  text: 'If the problem is a missing control rather than a knowledge gap, we will say so. Arysec Consultancy LLP, a separate company, offers consulting for that.',
+  actions: C.btn(`${company.affiliateSite}/contact/`, 'Contact Arysec Consultancy LLP', 'btn-light'),
 })}`;
 
   return {

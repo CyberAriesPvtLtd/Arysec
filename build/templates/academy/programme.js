@@ -67,7 +67,12 @@ ${C.answerBlock(d.definition)}
           <span class="chip">Format: ${esc(d.format)}</span>
           <span class="chip">Duration: ${esc(d.duration)}</span>
           <span class="chip">Audience: ${esc(d.level)}</span>
-        </div>
+        </div>${
+          entry.category === 'Certification Tracks'
+            ? `
+        <div class="note-panel"><p>The certificate for this course is issued by ${esc(company.legalName)}. It is our own certificate. It is not an accredited personnel certification, and it is not issued by or for a scheme such as IRCA, PECB or Exemplar Global.</p></div>`
+            : ''
+        }
       </div>
     </section>
 
@@ -166,7 +171,6 @@ ${C.ctaBanner({
             '@type': 'CourseInstance',
             courseMode: ['onsite', 'online'],
             courseWorkload: d.duration,
-            instructor: schema.orgRef(company),
           },
         ],
       },

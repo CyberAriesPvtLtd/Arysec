@@ -31,13 +31,12 @@ ${C.pageHero({
             <h2>Built to Make Security Practical</h2>
             <p>
               Too many organisations are told what is wrong with their security and left to work out what to do
-              about it. Arysec was formed to close that gap — pairing rigorous assessment with the engineering
-              and leadership capacity to actually fix what we find.
+              about it. Arysec was formed to close that gap. We assess, and we have the engineers to help fix what we find.
+              When the fixed work needs an audit, someone else should do it.
             </p>
             <p>
-              We operate as an extension of our clients' teams. That means owning outcomes rather than issuing
-              reports: standing up a compliance function, sitting in the board pack, taking the call at 2am when
-              something goes wrong.
+              We work alongside our clients' teams. That can mean setting up a compliance function, presenting to the
+              board, or, for retainer clients, taking the call at 2am when something goes wrong.
             </p>
             <p>
               Today we deliver governance, security, and IT services from ${esc(company.city)} to clients across
@@ -134,7 +133,7 @@ ${C.pageHero({
         ${C.sectionHead({
           eyebrow: 'Our Team',
           title: '50+ Certified Security Professionals',
-          sub: 'Every engagement is staffed by practitioners holding advanced, internationally recognised certifications — not generalists learning on your environment.',
+          sub: 'Our team holds the internationally recognised certifications listed below. We tell you who will work on your project before it starts.',
         })}
         <div class="grid-3">
           ${each(

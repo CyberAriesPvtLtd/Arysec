@@ -104,7 +104,7 @@
     },
     {
       "title": "Detection Where There Was None",
-      "description": "A surprising number of organisations discover during this course that audit logging was never enabled in a region they have been using for two years."
+      "description": "Audit logging is often left off in regions nobody checks. The labs show your team how to find those gaps in your own accounts."
     },
     {
       "title": "Least Privilege That Ships",
@@ -128,7 +128,7 @@
     },
     {
       "question": "Can the labs run in our own accounts?",
-      "answer": "We strongly prefer our sandbox. Planting deliberate misconfigurations in your environment creates real risk and real cleanup. What we can do is a separate configuration review of your estate afterwards, which is usually the thing people actually want."
+      "answer": "We strongly prefer our sandbox. Planting deliberate misconfigurations in your environment creates real risk and real cleanup. If you want your own cloud accounts reviewed, that is consulting work, not training. Arysec Consultancy LLP, a separate company, offers it."
     },
     {
       "question": "Does this cover Kubernetes?",

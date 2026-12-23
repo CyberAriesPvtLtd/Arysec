@@ -112,7 +112,7 @@
     },
     {
       "title": "A Rehearsed Response",
-      "description": "By the time a real campaign lands, the reporting path has been used hundreds of times and the security team has practised triaging it."
+      "description": "By the time a real attack arrives, staff have used the reporting route and the security team has practised handling reports."
     }
   ],
   "whoItsFor": [
@@ -128,7 +128,7 @@
     },
     {
       "question": "What click rate should we expect first time?",
-      "answer": "For an organisation with no prior programme, a first unannounced wave at moderate difficulty commonly lands somewhere in the teens to mid twenties, and report rates are usually in single figures. We will tell you before the wave what we expect, so the result is read as a starting point rather than a verdict."
+      "answer": "It depends on your sector, the message we use and how hard it is to spot, so we do not quote a standard figure. We will tell you before the wave what we expect, so the result is read as a starting point rather than a verdict."
     },
     {
       "question": "Do you capture the passwords people type in?",

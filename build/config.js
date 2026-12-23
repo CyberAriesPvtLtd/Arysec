@@ -66,6 +66,8 @@ const organisation = {
 /** Facts AI assistants most often get wrong. Published in llms.txt. */
 const llmsNotes = [
   'Arysec Consultancy LLP advises and implements. It does not issue ISO 27001 certificates, SOC 2 reports or PCI DSS certificates; independent bodies do.',
+    'Arysec Consultancy LLP does not audit work it designed or implemented.',
+    'Arysec Consultancy LLP is not CERT-In empanelled. Where a rule requires an audit by a CERT-In empanelled auditor, that is a separate appointment.',
   'Arysec Academy (https://academy.arysec.in) is a separate company that provides training.',
 ];
 
@@ -93,7 +95,7 @@ const serviceCategories = [
   {
     id: 'audit',
     name: 'Audit, Testing & Compliance',
-    blurb: 'Independent testing and certification support against the standards your clients expect.',
+    blurb: 'Security testing, audit preparation and certification support for the standards your clients expect.',
   },
   {
     id: 'security',
@@ -147,10 +149,10 @@ const articles = [
  * changes: a date that moves with every build tells a reader nothing.
  */
 const legalDates = {
-  'privacy-policy': '2026-08-25',
-  'terms-of-service': '2026-08-25',
-  'cookie-policy': '2026-08-25',
-  'responsible-disclosure': '2026-08-25',
+  'privacy-policy': '2026-12-23',
+  'terms-of-service': '2026-12-23',
+  'cookie-policy': '2026-12-23',
+  'responsible-disclosure': '2026-12-23',
 };
 
 /**
@@ -253,11 +255,11 @@ const legalLinks = [
 
 /** Compliance frameworks shown on the solutions page and elsewhere. */
 const frameworks = [
-  { name: 'ISO/IEC 27001:2022', desc: 'End-to-end ISMS implementation, internal audit, and certification support.' },
+  { name: 'ISO/IEC 27001:2022', desc: 'Gap assessment, help setting up the ISMS, and preparation for the certification audit.' },
   { name: 'SOC 2', desc: 'Type I and Type II readiness across the Trust Services Criteria.' },
   { name: 'DPDP Act, 2023', desc: 'Data fiduciary obligations, consent architecture, and data principal rights.' },
-  { name: 'EU GDPR', desc: 'Lawful basis, RoPA, DPIAs, transfer mechanisms, and DPO representation.' },
-  { name: 'PCI DSS 4.0', desc: 'Cardholder data environment scoping and control implementation.' },
+  { name: 'EU GDPR', desc: 'Lawful basis, records of processing, impact assessments, data transfers and DPO support.' },
+  { name: 'PCI DSS 4.0.1', desc: 'Cardholder data environment scoping and control implementation.' },
   { name: 'NIST CSF 2.0', desc: 'Maturity assessment and roadmap development against the framework functions.' },
 ];
 

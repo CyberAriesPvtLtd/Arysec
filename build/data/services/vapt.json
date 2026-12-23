@@ -29,9 +29,9 @@
   "intro": {
     "heading": "Assessment, Penetration Test, Red Team",
     "paragraphs": [
-      "The two halves of VAPT answer different questions, and buying one when you needed the other is the most common waste in this market. A vulnerability assessment is breadth: authenticated and unauthenticated scanning across the estate, tuned to remove noise, producing a ranked inventory of weaknesses that exist. A penetration test is depth: a tester chains those weaknesses together to establish what an attacker could actually reach, which is almost never the same list. A scanner reports that a host runs an outdated library. A tester tells you the library gave shell access, that the service account behind it was over-permissioned, and that the customer database was two steps further on.",
-      "Our testing follows published methodology rather than a tool's default profile. Network work is run to the Penetration Testing Execution Standard and the NIST SP 800-115 technical guide. Web applications are tested against the OWASP Testing Guide and OWASP Top 10, with coverage measured against an agreed OWASP ASVS level wherever you need depth you can prove rather than depth you were promised. APIs are assessed against the OWASP API Security Top 10, mobile builds against the OWASP Mobile Application Security Verification Standard. Every action we take is labelled with its MITRE ATT&CK technique identifier, which lets you replay the whole engagement against your own alert history afterwards.",
-      "Testing happens only with written authorisation. Before anything is sent to a live system we agree rules of engagement naming the in-scope addresses and hosts, the excluded systems, the test windows, the permitted techniques, the escalation contacts on both sides, and the point at which we stop. Production is treated as production: no denial of service against live traffic unless you specifically commission it in a controlled window, no destructive payloads, no mass password guessing that locks out your users, and no exploitation of anything that could affect availability without clearing it with your named contact first. Critical findings reach you the day we confirm them, not three weeks later in a report."
+      "The two halves of VAPT answer different questions, and buying one when you needed the other is a common and costly mistake. A vulnerability assessment is breadth: authenticated and unauthenticated scanning across the estate, tuned to remove noise, producing a ranked inventory of weaknesses that exist. A penetration test is depth: a tester chains those weaknesses together to establish what an attacker could actually reach, which is almost never the same list. A scanner reports that a host runs an outdated library. A tester tells you the library gave shell access, that the service account behind it was over-permissioned, and that the customer database was two steps further on.",
+      "Our testing follows published methodology rather than a tool's default profile. Network work is run to the Penetration Testing Execution Standard and the NIST SP 800-115 technical guide. Web applications are tested against the OWASP Web Security Testing Guide and OWASP Top 10, with coverage measured against an agreed OWASP ASVS level wherever you need depth you can prove rather than depth you were promised. APIs are assessed against the OWASP API Security Top 10, mobile builds against the OWASP Mobile Application Security Verification Standard. Our main test actions are recorded with times and MITRE ATT&CK technique identifiers, so you can compare them with your own alert history afterwards.",
+      "Testing happens only with written authorisation. Before anything is sent to a live system we agree rules of engagement naming the in-scope addresses and hosts, the excluded systems, the test windows, the permitted techniques, the escalation contacts on both sides, and the point at which we stop. Production is treated as production: no denial of service against live traffic unless you specifically commission it in a controlled window, no destructive payloads, no mass password guessing that locks out your users, and no exploitation of anything that could affect availability without clearing it with your named contact first. We tell you about critical findings as soon as we confirm them, without waiting for the report."
     ]
   },
   "capabilities": {
@@ -74,7 +74,7 @@
       "Remediation guidance written for the team owning the fix",
       "Attack narrative showing how findings were chained together",
       "Retest report confirming which issues are genuinely closed",
-      "Clean summary letter suitable for customers and auditors"
+      "Summary letter for customers, without exploitable technical detail"
     ]
   },
   "process": [
@@ -84,7 +84,7 @@
     },
     {
       "title": "Map the Surface",
-      "description": "Reconnaissance and enumeration establish what is actually exposed: hosts, services, versions, subdomains, endpoints and roles. Automated scanning runs here, then every result is verified by hand so false positives never reach your report."
+      "description": "Reconnaissance and enumeration establish what is actually exposed: hosts, services, versions, subdomains, endpoints and roles. Automated scanning runs here, then results are checked by hand to remove false positives before they reach your report."
     },
     {
       "title": "Exploit",
@@ -106,18 +106,18 @@
     },
     {
       "title": "A Report You Can Share",
-      "description": "Enterprise procurement, insurers and certification auditors all ask for a current test report. Ours is written to be handed over, with a summary letter that omits exploitable detail."
+      "description": "Customers, insurers and auditors often ask for a recent test report. Ours includes a summary letter without exploitable detail. It is not a CERT-In empanelled auditor's report."
     },
     {
       "title": "Your Detection Gets Tested",
-      "description": "Because every action carries its ATT&CK technique identifier, your security team can lay the engagement timeline beside their own alert history and see exactly what went unnoticed."
+      "description": "Main test actions are logged with times and ATT&CK technique identifiers. Your security team can compare that timeline with their own alert history to see what was missed."
     }
   ],
   "whoItsFor": [
     "SaaS and fintech products whose enterprise buyers demand a current penetration test report",
-    "Organisations with an annual testing obligation under ISO/IEC 27001:2022, PCI DSS 4.0 or SOC 2",
+    "Organisations that must test yearly under PCI DSS, or want test evidence for ISO/IEC 27001 or SOC 2",
     "Engineering teams shipping a major release, a new API or a cloud migration",
-    "Security functions wanting an independent check on detection, response and internal segmentation"
+    "Security teams wanting an outside check on detection, response and segmentation that Arysec does not run"
   ],
   "faqs": [
     {
@@ -133,12 +133,12 @@
       "answer": "Grey box gets you more findings for the same money. A black box test spends a large share of its hours rediscovering things you could have told us in an hour, and real attackers have time we do not. Give us documented credentials for each user role, an API specification and an architecture diagram, and testing time goes into authorisation logic and privilege boundaries instead of enumeration. Where the point of the exercise is measuring detection rather than coverage, black box makes sense, and we scope it deliberately."
     },
     {
-      "question": "Our regulator or customer asks for a report from a specific category of tester. Does yours qualify?",
-      "answer": "Ask at scoping and you will get a direct answer. Most contractual and framework requirements, including ISO/IEC 27001:2022, PCI DSS 4.0 and SOC 2, call for testing that is technically competent and independent of the team that built the system, which our reports satisfy. Certain Indian filings instead require a tester holding a specific government empanelment. Arysec does not hold that status, and no report can substitute for it, so we check your real requirement before you commit rather than after you have paid for the wrong thing."
+      "question": "Are you CERT-In empanelled, and will our regulator accept your report?",
+      "answer": "No. Arysec is not CERT-In empanelled. Some Indian regulators and government buyers accept only a report from a CERT-In empanelled auditor, and ours cannot be used for those filings. Other requests, such as many customer contracts, ask for a skilled tester who is independent of the team that built the system. Whoever asked for the report decides whether ours is acceptable, so we check the wording with you before you commit. If Arysec built, secured or runs the system, use an outside tester."
     },
     {
       "question": "How often should we test, and what stops the report being out of date the week after we get it?",
-      "answer": "Annually is the common floor, driven by ISO/IEC 27001:2022 and PCI DSS 4.0 expectations, but the honest trigger is change: a major release, a new external service, a cloud migration, a merger. A report describes a point in time and starts ageing immediately, which is why we recommend pairing an annual deep test with continuous scanning and a shorter targeted test on significant releases. The included retest keeps the current report accurate once fixes land, and where a change is large enough that a retest will not cover it, we say so."
+      "answer": "Once a year is the common minimum. PCI DSS requires it for systems in scope, and some Indian regulators set their own schedule. ISO/IEC 27001 sets no fixed interval but expects you to choose one and keep to it. The real trigger is change: a major release, a new external service, a cloud migration, a merger. A report describes a point in time and starts ageing immediately, which is why we recommend pairing an annual deep test with continuous scanning and a shorter targeted test on significant releases. The included retest keeps the current report accurate once fixes land, and where a change is large enough that a retest will not cover it, we say so."
     },
     {
       "question": "What is the difference between a vulnerability assessment and a penetration test?",
@@ -146,7 +146,7 @@
     },
     {
       "question": "How much does VAPT cost in India?",
-      "answer": "The price depends on what is being tested: the number of applications, user roles, API endpoints, IP addresses and mobile platforms, and whether a retest is included. Be careful with very low quotes, since they often cover an automated scan with no manual testing. Ask how many tester days are included and ask to see a sample report."
+      "answer": "The price depends on what is being tested: the number of applications, user roles, API endpoints, IP addresses and mobile platforms. A retest is included. Be careful with very low quotes, since they often cover an automated scan with no manual testing. Ask how many tester days are included and ask to see a sample report."
     }
   ],
   "related": [

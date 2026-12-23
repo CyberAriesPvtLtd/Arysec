@@ -44,7 +44,7 @@ ${C.pageHero({
         ${C.sectionHead({
           eyebrow: 'Formats',
           title: d.formats.heading,
-          sub: 'Most annual programmes mix two or three of these rather than committing to one.',
+          sub: 'You can mix two or three of these in one annual programme.',
         })}
         ${C.capabilityGrid(d.formats.items)}
       </div>
@@ -90,7 +90,7 @@ ${C.pageHero({
 
 ${C.ctaBanner({
   title: 'Start With One Cohort',
-  text: 'Most annual programmes begin as a single session that proved useful. Tell us who needs training and we will scope the smallest thing worth doing.',
+  text: 'You can start with one session and decide on an annual programme later. Tell us who needs training and we will suggest the smallest useful step.',
   actions:
     C.btn('/contact/', 'Talk to the Academy', 'btn-light') +
     C.btn(company.phoneHref, company.phoneDisplay, 'btn-outline'),

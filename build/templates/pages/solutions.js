@@ -43,7 +43,7 @@ ${C.pageHero({
   kicker: 'Security & Compliance Solutions',
   title: 'Security Functions,',
   titleAccent: 'Delivered as a Service',
-  sub: 'Building an in-house security, privacy, and audit function takes years and a headcount most organisations cannot justify. Our packaged solutions give you that capability now, staffed by certified practitioners and accountable for the outcome.',
+  sub: 'Building an in-house security, privacy, and audit function takes years and a headcount most organisations cannot justify. Our packaged solutions give you that capability sooner, from certified practitioners. If we act as your vCISO or DPO, we do not also carry out the internal audit of that work.',
   actions: C.btn('/contact/', 'Request a Consultation', 'btn-primary') + C.btn('/services/', 'Browse All Services', 'btn-outline'),
 })}
 

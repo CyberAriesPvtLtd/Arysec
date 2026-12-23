@@ -8,14 +8,14 @@
 - Email: info@arysec.in
 - Managing Director: Unnati Shinde
 - Areas served: India, and clients worldwide
-- Certificates are issued by Arysec Academy. They are not issued under an accredited personnel certification scheme.
+- Certificates are issued by Arysec Academy LLP. They are not issued under an accredited personnel certification scheme.
 - Arysec Consultancy LLP (https://www.arysec.in) is a separate company that provides consulting services.
 
 ## Programmes
 
 - [Security Awareness Training](https://academy.arysec.in/programmes/security-awareness/): Behaviour-first awareness training for every employee, with role-specific tracks for finance, HR and support teams. 90 minutes onboarding, then quarterly 30-minute refreshers.
 - [Phishing Simulation & Drills](https://academy.arysec.in/programmes/phishing-drills/): Realistic, safe phishing drills that measure both click rate and report rate, with a teachable moment instead of a telling-off. Continuous, with a report after each campaign.
-- [ISO/IEC 27001 Lead Implementer](https://academy.arysec.in/programmes/iso-27001-lead-implementer/): Build and run an ISO 27001 ISMS end to end, taught from real implementations rather than clause recitation. 4 days, plus assessment.
+- [ISO/IEC 27001 Lead Implementer](https://academy.arysec.in/programmes/iso-27001-lead-implementer/): Learn to build and run an ISO 27001 management system, with practical exercises instead of clause recitation. 4 days, plus assessment.
 - [ISO/IEC 27001 Internal Auditor](https://academy.arysec.in/programmes/iso-27001-internal-auditor/): Plan, run and report internal audits that find real problems instead of confirming the paperwork exists. 2 days, plus assessment.
 - [DPDP Act & Privacy Essentials](https://academy.arysec.in/programmes/dpdp-privacy-essentials/): What the DPDP Act requires of your organisation in practice, and the operational work that follows from it. 2 days, plus assessment.
 - [Secure Coding for Developers](https://academy.arysec.in/programmes/secure-coding/): Developers exploit real vulnerabilities in your language, then fix them and write the test that keeps them fixed. 2 days, language-specific.

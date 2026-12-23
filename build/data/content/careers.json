@@ -91,7 +91,7 @@
         "Scope and run web, API, mobile, network and cloud configuration tests against OWASP ASVS and internal methodology.",
         "Write findings with reproducible steps, business impact, CVSS ratings and remediation guidance a developer can use.",
         "Walk clients through results in a debrief call, defending severity ratings and agreeing realistic fix timelines.",
-        "Retest remediated issues and issue a closure statement clients can show to auditors and customers.",
+        "Retest fixed issues and record the result of each one clearly for the client.",
         "Build and maintain internal tooling, payload libraries and lab targets used across the testing practice."
       ],
       "requirements": [
@@ -109,12 +109,12 @@
       "location": "Mumbai (Hybrid)",
       "type": "Full-time",
       "experience": "3-6 years",
-      "summary": "You take clients from a gap assessment through to the certification audit itself. The work covers ISO/IEC 27001:2022 implementation, SOC 2 readiness and internal audit programmes for NBFCs, SaaS providers and manufacturers. We prepare organisations for certification; we do not issue certificates.",
+      "summary": "You take clients from a gap assessment through to the certification audit itself. The work covers ISO/IEC 27001:2022 implementation, SOC 2 readiness and internal audits of systems we did not build, for NBFCs, SaaS providers and manufacturers. We prepare organisations for certification; we do not issue certificates.",
       "responsibilities": [
         "Run gap assessments against ISO/IEC 27001:2022 Annex A controls and produce a prioritised treatment plan.",
         "Draft policies, risk registers, Statements of Applicability and procedures that fit how the client actually operates.",
         "Facilitate risk assessments and management reviews with client leadership, recording decisions and named owners.",
-        "Conduct internal audits, log nonconformities and track corrective actions through to closure before the external audit.",
+        "Prepare clients for their internal audit and track corrective actions through to closure before the external audit.",
         "Support clients during certification body visits, preparing evidence packs and briefing control owners beforehand."
       ],
       "requirements": [
@@ -178,7 +178,7 @@
       "location": "Mumbai (On-site)",
       "type": "Full-time",
       "experience": "1-3 years",
-      "summary": "You keep client offices running: endpoints, Microsoft 365 tenants, networks, backups and the ticket queue behind them. The role mixes remote support with visits to client sites around Mumbai, and it is where several of our security engineers started.",
+      "summary": "You keep client offices running: endpoints, Microsoft 365 tenants, networks, backups and the ticket queue behind them. The role mixes remote support with visits to client sites around Mumbai, and it is a good first step towards a security role.",
       "responsibilities": [
         "Resolve endpoint, network and application tickets within agreed response times, escalating what needs deeper hands.",
         "Administer Microsoft 365 and Google Workspace tenants, including identity, licensing, mailflow and device policy.",
@@ -198,7 +198,7 @@
   "process": [
     {
       "title": "Application Review",
-      "description": "Send your CV to careers@arysec.in with the role title in the subject line. We read every application ourselves and reply either way, usually within a week."
+      "description": "Send your CV to careers@arysec.in with the role title in the subject line. We read every application ourselves and aim to reply within a week."
     },
     {
       "title": "First Conversation",

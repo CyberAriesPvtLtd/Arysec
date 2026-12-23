@@ -93,8 +93,8 @@ module.exports = function academyHome(ctx) {
       <div class="container">
         ${C.sectionHead({
           eyebrow: 'Programmes',
-          title: 'Where Most Organisations Start',
-          sub: 'The six programmes that come up most often, across awareness, certification, technical skills and response.',
+          title: 'Six Programmes to Look at First',
+          sub: 'A selection across awareness, certification, technical skills and response.',
         })}
         <div class="services-grid">
           ${each(featured, (p, i) => {
@@ -212,10 +212,10 @@ ${C.ctaBanner({
 
   return {
     path: '/',
-    title: 'Arysec Academy — Cybersecurity Training & Certification',
+    title: 'Arysec Academy: Cybersecurity Training for Organisations',
     description:
       'Corporate cybersecurity training: security awareness, phishing drills, secure coding, ' +
-      'ISO 27001 and DPDP certification, and incident response exercises.',
+      'ISO 27001 and DPDP Act courses, and incident response exercises.',
     content,
     jsonLd: [
       schema.website(ctx.config),

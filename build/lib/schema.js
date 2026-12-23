@@ -66,7 +66,7 @@ function organisation(config) {
       telephone: c.phoneDisplay,
       email: c.email,
       areaServed: 'IN',
-      availableLanguage: ['en', 'hi', 'mr'],
+      availableLanguage: ['en'],
       hoursAvailable: {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],

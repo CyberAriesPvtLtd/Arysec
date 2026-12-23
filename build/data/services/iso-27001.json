@@ -5,8 +5,8 @@
   "category": "Audit, Testing & Compliance",
   "metaTitle": "ISO 27001:2022 Implementation & Certification Support",
   "metaDescription": "Arysec builds your ISO/IEC 27001:2022 ISMS: scope, risk treatment, Statement of Applicability, Annex A controls and support through Stage 1 and Stage 2.",
-  "cardSummary": "We build the management system clauses 4 to 10 require, run your first internal audit and management review, then sit with you through both certification audit stages.",
-  "heroHeadline": "An ISMS Built to Pass Stage 2",
+  "cardSummary": "We build your information security management system, arrange a first internal audit by people who did not build it, and support you through both certification audit stages.",
+  "heroHeadline": "Prepare Properly for Your ISO 27001 Audit",
   "heroSub": "We build the management system ISO/IEC 27001:2022 actually asks for: a defensible scope, a risk method your auditor can follow, a justified Statement of Applicability and operating records. Your accredited certification body issues the certificate; we get you ready for it.",
   "definition": {
     "question": "What is ISO 27001 certification?",
@@ -31,7 +31,7 @@
     "paragraphs": [
       "ISO/IEC 27001:2022 certifies a management system, not a level of security. The requirements sit in clauses 4 to 10, covering context, leadership, planning, support, operation, performance evaluation and improvement, and they describe a cycle you run continuously rather than a project you finish. Annex A is a reference set of 93 controls you select from, not a list to implement in full. Most nonconformities raised at certification are written against the clauses rather than the controls: a scope that cannot be justified, a risk assessment nobody repeated, an internal audit programme that never covered the whole standard.",
       "We build the system in the order the standard depends on. Scope comes first, drawn around the services, locations, people and information systems that carry the risk your customers care about, with interfaces and dependencies stated so an auditor can see what sits outside the boundary and why. Then the risk method: criteria for acceptance and for performing assessments, identification of risks to confidentiality, integrity and availability, named risk owners, and treatment decisions recorded as modify, retain, avoid or share. The Statement of Applicability falls out of that work. It is not a spreadsheet written at the end to satisfy clause 6.1.3; it is the record of which controls you judged necessary, why the rest are excluded, and what status each one is in.",
-      "Your certificate comes from a certification body accredited by a member of the International Accreditation Forum, such as NABCB in India, UKAS or ANAB. Accreditation rules bar that body from consulting on a system it later audits, which is exactly why the implementer and the auditor have to be separate firms. Arysec is the implementer. We help you brief and compare certification bodies, prepare the scope and headcount details their quotation depends on, and sit with you through both audit stages. Where a sector obligation interacts with certification, your legal or compliance adviser should confirm what applies to you."
+      "Your certificate should come from a certification body accredited by a recognised national accreditation body, such as NABCB in India, UKAS in the United Kingdom or ANAB in the United States. Accreditation rules bar that body from consulting on a system it later audits, which is exactly why the implementer and the auditor have to be separate firms. Arysec is the implementer. We help you brief and compare certification bodies, prepare the scope and headcount details their quotation depends on, and sit with you through both audit stages. Where a sector obligation interacts with certification, your legal or compliance adviser should confirm what applies to you."
     ]
   },
   "capabilities": {
@@ -59,7 +59,7 @@
       },
       {
         "title": "Internal Audit and Review",
-        "description": "We run the first internal audit against the full standard, raise findings with corrective actions, then prepare and facilitate a management review covering every input that clause 9.3 lists."
+        "description": "The first internal audit is done by auditors who did not build your ISMS, or by a firm you choose. We then help close findings and prepare the management review that clause 9.3 requires."
       }
     ]
   },
@@ -88,7 +88,7 @@
     },
     {
       "title": "Operate and Audit",
-      "description": "The system runs for a period so records accumulate. Internal audit covers the whole standard, corrective actions close, and top management holds a documented review before we declare you ready for certification."
+      "description": "The system runs for a period so records build up. Auditors who did not build it check the whole standard, you fix what they find, and top management reviews the results before Stage 1."
     },
     {
       "title": "Certify and Sustain",
@@ -101,16 +101,16 @@
       "description": "Scope decisions are documented against risk and customer expectation, so you neither certify the whole company unnecessarily nor draw a boundary a buyer will dismiss as meaningless."
     },
     {
-      "title": "Fewer Findings at Stage 2",
-      "description": "Our internal audit is run to the same depth a certification auditor uses, so the issues that would become nonconformities surface while you still have time to correct them."
+      "title": "Problems Found Earlier",
+      "description": "The first internal audit looks for the gaps a certification auditor would raise, while you still have time to fix them. It cannot promise a clean result."
     },
     {
       "title": "Reusable Control Evidence",
-      "description": "Annex A controls map directly onto SOC 2 criteria, DPDP Act 2023 obligations and customer security questionnaires, so the same evidence answers several demands instead of being rebuilt each time."
+      "description": "Annex A controls overlap with SOC 2 criteria, DPDP Act security duties and customer questionnaires, so much of the same evidence can be reused instead of rebuilt each time."
     },
     {
       "title": "A System Your Team Runs",
-      "description": "Control owners are trained and the recurring calendar is set during the build, so the second year does not need a consultant to survive the surveillance audit."
+      "description": "Control owners are trained and the recurring calendar is set during the build, so your team can prepare for the second-year surveillance audit without depending on a consultant."
     }
   ],
   "whoItsFor": [
@@ -138,7 +138,7 @@
     },
     {
       "question": "What does keeping the certificate cost us in effort after year one?",
-      "answer": "Certification runs on a three-year cycle. Surveillance audits follow in the next two years, narrower than Stage 2 but focused on whether the system still operates, and recertification falls due before the third anniversary. Between visits you owe a repeated risk assessment, an internal audit covering every clause and applicable control across the cycle, a management review, and closed corrective actions. We hand this over with a calendar and templates. Clients who retain us for the annual internal audit get a team that did not build the system."
+      "answer": "Certification runs on a three-year cycle. Surveillance audits follow in the next two years, narrower than Stage 2 but focused on whether the system still operates, and recertification falls due before the third anniversary. Between visits you owe a repeated risk assessment, an internal audit covering every clause and applicable control across the cycle, a management review, and closed corrective actions. We hand this over with a calendar and templates. If you ask us to do the annual internal audit, the auditors will not be people who built the system."
     },
     {
       "question": "Who issues an ISO 27001 certificate in India?",

@@ -22,7 +22,7 @@
       ],
       "list": [
         "Enterprise security reviews are stalling deals, and the same questionnaire gets answered differently each time",
-        "A dated obligation has landed: ISO/IEC 27001:2022 certification, a SOC 2 Type II window, PCI DSS 4.0 scope or DPDP Act 2023 readiness",
+        "A dated obligation has landed: ISO/IEC 27001:2022 certification, a SOC 2 Type II window, PCI DSS 4.0.1 scope or DPDP Act 2023 readiness",
         "Your board wants risk reporting, and no register exists that was not written the night before",
         "Something happened: business email compromise, a ransomware attempt, an exposed bucket, credentials in a public repository",
         "A regulated client has signed, and their vendor governance expectations now flow into your contract",
@@ -61,7 +61,7 @@
       "list": [
         "Accountability does not transfer: regulators and most standards expect a named accountable person inside your organisation, and directors retain their duty",
         "Certificates come from an accredited certification body, not from an adviser. We prepare you for the audit and support you through it",
-        "Statutory roles may need a specific appointment. Under the DPDP Act 2023 a Significant Data Fiduciary must appoint a Data Protection Officer based in India, so confirm your position with counsel",
+        "Statutory roles may need a specific appointment. From 13 May 2027, under the DPDP Act 2023, a Significant Data Fiduciary must appoint a Data Protection Officer based in India, so confirm your position with counsel",
         "Calendar time cannot be compressed. SOC 2 Type II needs an observation period, and ISO/IEC 27001 needs the management system to have actually operated"
       ]
     },
@@ -70,7 +70,7 @@
       "paragraphs": [
         "Engagements that fail usually failed at the contract, not in delivery. Decision rights come first: for policy approval, risk acceptance, exceptions, tooling and incident declaration, record who decides, who recommends and who is consulted. Ambiguity here produces a vCISO who is consulted after the decision.",
         "The reporting line comes second. A security leader reporting to the head of IT they are meant to assess has been neutralised by the org chart, so chief executive, chief operating officer or audit committee are the workable options. Access comes third: ticketing, read-only cloud, joiner and leaver data, contracts and incident history, or they work from hearsay.",
-        "Time settles into recognisable shapes. The first four to eight weeks run heavier while a baseline is built from documents, interviews and system access. Most engagements then sit between two and six days a month, often a fixed day each week. Certification pushes and the weeks after an incident spike above that; steady-state governance sits below it. Name an individual rather than a pool, keep everything produced inside your own systems, and write the exit at the start."
+        "Time settles into recognisable shapes. The first four to eight weeks run heavier while a baseline is built from documents, interviews and system access. Two to six days a month is then a sensible range to plan for, often a fixed day each week. Certification pushes and the weeks after an incident spike above that; steady-state governance sits below it. Name an individual rather than a pool, keep everything produced inside your own systems, and write the exit at the start."
       ]
     },
     {
