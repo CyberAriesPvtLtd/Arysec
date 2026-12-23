@@ -70,6 +70,12 @@
   "redirects": [
     {
       "source": "/(.*)",
+      "has": [{ "type": "host", "value": "arysec.vercel.app" }],
+      "destination": "https://www.arysec.in/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",

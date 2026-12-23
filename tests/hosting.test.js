@@ -241,3 +241,19 @@ test('visitors who arrive through one Cloudflare address are limited one by one'
     await new Promise((r) => app.close(r));
   }
 });
+
+test('the spare Vercel address sends visitors to the real site, and previews do not', () => {
+  const { redirects } = require('../vercel.json');
+  const rule = redirects.find((r) => r.has[0].value === 'arysec.vercel.app');
+  assert.equal(rule.destination, 'https://www.arysec.in/$1');
+  assert.equal(rule.permanent, true);
+  assert.ok(!redirects.some((r) => /git|preview|\*/.test(r.has[0].value)));
+});
+
+test('every page asks Cloudflare to leave the email address readable', () => {
+  for (const page of ['index.html', 'contact/index.html', 'academy/index.html', '404.html']) {
+    const html = fs.readFileSync(path.join(__dirname, '../public', page), 'utf8');
+    const [, open, , close] = html.match(/<body[^>]*>\s*(<!--email_off-->)([\s\S]*)(<!--\/email_off-->)\s*<\/body>/) || [];
+    assert.ok(open && close, page);
+  }
+});

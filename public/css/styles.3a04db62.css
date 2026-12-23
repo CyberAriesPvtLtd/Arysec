@@ -1039,7 +1039,7 @@ a:hover { color: var(--accent-2); }
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent-2);
+  color: #f08a4b;
   background: rgba(255, 168, 46, 0.09);
   border: 1px solid rgba(255, 168, 46, 0.3);
   border-radius: 999px;
@@ -1958,7 +1958,6 @@ body.nav-open .cookie-banner { display: none; }
 .hr-submit-hint {
   font-size: 0.85rem;
   color: var(--text-muted);
-  opacity: 0.55;
   margin: 0;
 }
 .hr-success-screen {

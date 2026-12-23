@@ -18,7 +18,7 @@ module.exports = function certificationPage(ctx) {
   const content = `
 ${C.pageHero({
   trail,
-  eyebrow: 'Certification',
+  kicker: 'Certificates & Assessment',
   title: d.heroHeadline,
   sub: d.heroSub,
   actions:

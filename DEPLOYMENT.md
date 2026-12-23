@@ -299,7 +299,7 @@ Cloudflare renames them now and then.
 | Setting | What it does now | Suggested |
 | --- | --- | --- |
 | Managed `robots.txt` | Puts its own rules above ours and tells GPTBot, ClaudeBot, Google-Extended and other AI training crawlers to stay away | Off, if you want AI tools to learn about Arysec |
-| Email Address Obfuscation | Replaces every email address in the page with "[email protected]" until a script runs, so search and AI crawlers never see it | Off |
+| Email Address Obfuscation | Replaces every email address in the page with "[email protected]" until a script runs, so search and AI crawlers never see it | Off. The pages already ask Cloudflare to skip this (`email_off` in `build/templates/layout.js`) |
 | JavaScript Detections (part of the bot settings) | Adds an inline script that gives every visitor a one-year `cf_clearance` cookie. Our security policy blocks it, which logs an error on every page | Off |
 | Web Analytics (automatic setup) | Adds a second visit counter. Our security policy blocks it, which logs an error on every page | Off |
 
@@ -420,6 +420,46 @@ To give the permission again:
 4. Replace `GOOGLE_CLIENT_SECRET` and `GOOGLE_REFRESH_TOKEN` in Vercel.
 5. Redeploy, and make one test booking.
 6. Remove the oauthplayground address and delete the old secret.
+
+---
+
+## 5d. Search engines and Google Business Profile
+
+Do this once both sites are live. Sign in with a company account, not a personal one.
+
+**Google Search Console** (shows how the sites do in Google, and tells Google about new pages)
+
+1. Open `search.google.com/search-console` and press Add property.
+2. Choose **Domain** and type `arysec.in`. One domain property covers `www` and `academy`.
+3. Google shows a TXT record that starts with `google-site-verification=`. In Cloudflare, open
+   `arysec.in` > DNS > Records > Add record. Type: TXT. Name: `@`. Content: the whole line.
+4. Go back and press Verify. If it fails, wait an hour and try again. Never delete the record.
+5. Open Sitemaps and submit both addresses in full:
+   `https://www.arysec.in/sitemap.xml` and `https://academy.arysec.in/sitemap.xml`.
+6. Paste each important page into the search bar at the top and press Request indexing: both Home
+   pages, `/services/`, `/services/vciso/`, `/services/dpo/`, `/services/internal-audit/` and
+   `/services/iso-27001/`.
+7. After two weeks, open Pages. "Not found (404)" for old addresses is normal. Look into
+   anything listed as "Crawled, currently not indexed".
+
+**Bing** (Microsoft Copilot also draws on Bing's results)
+
+1. Open `www.bing.com/webmasters` and sign in.
+2. Choose **Import from Google Search Console** and allow it. That brings the site and sitemaps over.
+3. Under Sitemaps, check that both are listed. Add any that is missing.
+
+**Google Business Profile** (the box with the map, phone number and opening hours)
+
+1. Search Google Maps for the company first. If a listing exists, claim it. A second one hurts.
+2. Otherwise open `business.google.com` and press Add business. Use the real company name with
+   nothing added: "Arysec Consultancy LLP", not "Arysec Consultancy LLP Cybersecurity Mumbai".
+3. Category: pick the closest match Google offers, such as "Computer security service".
+4. Address, phone, website and hours must match the website exactly. Only show the address if
+   staff meet customers there in office hours. If not, hide it and list the areas served.
+5. Verify. Google often asks for a short video of the entrance, the sign and the office.
+6. Add the logo, real photos and the services. Ask real clients for reviews. Never pay for or
+   write them.
+7. Arysec Academy LLP should have its own profile only if it has its own sign, staff and phone.
 
 ---
 

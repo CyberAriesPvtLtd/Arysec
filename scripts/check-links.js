@@ -62,6 +62,11 @@ function idsIn(html) {
   return ids;
 }
 
+/** Length as a person sees it: "&amp;" is one character. */
+const shown = (text) => text.replace(/&[^;\s]+;/g, '_').length;
+const titles = new Map();
+const descriptions = new Map();
+
 const htmlCache = new Map();
 const readHtml = (file) => {
   if (!htmlCache.has(file)) htmlCache.set(file, fs.readFileSync(file, 'utf8'));
@@ -85,15 +90,21 @@ for (const file of files) {
   const titleMatch = html.match(/<title>([^<]*)<\/title>/);
   if (!titleMatch || titleMatch[1].length < 5) {
     problems.push(`${rel}: missing or empty <title>`);
-  } else if (titleMatch[1].length > 70) {
-    problems.push(`${rel}: <title> is ${titleMatch[1].length} chars (max 70 — it will be cut in search results)`);
+  } else if (shown(titleMatch[1]) > 65) {
+    problems.push(`${rel}: <title> is ${shown(titleMatch[1])} chars (max 65, or it will be cut in search results)`);
   }
 
   const descMatch = html.match(/<meta name="description" content="([^"]*)"/);
   if (!descMatch) {
     problems.push(`${rel}: missing meta description`);
-  } else if (descMatch[1].length < 70 || descMatch[1].length > 175) {
-    problems.push(`${rel}: meta description is ${descMatch[1].length} chars (want 70-175)`);
+  } else if (shown(descMatch[1]) < 70 || shown(descMatch[1]) > 165) {
+    problems.push(`${rel}: meta description is ${shown(descMatch[1])} chars (want 70-165)`);
+  }
+
+  for (const [seen, match, what] of [[titles, titleMatch, 'title'], [descriptions, descMatch, 'meta description']]) {
+    if (!match) continue;
+    if (seen.has(match[1])) problems.push(`${rel}: same ${what} as ${seen.get(match[1])}`);
+    seen.set(match[1], rel);
   }
 
   const canonicals = (html.match(/<link rel="canonical"/g) || []).length;

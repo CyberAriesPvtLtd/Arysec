@@ -118,7 +118,7 @@ function renderHeader(ctx, path) {
   return `
   <header class="site-header" id="siteHeader">
     <div class="container nav-wrap">
-      <a href="/" class="brand" aria-label="${esc(c.name)} — Home">${BRAND_MARK('Nav')}${BRAND_TEXT(ctx.config)}
+      <a href="/" class="brand" aria-label="${esc(c.name)}. ${brand.STRAPLINE.join(". ")}. Home">${BRAND_MARK('Nav')}${BRAND_TEXT(ctx.config)}
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="Primary">
@@ -142,7 +142,7 @@ function renderFooter(ctx) {
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="/" class="brand" aria-label="${esc(c.name)} — Home">${BRAND_MARK('Foot')}${BRAND_TEXT(ctx.config)}
+          <a href="/" class="brand" aria-label="${esc(c.name)}. ${brand.STRAPLINE.join(". ")}. Home">${BRAND_MARK('Foot')}${BRAND_TEXT(ctx.config)}
           </a>
           <p class="footer-blurb">${esc(c.tagline)} Headquartered in ${esc(c.city)}, delivering across ${esc(c.country)} and worldwide.</p>
           ${c.companyNote ? `<p class="footer-blurb">${esc(c.companyNote)}</p>` : ''}
@@ -201,6 +201,8 @@ function layout(ctx, page) {
   const ogImage = `${c.domain}/assets/og-image.png`;
   const isNew = page.design === 'site';
 
+  // email_off: Cloudflare, in front of the live site, would otherwise swap every email address
+  // for "[email protected]" until its script runs, so crawlers never see one.
   return `<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -252,6 +254,7 @@ ${jsonLdBlocks
   .join('\n')}
 </head>
 <body${page.bodyClass ? ` class="${esc(page.bodyClass)}"` : ''}>
+  <!--email_off-->
   <a href="#main" class="skip-link">Skip to main content</a>
 ${isNew ? shell.header(ctx, page.path) : renderHeader(ctx, page.path)}
 
@@ -261,6 +264,7 @@ ${page.content}
 ${isNew ? shell.footer(ctx) : renderFooter(ctx) + '\n' + renderCookieBanner(ctx)}
 
   <script src="${esc(isNew ? ctx.assets.siteJs.href : ctx.assets.js.href)}" defer></script>
+  <!--/email_off-->
 </body>
 </html>
 `;
