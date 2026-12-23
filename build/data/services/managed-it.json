@@ -2,11 +2,11 @@
   "slug": "managed-it",
   "name": "Managed IT Services",
   "shortName": "Managed IT",
-  "category": "IT Services",
+  "category": "IT services",
   "metaTitle": "Managed IT Services, Service Desk & Endpoint Support",
   "metaDescription": "Arysec runs your IT as a managed service: tiered service desk, patching, device management, Microsoft 365 administration and monthly SLA reporting.",
   "cardSummary": "A managed IT function covering tiered service desk, endpoint and patch management, device provisioning, Microsoft 365 and Google Workspace administration, identity lifecycle and service level reporting.",
-  "heroHeadline": "Everyday IT, Run to an Agreed Standard",
+  "heroHeadline": "Everyday IT, run to an agreed standard",
   "heroSub": "We take operational ownership of your endpoints, identities, cloud tenants and vendors, run them against agreed service levels, and report on what actually happened each month. Security controls are part of the daily routine, not a separate project.",
   "definition": {
     "question": "What are managed IT services?",
@@ -22,12 +22,12 @@
       "label": "Monitoring for managed clients"
     },
     {
-      "value": "Fixed Monthly",
+      "value": "Fixed monthly",
       "label": "Predictable commercial terms"
     }
   ],
   "intro": {
-    "heading": "What Managed Means Here",
+    "heading": "What managed means here",
     "paragraphs": [
       "Working IT is invisible, which is why it is usually under-resourced until it fails. The common pattern in a growing organisation is one or two capable generalists, a folder of passwords, an asset list that stopped being accurate two hires ago, and a patching routine that depends on somebody remembering. Nothing looks wrong from the outside. Then a laptop goes missing with no record of whether it was encrypted, a leaver's mailbox is still forwarding six weeks after the exit interview, a renewal invoice arrives for forty seats when thirty-one people work here, and a firewall turns out to be running firmware three years old because the engineer who owned it moved on. None of these is dramatic on its own. Together they are how most avoidable incidents and most audit findings begin.",
       "A managed service means we take day-to-day responsibility for an agreed set of systems and run them to a written standard. Your staff get a service desk with three levels of support and a clear priority list. Updates go out in stages, so a bad one can be stopped before it reaches everyone. New laptops arrive already built, encrypted and enrolled. We look after Microsoft 365 or Google Workspace. We add, change and remove accounts when HR tells us, not when someone remembers to email. Builds follow CIS Benchmarks, and the controls we run map to CIS Controls v8.1 and NIST CSF 2.0, so you can check the standard against a public reference.",
@@ -35,18 +35,18 @@
     ]
   },
   "capabilities": {
-    "heading": "What We Run for You",
+    "heading": "What we run for you",
     "items": [
       {
-        "title": "Service Desk and Service Levels",
+        "title": "Service desk and service levels",
         "description": "A single intake channel with tiered first, second and third line support, a documented priority matrix, committed response targets, defined escalation, and a named account lead who owns the relationship."
       },
       {
-        "title": "Patching and Monitoring",
+        "title": "Patching and monitoring",
         "description": "Managed agents on servers and endpoints drive staged patch rings for operating systems and third-party software, while alerting covers disk, backup jobs, certificate expiry and service health ahead of failure."
       },
       {
-        "title": "Provisioning and Device Management",
+        "title": "Provisioning and device management",
         "description": "New machines arrive enrolled through Windows Autopilot or Apple Business Manager, built to a documented standard, encrypted, hardened against CIS Benchmarks, and carrying your endpoint agents before the user logs in."
       },
       {
@@ -54,17 +54,17 @@
         "description": "Tenant administration across licence assignment, mail flow, anti-phishing and sharing policy, conditional access rules, mailbox and drive backup, plus review of the security posture scores both platforms publish."
       },
       {
-        "title": "Identity and Access Lifecycle",
+        "title": "Identity and access lifecycle",
         "description": "Joiner, mover and leaver requests run from an agreed HR trigger: group-based entitlements, multi-factor enrolment, separated administrative accounts, removal on exit within agreed times, and periodic access reviews you can hand to an auditor."
       },
       {
-        "title": "Assets, Licences and Vendors",
+        "title": "Assets, licences and vendors",
         "description": "One register holds every device, warranty date, software licence and subscription renewal. We reconcile assigned licences against active staff, and take vendor tickets with your ISP, hardware suppliers and software providers."
       }
     ]
   },
   "deliverables": {
-    "heading": "Registers, Reports and Runbooks",
+    "heading": "Registers, reports and runbooks",
     "intro": "Ask any provider what you would be left holding if the contract ended tomorrow. This is our answer, and it stays current the whole time we run the service.",
     "items": [
       "Signed service agreement with priority and response matrix",
@@ -97,19 +97,19 @@
   ],
   "benefits": [
     {
-      "title": "Predictable Monthly Cost",
+      "title": "Predictable monthly cost",
       "description": "A fixed monthly fee against a defined scope means your IT spend is a budget line rather than a series of surprises, and we gain nothing from slow fixes."
     },
     {
-      "title": "Security in the Routine",
+      "title": "Security in the routine",
       "description": "Multi-factor coverage, patching and removal of leavers' access are done on a schedule and recorded monthly, so the evidence is ready when an assessor asks for it."
     },
     {
-      "title": "Knowledge Outside One Head",
+      "title": "Knowledge outside one head",
       "description": "Your estate is documented, your assets are registered and your credentials sit in a vault you control, so a resignation or a provider change is inconvenient rather than dangerous."
     },
     {
-      "title": "One Accountable Party",
+      "title": "One accountable party",
       "description": "When the internet drops, the laptop fails and the software vendor blames both, we hold the ticket end to end instead of returning you to the switchboard."
     }
   ],

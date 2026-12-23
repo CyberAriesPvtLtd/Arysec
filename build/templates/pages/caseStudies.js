@@ -1,75 +1,53 @@
 'use strict';
 
-const { esc, each, list } = require('../../lib/html');
+const { esc, each } = require('../../lib/html');
+const P = require('../parts');
 const C = require('../components');
+
+const TONES = ['mist', 'white'];
 
 module.exports = function caseStudiesPage(ctx) {
   const company = ctx.config.company;
   const d = ctx.content['case-studies'];
   const trail = [
     { label: 'Home', href: '/' },
-    { label: 'Case Studies', href: '/case-studies/' },
+    { label: 'Case studies', href: '/case-studies/' },
   ];
 
-  const blocks = d.caseStudies.map(
-    (cs, i) => `
-        <article class="case-block reveal" id="${esc(cs.slug)}">
-          <div class="case-block-head">
-            <span class="case-sector">${esc(cs.sector)}</span>
-            <h2>${esc(cs.title)}</h2>
-            <p class="case-profile">${esc(cs.profile)}</p>
-          </div>
-          <div class="case-block-body">
-            <div class="case-col">
-              <h3>The challenge</h3>
-              <p>${esc(cs.challenge)}</p>
-            </div>
-            <div class="case-col">
-              <h3>Our approach</h3>
-              ${list(cs.approach, 'service-list')}
-            </div>
-            <div class="case-col">
-              <h3>The outcome</h3>
-              <p>${esc(cs.outcome)}</p>
-            </div>
-          </div>
-          <div class="case-block-foot">
-            <span class="case-services-label">Services involved:</span>
-            ${each(
-              cs.services,
-              (slug) => {
-                const svcData = ctx.services[slug];
-                return svcData
-                  ? `<a class="chip chip-link" href="/services/${esc(slug)}/">${esc(svcData.name)}</a>`
-                  : '';
-              },
-              ' '
-            )}
-          </div>
-        </article>`
-  );
-
-  const content = `
-${C.pageHero({
-  trail,
-  kicker: 'Cybersecurity Case Studies',
-  title: d.heroHeadline,
-  sub: d.heroSub,
-  actions: C.btn('/contact/', 'Discuss Your Situation', 'btn-primary'),
-})}
-
-    <section class="section">
-      <div class="container">
-        <p class="disclaimer-note reveal">${esc(d.disclaimer)}</p>
-${C.join(blocks)}
-      </div>
-    </section>
-
-${C.ctaBanner({
-  title: 'Your Situation Is Probably Not Unique',
-  text: 'Tell us what you are facing. We will tell you whether we can help and what it would involve.',
-  actions: C.btn('/book/', 'Book a Free Consultation', 'btn-light') + C.btn('/services/', 'Browse Services', 'btn-outline'),
-})}`;
+  const content =
+    P.head({
+      trail,
+      title: 'Cybersecurity case studies',
+      line: d.heroHeadline,
+      sub: d.heroSub,
+      actions: P.bookBtn(ctx),
+      panel: P.board({
+        title: 'Six examples',
+        rows: d.caseStudies.map((c) => ({ label: c.sector, href: `#${c.slug}` })),
+        note: d.disclaimer,
+      }),
+    }) +
+    P.stack([
+      ...d.caseStudies.map((cs, i) =>
+        P.band(
+          TONES[i % 2],
+          cs.title,
+          `
+        <div class="pair pair-3">
+          <div><h3>The problem</h3><p>${esc(cs.challenge)}</p></div>
+          <div><h3>What we would do</h3>${P.ticks(cs.approach)}</div>
+          <div><h3>What good looks like</h3><p>${esc(cs.outcome)}</p></div>
+        </div>
+        <h3 class="list-title">Services involved</h3>
+        <ul class="tags">${each(cs.services, (slug) => `<li><a href="/services/${esc(slug)}/">${esc(ctx.services[slug].name)}</a></li>`, '')}</ul>`,
+          { id: cs.slug, intro: cs.profile }
+        )
+      ),
+      P.talk(ctx, {
+        title: 'Does one of these sound like you?',
+        text: 'Tell us what you are facing. We will tell you whether we can help and what it would involve.',
+      }),
+    ]);
 
   return {
     path: '/case-studies/',

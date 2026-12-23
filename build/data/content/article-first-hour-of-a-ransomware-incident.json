@@ -1,7 +1,7 @@
 {
   "slug": "first-hour-of-a-ransomware-incident",
-  "title": "The First Hour of a Ransomware Incident",
-  "category": "Incident Response",
+  "title": "The first hour of a ransomware incident",
+  "category": "Incident response",
   "metaTitle": "The First Hour of a Ransomware Incident",
   "metaDescription": "A calm operational guide to the first hour of a ransomware incident: isolate without powering down, preserve evidence and logs, protect backups, who to call.",
   "excerpt": "A calm operational guide to the worst hour: why you isolate rather than power down, which evidence expires first, who to call and in what order, protecting backups, the notification clock, and the ransom question.",

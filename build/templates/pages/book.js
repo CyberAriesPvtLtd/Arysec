@@ -76,7 +76,7 @@ module.exports = function bookPage(ctx) {
             <dl>
               ${each(summary, ([key, label]) => `<div data-slip="${key}">${U.marker()}<dt>${label}</dt><dd>${key === 'name' ? 'Not filled in yet' : 'Not chosen yet'}</dd></div>`)}
             </dl>
-            <p class="slip-note">Would you rather talk now? Call <a href="${esc(company.phoneHref)}">${esc(company.phoneDisplay)}</a>, Monday to Friday, 9:00 am to 6:00 pm India time.</p>
+            <p class="slip-note">Would you rather talk now? Call <a href="${esc(company.phoneHref)}">${esc(company.phoneDisplay)}</a>, ${esc(company.hours)}.</p>
           </aside>
 
           <fieldset class="pick details">
@@ -158,7 +158,6 @@ module.exports = function bookPage(ctx) {
 
   return {
     path: '/book/',
-    design: 'site',
     title: 'Book a Free Cybersecurity Consultation | Arysec',
     description:
       'Pick a time for a free call with an Arysec consultant, by phone or Google Meet. Talk through ISO 27001, the DPDP Act, vCISO or internal audit.',

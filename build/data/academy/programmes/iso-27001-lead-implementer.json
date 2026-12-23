@@ -2,35 +2,21 @@
   "slug": "iso-27001-lead-implementer",
   "name": "ISO/IEC 27001 Lead Implementer",
   "shortName": "ISO 27001 Lead Implementer",
-  "category": "Certification Tracks",
+  "category": "Certification tracks",
   "format": "Live online or on-site, cohort of up to 20",
   "duration": "4 days, plus assessment",
   "level": "Intermediate — some governance exposure assumed",
   "metaTitle": "ISO/IEC 27001:2022 Lead Implementer Training",
   "metaDescription": "Four-day ISO/IEC 27001:2022 Lead Implementer course: scope, risk assessment, Annex A and audit preparation. Ends in an assessment and an Arysec Academy certificate.",
   "cardSummary": "Learn to build and run an ISO 27001 management system, with practical exercises instead of clause recitation.",
-  "heroHeadline": "Run an ISMS, Not Just Pass a Course",
+  "heroHeadline": "Run an ISMS, not just pass a course",
   "heroSub": "Four days on how ISO/IEC 27001:2022 is actually implemented: scoping decisions that survive an auditor, a risk assessment your board can read, and the evidence you will need to show at Stage 2.",
   "definition": {
     "question": "What does an ISO 27001 Lead Implementer do?",
     "answer": "An ISO 27001 Lead Implementer plans and runs the project that puts an information security management system in place: setting the scope, assessing risk, choosing controls, preparing documents and getting ready for the certification audit. This four-day Arysec Academy course teaches that work and ends in an assessment."
   },
-  "highlights": [
-    {
-      "value": "4 days",
-      "label": "Plus a written and applied assessment"
-    },
-    {
-      "value": "2022",
-      "label": "Current Annex A structure and 11 new controls"
-    },
-    {
-      "value": "Practitioner-led",
-      "label": "Taught by security practitioners"
-    }
-  ],
   "intro": {
-    "heading": "Built Around the Decisions, Not Clause Recitation",
+    "heading": "Built around the decisions, not clause recitation",
     "paragraphs": [
       "Plenty of courses walk you through the clauses in order. That teaches you what the standard says and leaves you unable to answer the questions that actually decide a certification: what belongs in scope, how much risk assessment is enough, and what evidence a certification body will accept for a control you have implemented differently.",
       "This track is built around the decisions. Every module starts from a situation — a scope that keeps growing, a risk register nobody maintains, a Statement of Applicability with eleven controls marked not applicable — and works back to what the standard requires and what an auditor will do with it.",
@@ -38,7 +24,7 @@
     ]
   },
   "outcomes": {
-    "heading": "What Delegates Leave With",
+    "heading": "What delegates leave with",
     "intro": "The applied work is done against your own organisation wherever possible, so the course output is the first draft of your ISMS rather than a worked example about a fictional company.",
     "items": [
       "A defensible scope statement and the reasoning behind its boundaries",
@@ -51,18 +37,18 @@
     ]
   },
   "modules": {
-    "heading": "Course Modules",
+    "heading": "Course modules",
     "items": [
       {
-        "title": "Scope, Context and Interested Parties",
+        "title": "Scope, context and interested parties",
         "description": "Clauses 4 and 5. Drawing a boundary that is honest, auditable and small enough to certify, and handling the interfaces and dependencies an auditor will probe."
       },
       {
-        "title": "Risk Assessment and Treatment",
+        "title": "Risk assessment and treatment",
         "description": "Clause 6. Building a method that produces comparable results across assessors, choosing scales that mean something, and writing treatment plans with owners and dates rather than aspirations."
       },
       {
-        "title": "Annex A 2022 in Practice",
+        "title": "Annex A 2022 in practice",
         "description": "All 93 controls across the four themes, with focused time on the eleven new ones — threat intelligence, cloud services, ICT readiness, data masking, monitoring, secure coding and the rest."
       },
       {
@@ -74,18 +60,18 @@
         "description": "Clauses 7 to 10: competence, awareness, documented information, monitoring, internal audit, management review, nonconformity and corrective action as a working cycle rather than a paperwork exercise."
       },
       {
-        "title": "Certification and Surveillance",
+        "title": "Certification and surveillance",
         "description": "What Stage 1 and Stage 2 audits actually examine, how findings are graded, what a major nonconformity costs you, and how to prepare for surveillance without an annual panic."
       }
     ]
   },
   "delivery": [
     {
-      "title": "Pre-Course Review",
+      "title": "Pre-course review",
       "description": "We ask for whatever governance material exists so the applied exercises use your real context. Organisations starting from nothing work through a supplied case study instead."
     },
     {
-      "title": "Four Taught Days",
+      "title": "Four taught days",
       "description": "Roughly half instruction and half applied work, in cohorts of up to 20 so exercises can be reviewed individually. Split across two weeks if release time is tight."
     },
     {
@@ -93,25 +79,25 @@
       "description": "A written paper on the standard plus an applied submission — a scope statement, risk assessment extract and SoA rationale — marked against a published rubric."
     },
     {
-      "title": "Post-Course Support",
+      "title": "Post-course support",
       "description": "Thirty days of email access to the instructor for questions that surface once implementation starts, which is when the real ones appear."
     }
   ],
   "benefits": [
     {
-      "title": "An Implementation That Starts Immediately",
+      "title": "An implementation that starts immediately",
       "description": "Delegates go back with draft documents rather than notes, so the implementation can start straight away."
     },
     {
-      "title": "Prepared for Common Stage 2 Findings",
+      "title": "Prepared for common stage 2 findings",
       "description": "The nonconformities that delay certification cluster around scope, risk method and SoA justification. Those get the most time here for exactly that reason."
     },
     {
-      "title": "Internal Capability Instead of Dependency",
+      "title": "Internal capability instead of dependency",
       "description": "An organisation with two trained implementers can maintain its own ISMS between surveillance visits rather than buying consultancy every quarter."
     },
     {
-      "title": "A Common Vocabulary",
+      "title": "A common vocabulary",
       "description": "When IT, legal and operations have all sat the same course, arguments about what the standard requires get much shorter."
     }
   ],

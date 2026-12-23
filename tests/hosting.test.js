@@ -97,6 +97,56 @@ for (const [route, body] of FORMS) {
   });
 }
 
+/** What a browser sends when scripts are off and the form posts by itself. */
+function postAsBrowser(route, body) {
+  return fetch(base + route, {
+    method: 'POST',
+    headers: { Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' },
+    body: new URLSearchParams({ website: '', formLoadedAt: '', ...body }),
+  });
+}
+
+test('a form sent without scripts is answered with a page a person can read', async () => {
+  const failed = await postAsBrowser('/api/contact', person);
+  assert.equal(failed.status, 503);
+  assert.match(failed.headers.get('content-type'), /text\/html/);
+  assert.match(await failed.text(), /<h1>Your message was not sent<\/h1>[\s\S]*info@arysec\.in/);
+
+  const wrong = await postAsBrowser('/api/contact', { ...person, name: '<b>', email: 'nobody' });
+  assert.equal(wrong.status, 400);
+  assert.match(await wrong.text(), /<li>Email: /);
+
+  mailAccepted = true;
+  const sent = await postAsBrowser('/api/contact', person);
+  assert.equal(sent.status, 200);
+  assert.match(await sent.text(), /<h1>Thank you<\/h1>/);
+  assert.equal(outbox.length, 1);
+});
+
+test('a refusal before the form is read is still a page, and a long Hindi message gets through', async () => {
+  mailAccepted = true;
+  const hindi = await postAsBrowser('/api/contact', { ...person, message: 'सुरक्षा '.repeat(480) });
+  assert.equal(hindi.status, 200);
+
+  const huge = await postAsBrowser('/api/contact', { ...person, message: 'x'.repeat(80000) });
+  assert.equal(huge.status, 413);
+  assert.match(await huge.text(), /<h1>Your message was not sent<\/h1>\s*<p>Your message is too long/);
+
+  const cv = new FormData();
+  Object.entries({ ...person, role: 'Security Analyst (SOC)', website: '' }).forEach(([k, v]) => cv.append(k, v));
+  cv.append('cv', new Blob(['MZ'], { type: 'application/x-msdownload' }), 'cv.exe');
+  const upload = await fetch(base + '/api/careers', { method: 'POST', headers: { Accept: 'text/html,*/*;q=0.8' }, body: cv });
+  assert.equal(upload.status, 400);
+  assert.match(upload.headers.get('content-type'), /text\/html/);
+});
+
+test('the plain page escapes whatever it is given', () => {
+  const page = require('../server/lib/reply-page').replyPage({ ok: false, error: '<b>', errors: { name: '<i>' } });
+  assert.ok(!/<b>|<i>/.test(page));
+  assert.match(page, /Name: &lt;i&gt;/);
+  assert.match(require('../server/lib/reply-page').replyPage({ ok: false, error: '<b>' }), /<p>&lt;b&gt;<\/p>/);
+});
+
 function applyWith(bytes, type, filename) {
   const form = new FormData();
   Object.entries({ ...person, role: 'Security Analyst (SOC)', website: '', formLoadedAt: stamp() }).forEach(([k, v]) =>

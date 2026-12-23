@@ -135,7 +135,7 @@ function validateProgramme(data, file, validSlugs) {
     [
       'slug', 'name', 'shortName', 'category', 'format', 'duration', 'level',
       'metaTitle', 'metaDescription', 'cardSummary', 'heroHeadline', 'heroSub',
-      'definition', 'highlights', 'intro', 'outcomes', 'modules', 'delivery', 'benefits',
+      'definition', 'intro', 'outcomes', 'modules', 'delivery', 'benefits',
       'whoItsFor', 'faqs', 'related',
     ],
     file,
@@ -158,7 +158,6 @@ function validateProgramme(data, file, validSlugs) {
     );
   }
 
-  requireCount(data.highlights, 3, 'highlights', file, errors);
   requireCount(data.delivery, 4, 'delivery', file, errors);
   requireCount(data.benefits, 4, 'benefits', file, errors);
   requireCount(data.whoItsFor, 4, 'whoItsFor', file, errors);
@@ -166,9 +165,6 @@ function validateProgramme(data, file, validSlugs) {
   checkDefinition(data, file, errors);
   requireCount(data.related, 3, 'related', file, errors);
 
-  (data.highlights || []).forEach((h, i) =>
-    requireKeys(h, ['value', 'label'], file, errors, `highlights[${i}]`)
-  );
   (data.delivery || []).forEach((d, i) =>
     requireKeys(d, ['title', 'description'], file, errors, `delivery[${i}]`)
   );
@@ -195,23 +191,22 @@ function validateProgramme(data, file, validSlugs) {
 /** Validate the academy home page content file. */
 function validateAcademyHome(data, file) {
   const errors = [];
-  requireKeys(data, ['hero', 'stats', 'intro', 'phishing', 'delivery', 'audience', 'why', 'cta'], file, errors);
-  if (data.hero) requireKeys(data.hero, ['eyebrow', 'headline', 'headlineAccent', 'sub'], file, errors, 'hero');
+  requireKeys(data, ['hero', 'intro', 'phishing', 'delivery', 'audience', 'why', 'cta'], file, errors);
+  if (data.hero) requireKeys(data.hero, ['sub'], file, errors, 'hero');
   if (data.intro) {
-    requireKeys(data.intro, ['eyebrow', 'heading', 'paragraphs', 'points'], file, errors, 'intro');
+    requireKeys(data.intro, ['heading', 'paragraphs', 'points'], file, errors, 'intro');
     requireCount(data.intro.paragraphs, 3, 'intro.paragraphs', file, errors);
     requireCount(data.intro.points, 4, 'intro.points', file, errors);
   }
-  if (data.phishing) requireKeys(data.phishing, ['eyebrow', 'heading', 'paragraphs', 'items'], file, errors, 'phishing');
+  if (data.phishing) requireKeys(data.phishing, ['heading', 'paragraphs', 'items'], file, errors, 'phishing');
   if (data.delivery) {
-    requireKeys(data.delivery, ['eyebrow', 'heading', 'sub', 'steps'], file, errors, 'delivery');
+    requireKeys(data.delivery, ['heading', 'sub', 'steps'], file, errors, 'delivery');
     requireCount(data.delivery.steps, 4, 'delivery.steps', file, errors);
   }
   if (data.why) {
-    requireKeys(data.why, ['eyebrow', 'heading', 'sub', 'items'], file, errors, 'why');
+    requireKeys(data.why, ['heading', 'sub', 'items'], file, errors, 'why');
     requireCount(data.why.items, 6, 'why.items', file, errors);
   }
-  requireCount(data.stats, 4, 'stats', file, errors);
   checkText(data, file, errors);
   return errors;
 }

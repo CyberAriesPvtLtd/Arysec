@@ -1,6 +1,6 @@
 {
-  "title": "For Organisations",
-  "heroHeadline": "Corporate Training That Fits Around the Work",
+  "title": "For organisations",
+  "heroHeadline": "Corporate training that fits around the work",
   "heroSub": "Cohort delivery on-site or online, tailored to your systems and your obligations, with the records your auditor and your insurer ask for. Built for organisations that need a programme rather than a course.",
   "metaTitle": "Corporate Cybersecurity Training Programmes",
   "metaDescription": "Corporate cybersecurity training delivery: on-site and live online cohorts, tailored content, annual programmes, LMS integration and audit-ready records.",
@@ -19,7 +19,7 @@
     }
   ],
   "intro": {
-    "heading": "Start With the Exposure, Not the Catalogue",
+    "heading": "Start with the exposure, not the catalogue",
     "paragraphs": [
       "Buying training by the course usually produces a schedule that satisfies a budget line and misses the actual risk. We start the other way round: what would hurt this organisation, who is in a position to prevent it, and what is the smallest programme that changes their behaviour.",
       "For most organisations that means awareness and phishing drills for everyone, one technical track for the team that builds or runs the systems, and a leadership briefing so the people funding the programme understand what they are funding. Certification tracks come in when there is a specific compliance driver.",
@@ -27,36 +27,36 @@
     ]
   },
   "formats": {
-    "heading": "Delivery Formats",
+    "heading": "Delivery formats",
     "items": [
       {
-        "title": "On-Site Cohorts",
+        "title": "On-site cohorts",
         "description": "At your office anywhere in India. Best for leadership briefings, tabletop exercises and any session where the discussion between attendees matters as much as the content."
       },
       {
-        "title": "Live Online",
+        "title": "Live online",
         "description": "Same instructor, same exercises, cohorts of up to 40 for awareness and 16 for labs. Suits distributed teams and avoids losing a day to travel."
       },
       {
-        "title": "Self-Paced Modules",
+        "title": "Self-paced modules",
         "description": "For shift workers, field staff, new joiners and anyone a scheduled session never reaches. Delivered through your LMS or ours, with completion records either way."
       },
       {
-        "title": "Blended Programmes",
+        "title": "Blended programmes",
         "description": "A live core session, self-paced reinforcement, and quarterly drills. This suits organisations that want training spread through the year."
       },
       {
-        "title": "Train the Trainer",
+        "title": "Train the trainer",
         "description": "For larger organisations running internal delivery: your facilitators are trained on our material and licensed to deliver it, with content updates included."
       },
       {
-        "title": "Executive Briefings",
+        "title": "Executive briefings",
         "description": "Ninety-minute sessions timed to fit a board or leadership meeting, delivered on your agenda rather than requiring a separate diary slot."
       }
     ]
   },
   "tailoring": {
-    "heading": "What We Tailor",
+    "heading": "What we tailor",
     "intro": "Tailoring is included in cohort pricing rather than charged as an extra. Generic material is the single biggest reason training gets ignored.",
     "items": [
       "Screenshots and walkthroughs using your actual systems and tools",
@@ -69,36 +69,36 @@
     ]
   },
   "reporting": {
-    "heading": "Records and Reporting",
+    "heading": "Records and reporting",
     "items": [
       {
-        "title": "Attendance and Completion",
+        "title": "Attendance and completion",
         "description": "Per-employee records exportable as CSV, structured for an ISO 27001 or SOC 2 evidence pack without reformatting."
       },
       {
-        "title": "Assessment Results",
+        "title": "Assessment results",
         "description": "For certification tracks, results and certificate references per delegate, with verification codes your HR team can check."
       },
       {
-        "title": "Behavioural Metrics",
+        "title": "Behavioural metrics",
         "description": "Click rate, report rate and time to first report from phishing drills, trended across the year rather than reported per campaign."
       },
       {
-        "title": "Management Summary",
+        "title": "Management summary",
         "description": "A one-page view after each cycle: what moved, what did not, which teams need attention and what the next cycle should target."
       },
       {
-        "title": "LMS Integration",
+        "title": "LMS integration",
         "description": "Self-paced material delivered as SCORM packages into your existing LMS, or hosted by us if you would rather not run one."
       },
       {
-        "title": "Data Handling",
+        "title": "Data handling",
         "description": "Delegate data is processed under a defined retention period, individual phishing results are never published internally, and a processing agreement is signed before any data moves."
       }
     ]
   },
   "commercials": {
-    "heading": "How Engagements Are Bought",
+    "heading": "How engagements are bought",
     "intro": "Practical detail that usually gets asked in the second conversation, answered here to save a call.",
     "items": [
       "Quoted per cohort, not per delegate, with tailoring included",

@@ -2,11 +2,11 @@
   "slug": "vciso",
   "name": "vCISO as a Service",
   "shortName": "vCISO",
-  "category": "Governance & Advisory",
+  "category": "Governance & advisory",
   "metaTitle": "vCISO as a Service: Fractional Security Leadership",
   "metaDescription": "Arysec's vCISO service gives you a named security leader owning strategy, governance, the risk register, board reporting and customer due diligence.",
   "cardSummary": "Senior security leadership on a fractional basis: strategy, governance, risk ownership, board reporting and customer due diligence, without carrying a full-time executive on payroll.",
-  "heroHeadline": "Security Leadership Without a Full-Time Hire",
+  "heroHeadline": "Security leadership without a full-time hire",
   "heroSub": "You get a named security leader who owns your strategy, risk register and policy framework, sits in front of your board and auditors, and answers the security questionnaires that hold up your sales cycle.",
   "definition": {
     "question": "What is a vCISO?",
@@ -27,7 +27,7 @@
     }
   ],
   "intro": {
-    "heading": "Security Leadership, Without the Headcount",
+    "heading": "Security leadership, without the headcount",
     "paragraphs": [
       "Most growing organisations reach a point where security decisions outrun the people available to make them. Customers send long security questionnaires, an insurer asks to see a risk register, the board wants to know whether the spend is proportionate, and the IT manager is already fully committed to keeping systems running. A full-time chief information security officer is one answer. A fractional one is the other.",
       "Our vCISO engagement places a senior practitioner inside your organisation for an agreed number of days each month. That person owns the security strategy and roadmap, maintains the risk register, drafts the policy framework and takes it through approval, and represents security to your board, your auditors and your customers. They run the programme day to day, while your own leadership stays accountable for it.",
@@ -35,36 +35,36 @@
     ]
   },
   "capabilities": {
-    "heading": "Core Areas of Ownership",
+    "heading": "Core areas of ownership",
     "items": [
       {
-        "title": "Strategy and Roadmap",
+        "title": "Strategy and roadmap",
         "description": "We assess your current security posture using NIST CSF 2.0 as the reference, agree a target state with you, and turn the gap into a costed, sequenced roadmap with named owners."
       },
       {
-        "title": "Governance and Policy Framework",
+        "title": "Governance and policy framework",
         "description": "Policies, standards and procedures get written, mapped to control frameworks, taken through management approval and reviewed on a schedule. You end up with a document set that reads as though your organisation wrote it."
       },
       {
-        "title": "Risk Register Ownership",
+        "title": "Risk register ownership",
         "description": "Risks are identified, scored against an agreed methodology, assigned to accountable owners and tracked to treatment or formal acceptance. The register becomes a live management tool rather than a spreadsheet refreshed before audits."
       },
       {
-        "title": "Board and Audit Reporting",
+        "title": "Board and audit reporting",
         "description": "Your vCISO prepares and presents the security section for board, audit committee and risk committee meetings: current risk position, incident summary, roadmap progress and the decisions you need from directors."
       },
       {
-        "title": "Budget and Tooling Decisions",
+        "title": "Budget and tooling decisions",
         "description": "We size the security budget against the risks you have accepted, review the tools you already own for overlap, and give you a defensible case for what to buy, keep or retire."
       },
       {
-        "title": "Third-Party Risk Oversight",
+        "title": "Third-party risk oversight",
         "description": "Suppliers are tiered by the data and access they hold, their assurance evidence is reviewed, security schedules go into contracts, and you keep a register of who holds your data."
       }
     ]
   },
   "deliverables": {
-    "heading": "The Governance Paper Trail",
+    "heading": "The governance paper trail",
     "intro": "Board members, insurers and enterprise procurement teams all ask for paperwork. This is the set your vCISO builds and maintains under your name.",
     "items": [
       "Security strategy and multi-year roadmap with named owners",
@@ -79,7 +79,7 @@
   },
   "process": [
     {
-      "title": "Read In",
+      "title": "Read in",
       "description": "We spend the first weeks reading what exists: policies, contracts, audit findings, architecture and incident history. Interviews with IT, engineering, legal and finance tell us where the real exposure and the real constraints sit."
     },
     {
@@ -97,19 +97,19 @@
   ],
   "benefits": [
     {
-      "title": "Faster Security Due Diligence",
+      "title": "Faster security due diligence",
       "description": "Enterprise prospects get complete, consistent answers quickly, because someone owns the questionnaire process and keeps the underlying evidence current between requests rather than rebuilding it each time."
     },
     {
-      "title": "Command During a Crisis",
+      "title": "Command during a crisis",
       "description": "During an incident, a senior person who already knows your business keeps your board, regulator, insurer and customers informed while the technical team works on the problem."
     },
     {
-      "title": "Spend You Can Defend",
+      "title": "Spend you can defend",
       "description": "Security investment gets tied to named risks and accepted obligations, so finance sees why a control is needed and what happens if it is deferred."
     },
     {
-      "title": "Capability That Remains",
+      "title": "Capability that remains",
       "description": "The programme is built inside your organisation, documented as it goes, so your team can run it whether we continue, hand over to a permanent hire, or step back."
     }
   ],

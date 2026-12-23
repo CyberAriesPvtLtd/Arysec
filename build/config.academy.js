@@ -55,7 +55,7 @@ const company = {
   /** ASSUMPTION: same founder/director as Arysec Consultancy LLP. Confirm or replace. */
   founder: main.company.founder,
   founderRole: 'Managing Director',
-  supportHours: 'Mon–Fri, 09:00–18:00 IST',
+  hours: 'Monday to Friday, 9:00 am to 6:00 pm India time',
   established: main.company.established,
   /**
    * arysec.in, linked as an affiliate site from the header and footer — not
@@ -80,7 +80,7 @@ const company = {
 const brand = { sublabel: 'Academy' };
 
 /** Alt text for the shared social card. */
-const ogImageAlt = 'Arysec Academy: Cybersecurity Training for Organisations';
+const ogImageAlt = 'Arysec Academy: security training that changes what people actually do';
 
 /** Organisation-level JSON-LD, emitted on every academy page. */
 const organisation = {
@@ -109,22 +109,22 @@ const llmsNotes = [
 const programmeCategories = [
   {
     id: 'workforce',
-    name: 'Workforce Awareness',
+    name: 'Workforce awareness',
     blurb: 'Behaviour change for everyone on the payroll, measured rather than assumed.',
   },
   {
     id: 'certification',
-    name: 'Certification Tracks',
+    name: 'Certification tracks',
     blurb: 'Courses that end in an assessment and our own certificate.',
   },
   {
     id: 'technical',
-    name: 'Technical Skills',
+    name: 'Technical skills',
     blurb: 'Hands-on training for the engineers who build and defend your systems.',
   },
   {
     id: 'leadership',
-    name: 'Leadership & Response',
+    name: 'Leadership & response',
     blurb: 'Exercises and briefings for the people who make the call under pressure.',
   },
 ];
@@ -134,15 +134,15 @@ const programmeCategories = [
  * and the emitted programmes/<slug>/ page. `icon` keys into build/lib/icons.js.
  */
 const programmes = [
-  { slug: 'security-awareness', icon: 'users', category: 'Workforce Awareness', featured: true },
-  { slug: 'phishing-drills', icon: 'shield-search', category: 'Workforce Awareness', featured: true },
-  { slug: 'iso-27001-lead-implementer', icon: 'badge-check', category: 'Certification Tracks', featured: true },
-  { slug: 'iso-27001-internal-auditor', icon: 'clipboard-check', category: 'Certification Tracks' },
-  { slug: 'dpdp-privacy-essentials', icon: 'user-lock', category: 'Certification Tracks', featured: true },
-  { slug: 'secure-coding', icon: 'code', category: 'Technical Skills', featured: true },
-  { slug: 'cloud-security-essentials', icon: 'cloud', category: 'Technical Skills' },
-  { slug: 'incident-response-tabletop', icon: 'siren', category: 'Leadership & Response', featured: true },
-  { slug: 'board-and-leadership', icon: 'briefcase', category: 'Leadership & Response' },
+  { slug: 'security-awareness', icon: 'users', category: 'Workforce awareness', featured: true },
+  { slug: 'phishing-drills', icon: 'shield-search', category: 'Workforce awareness', featured: true },
+  { slug: 'iso-27001-lead-implementer', icon: 'badge-check', category: 'Certification tracks', featured: true },
+  { slug: 'iso-27001-internal-auditor', icon: 'clipboard-check', category: 'Certification tracks' },
+  { slug: 'dpdp-privacy-essentials', icon: 'user-lock', category: 'Certification tracks', featured: true },
+  { slug: 'secure-coding', icon: 'code', category: 'Technical skills', featured: true },
+  { slug: 'cloud-security-essentials', icon: 'cloud', category: 'Technical skills' },
+  { slug: 'incident-response-tabletop', icon: 'siren', category: 'Leadership & response', featured: true },
+  { slug: 'board-and-leadership', icon: 'briefcase', category: 'Leadership & response' },
 ];
 
 /** Which registry the grouped nav panel reads, and where those pages live. */
@@ -161,31 +161,31 @@ const nav = [
   { label: 'Home', href: '/' },
   { label: 'Programmes', href: '/programmes/', mega: 'programmes' },
   { label: 'Certification', href: '/certification/' },
-  { label: 'For Organisations', href: '/for-organisations/' },
+  { label: 'For organisations', href: '/for-organisations/' },
   { label: 'Contact', href: '/contact/' },
 ];
 
 /** The primary call to action in the header. */
-const navCta = { href: '/contact/', label: 'Discuss Training' };
+const navCta = { href: '/contact/', label: 'Discuss training' };
 
 const footerColumns = [
   {
     heading: 'Programmes',
     links: [
-      { label: 'Security Awareness', href: '/programmes/security-awareness/' },
-      { label: 'Phishing Drills', href: '/programmes/phishing-drills/' },
-      { label: 'Secure Coding', href: '/programmes/secure-coding/' },
+      { label: 'Security awareness', href: '/programmes/security-awareness/' },
+      { label: 'Phishing drills', href: '/programmes/phishing-drills/' },
+      { label: 'Secure coding', href: '/programmes/secure-coding/' },
       { label: 'ISO 27001 Lead Implementer', href: '/programmes/iso-27001-lead-implementer/' },
-      { label: 'All Programmes', href: '/programmes/' },
+      { label: 'All programmes', href: '/programmes/' },
     ],
   },
   {
     heading: 'Academy',
     links: [
       { label: 'Certification', href: '/certification/' },
-      { label: 'For Organisations', href: '/for-organisations/' },
-      { label: 'Incident Response Drills', href: '/programmes/incident-response-tabletop/' },
-      { label: 'DPDP & Privacy', href: '/programmes/dpdp-privacy-essentials/' },
+      { label: 'For organisations', href: '/for-organisations/' },
+      { label: 'Incident response drills', href: '/programmes/incident-response-tabletop/' },
+      { label: 'DPDP & privacy', href: '/programmes/dpdp-privacy-essentials/' },
       { label: 'Contact', href: '/contact/' },
     ],
   },
@@ -195,9 +195,9 @@ const footerColumns = [
     // of our own site.
     heading: 'Arysec Consultancy LLP',
     links: [
-      { label: 'Consulting Services', href: main.company.domain + '/services/' },
-      { label: 'About the Consultancy', href: main.company.domain + '/about/' },
-      { label: 'Consultancy Careers', href: main.company.domain + '/careers/' },
+      { label: 'Consulting services', href: main.company.domain + '/services/' },
+      { label: 'About the consultancy', href: main.company.domain + '/about/' },
+      { label: 'Consultancy careers', href: main.company.domain + '/careers/' },
       { label: 'www.arysec.in', href: main.company.domain + '/' },
     ],
   },
@@ -210,7 +210,7 @@ const footerColumns = [
  */
 const legalLinks = main.legalLinks.map((l) => ({ label: l.label, href: main.company.domain + l.href }));
 
-/** Standards the certification tracks are written against. */
+/** Standards the programmes are written against, shown on the programmes page. */
 const frameworks = [
   { name: 'ISO/IEC 27001:2022', desc: 'Lead implementer and internal auditor tracks mapped to the current Annex A.' },
   { name: 'DPDP Act, 2023', desc: 'Data fiduciary duties, consent, breach intimation and data principal rights.' },

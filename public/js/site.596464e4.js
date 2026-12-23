@@ -1,5 +1,5 @@
 /**
- * Behaviour for the new design. No dependencies and no inline styles in the markup, so the
+ * Behaviour for every page of both sites. No dependencies and no inline styles in the markup, so the
  * strict Content-Security-Policy holds. Everything still reads and works without it.
  */
 (function () {
@@ -154,10 +154,11 @@
 
   // --- Step diagram -------------------------------------------------------------
   all('[data-draw]').forEach(function (el, i) {
+    if (calm) return el.classList.add('is-drawn');
     whenSeen(el, 0.4, function () {
       setTimeout(function () {
         el.classList.add('is-drawn');
-      }, calm || !wide.matches ? 0 : i * 260);
+      }, wide.matches ? i * 260 : 0);
     });
   });
 
@@ -234,6 +235,191 @@
       ['mouseleave', 'blur'].forEach(function (type) {
         a.addEventListener(type, function () { if (wide.matches) say(rest); });
       });
+    });
+  });
+
+  // --- Reading progress: a section's marker fills once you have reached it ------------------------
+  all('[data-toc]').forEach(function (toc) {
+    if (wide.matches) toc.open = true;
+    var links = all('a', toc);
+    var parts = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var waiting = false;
+    function mark() {
+      waiting = false;
+      var now = -1;
+      parts.forEach(function (part, i) { if (part.getBoundingClientRect().top < innerHeight * 0.4) now = i; });
+      // The last section may be too short to reach the line, so the end of the page counts too.
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) now = parts.length - 1;
+      links.forEach(function (a, i) {
+        a.classList.toggle('is-read', i < now);
+        if (i === now) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', function () {
+      if (!waiting) { waiting = true; requestAnimationFrame(mark); }
+    }, { passive: true });
+    mark();
+  });
+
+  // --- Links that also do something: open a role, choose it in the form, choose a guide -------------
+  function openTarget() {
+    // Not decoded: every id is plain letters, and decoding a stray % would stop the whole script.
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === 'DETAILS') {
+      el.open = true;
+      el.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+  all('a[href^="#"]').forEach(function (a) {
+    // Following a link to the address already shown fires no hashchange.
+    a.addEventListener('click', function () { if (a.hash === location.hash) openTarget(); });
+  });
+  [['data-role', 'c-role'], ['data-resource', 'resource']].forEach(function (pair) {
+    all('[' + pair[0] + ']').forEach(function (a) {
+      a.addEventListener('click', function () {
+        document.getElementById(pair[1]).value = a.getAttribute(pair[0]);
+      });
+    });
+  });
+
+  // --- Forms ---------------------------------------------------------------------------------------------
+  /** Keep in step with maxUploadBytes in server/config.js. */
+  var MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
+
+  /** What to say under a field the browser finds wrong. Empty means the field is fine. */
+  function complaint(input) {
+    var v = input.validity;
+    if (input.type === 'file' && input.files[0] && input.files[0].size > MAX_UPLOAD_BYTES) return 'This file is larger than 4 MB. Please choose a smaller one.';
+    if (v.valid && !(input.required && !String(input.value).trim())) return '';
+    if (input.type === 'checkbox') return 'Please tick this box so we can use your details.';
+    if (v.typeMismatch && input.type === 'email') return 'Enter an email address like name@company.com.';
+    if (v.typeMismatch && input.type === 'url') return 'Enter the full address, starting with https://';
+    if (v.tooShort) return 'Please write at least ' + input.minLength + ' characters.';
+    if (input.tagName === 'SELECT') return 'Please choose one.';
+    return 'Please fill this in.';
+  }
+
+  all('form[data-endpoint]').forEach(function (form) {
+    var stamp = form.querySelector('input[name="formLoadedAt"]');
+    var status = form.querySelector('[data-form-status]');
+    var button = form.querySelector('button[type="submit"]');
+    var label = button.textContent;
+    var inputs = all('[aria-describedby]', form);
+    var endpoint = form.getAttribute('data-endpoint');
+    // The server uses this to turn away instant, automatic submissions.
+    stamp.value = String(Date.now());
+
+    function slot(input) { return form.querySelector('[data-error-for="' + input.name + '"]'); }
+    function setError(input, text) {
+      slot(input).textContent = text;
+      if (text) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
+    function say(text, kind) {
+      status.textContent = text;
+      status.className = 'form-status' + (kind ? ' is-' + kind : '');
+    }
+    /** Show every problem and move to the first one. Returns how many there are. */
+    function showErrors(errors) {
+      var first = null;
+      var n = 0;
+      inputs.forEach(function (input) {
+        var text = errors[input.name] || '';
+        setError(input, text);
+        if (text) { n += 1; first = first || input; }
+      });
+      if (first) first.focus();
+      return n;
+    }
+    inputs.forEach(function (input) {
+      input.addEventListener(input.type === 'checkbox' || input.tagName === 'SELECT' || input.type === 'file' ? 'change' : 'input', function () {
+        if (input.hasAttribute('aria-invalid') && !complaint(input)) setError(input, '');
+      });
+    });
+
+    /**
+     * The server could not deliver the message. Offer a link that opens the visitor's own
+     * email app with what they already typed, so the enquiry is not lost.
+     */
+    function offerEmail(address) {
+      var lines = [];
+      new FormData(form).forEach(function (value, key) {
+        if (typeof value !== 'string' || !value.trim()) return;
+        if (['website', 'formLoadedAt', 'consent'].indexOf(key) !== -1) return;
+        lines.push(key.charAt(0).toUpperCase() + key.slice(1) + ': ' + value);
+      });
+      var text = lines.join('\n');
+      // Longer links fail in some email apps. Array.from keeps an emoji in one piece.
+      var letters = Array.from(text);
+      if (letters.length > 1500) text = letters.slice(0, 1500).join('') + '\n\n[Shortened here. Please paste the rest of your message.]';
+      var a = document.createElement('a');
+      a.href = 'mailto:' + address + '?subject=' + encodeURIComponent('Website enquiry') + '&body=' + encodeURIComponent(text);
+      a.textContent = 'Send it by email instead';
+      status.appendChild(document.createTextNode(' '));
+      status.appendChild(a);
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (button.disabled) return;
+      var found = {};
+      inputs.forEach(function (input) {
+        var text = complaint(input);
+        if (text) found[input.name] = text;
+      });
+      say('');
+      if (showErrors(found)) return;
+
+      var upload = form.enctype === 'multipart/form-data';
+      var body = new FormData(form);
+      var headers = { Accept: 'application/json' };
+      if (!upload) {
+        var data = {};
+        body.forEach(function (value, key) { data[key] = value; });
+        body = JSON.stringify(data);
+        headers['Content-Type'] = 'application/json';
+      }
+
+      button.disabled = true;
+      button.textContent = 'Sending';
+      say('Sending your message.');
+
+      fetch(endpoint, { method: 'POST', headers: headers, body: body, credentials: 'same-origin' })
+        .then(function (response) {
+          return response
+            .json()
+            .catch(function () {
+              // The hosting answered instead of our code (a timeout, for example).
+              return { ok: false, error: 'We could not deliver your message just now. Please email us or call +91 90048 57727.' };
+            })
+            .then(function (reply) { return { status: response.status, reply: reply || {} }; });
+        })
+        .then(function (result) {
+          var reply = result.reply;
+          if (reply.ok) {
+            form.reset();
+            stamp.value = String(Date.now());
+            say(form.getAttribute('data-success'), 'success');
+            status.focus();
+            return;
+          }
+          say(reply.error || 'Something went wrong. Please try again, or email us directly.', 'error');
+          if (reply.errors) showErrors(reply.errors);
+          // Nothing the visitor can correct: give them another way to reach us.
+          if ([413, 429].indexOf(result.status) !== -1 || result.status >= 500) {
+            offerEmail(reply.fallbackEmail || (endpoint === '/api/careers' ? 'careers@arysec.in' : 'info@arysec.in'));
+          }
+        })
+        .catch(function () {
+          say('We could not reach the server. Please check your connection, or email us at info@arysec.in.', 'error');
+        })
+        .finally(function () {
+          button.disabled = false;
+          button.textContent = label;
+        });
     });
   });
 

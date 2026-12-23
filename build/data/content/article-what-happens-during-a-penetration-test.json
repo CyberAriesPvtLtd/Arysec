@@ -1,7 +1,7 @@
 {
   "slug": "what-happens-during-a-penetration-test",
-  "title": "What Actually Happens During a Penetration Test",
-  "category": "Security Testing",
+  "title": "What actually happens during a penetration test",
+  "category": "Security testing",
   "metaTitle": "What Actually Happens During a Penetration Test",
   "metaDescription": "What really happens in a penetration test: scoping, rules of engagement, the testing phases, evidence, CVSS severity, the report and the retest cycle.",
   "excerpt": "A plain account of what testers actually do, from scoping and written authorisation through reconnaissance, exploitation and evidence, to CVSS severity, the report, the retest cycle, and what a penetration test cannot tell you.",

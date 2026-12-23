@@ -1,6 +1,6 @@
 'use strict';
 
-const { esc, each } = require('../../lib/html');
+const P = require('../parts');
 const C = require('../components');
 
 module.exports = function servicesHubPage(ctx) {
@@ -9,48 +9,38 @@ module.exports = function servicesHubPage(ctx) {
     { label: 'Home', href: '/' },
     { label: 'Services', href: '/services/' },
   ];
+  const groups = ctx.config.serviceCategories.map((cat) => ({
+    ...cat,
+    services: ctx.config.services.filter((s) => s.category === cat.name),
+  }));
+  const tones = ['mist', 'white', 'petrol', 'mist'];
 
-  const groups = ctx.config.serviceCategories.map((cat) => {
-    const items = ctx.config.services.filter((s) => s.category === cat.name);
-    return `
-      <section class="section${cat.id === 'audit' || cat.id === 'it' ? ' section-alt' : ''}" id="${esc(cat.id)}">
-        <div class="container">
-          ${C.sectionHead({ eyebrow: cat.name, title: cat.blurb })}
-          <div class="services-grid">
-            ${each(items, (svc, i) => C.serviceCard(svc, ctx.services[svc.slug], i))}
-          </div>
-        </div>
-      </section>`;
-  });
-
-  const content = `
-${C.pageHero({
-  trail,
-  kicker: 'Arysec Services',
-  title: 'IT &',
-  titleAccent: 'Cybersecurity Services',
-  sub: `Fifteen services across governance, audit, security operations, and everyday IT — delivered by certified practitioners from our ${company.city} headquarters to clients across India and worldwide.`,
-  actions: C.btn('/book/', 'Request a Consultation', 'btn-primary') + C.btn('/solutions/', 'See Packaged Solutions', 'btn-outline'),
-})}
-
-    <section class="section-sm">
-      <div class="container">
-        <nav class="jump-nav reveal" aria-label="Service categories">
-          ${each(
-            ctx.config.serviceCategories,
-            (cat) => `<a class="jump-link" href="#${esc(cat.id)}">${esc(cat.name)}</a>`
-          )}
-        </nav>
-      </div>
-    </section>
-
-${C.join(groups)}
-
-${C.ctaBanner({
-  title: 'Not Sure Where to Start?',
-  text: 'A short discovery call is usually enough for us to tell you which of these matter most for your business right now.',
-  actions: C.btn('/book/', 'Book a Free Consultation', 'btn-light') + C.btn(company.phoneHref, company.phoneDisplay, 'btn-outline'),
-})}`;
+  const content =
+    P.head({
+      trail,
+      title: 'IT and cybersecurity services',
+      sub: `Fifteen services across governance, audit, security and everyday IT, delivered by certified practitioners from our ${company.city} office to clients across India and worldwide.`,
+      actions: `${P.bookBtn(ctx)} ${P.link('/solutions/', 'See packaged solutions')}`,
+      panel: P.board({
+        title: 'Find your service',
+        count: '15 services',
+        rows: groups.map((g) => ({ label: g.name, href: `#${g.id}`, note: String(g.services.length) })),
+      }),
+    }) +
+    P.stack([
+      ...groups.map((g, i) =>
+        P.band(
+          tones[i],
+          g.name,
+          P.rows(g.services.map((s) => ({ href: `/services/${s.slug}/`, title: ctx.services[s.slug].name, text: ctx.services[s.slug].cardSummary }))),
+          { id: g.id, intro: g.blurb }
+        )
+      ),
+      P.talk(ctx, {
+        title: 'Not sure where to start?',
+        text: 'A short call is usually enough for us to tell you which of these matter most for your business right now.',
+      }),
+    ]);
 
   return {
     path: '/services/',

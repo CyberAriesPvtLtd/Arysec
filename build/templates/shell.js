@@ -1,11 +1,7 @@
 'use strict';
 
 /**
- * Header, footer and small shared parts of the 2027 design.
- *
- * A page opts in with `design: 'site'`; layout.js then uses these functions and
- * css/site.css + js/site.js instead of the older shell. The two designs share no
- * selectors, so a page can move across without disturbing the ones that have not.
+ * Header, footer and small shared parts, used by every page of both sites.
  */
 
 const { esc, each, join } = require('../lib/html');
@@ -80,7 +76,7 @@ function header(ctx, path) {
   return `
   <header class="top" id="top">
     <div class="wrap top-row">
-      <a href="/" class="lockup" aria-label="${esc(c.shortName)} home. ${brand.STRAPLINE.join(". ")}.">
+      <a href="/" class="lockup" aria-label="${esc(c.shortName)}. ${brand.STRAPLINE.join('. ')}. Home page">
         ${lockup(ctx.config, 'Top')}
       </a>
       <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><span class="menu-word">Menu</span><span class="menu-lines" aria-hidden="true"></span></button>
@@ -88,7 +84,7 @@ function header(ctx, path) {
         <ul class="nav-list">
 ${navItems(ctx, path)}
         </ul>
-        <a class="btn btn-main btn-small" href="${esc(ctx.config.bookingHref)}">Book a free consultation</a>
+        <a class="btn btn-main btn-small" href="${esc(ctx.config.navCta.href)}">${esc(ctx.config.navCta.label)}</a>
       </nav>
     </div>
   </header>`;
@@ -100,11 +96,11 @@ function footer(ctx) {
   <footer class="foot on-dark">
     <div class="wrap foot-grid">
       <div class="foot-brand">
-        <a href="/" class="lockup" aria-label="${esc(c.shortName)} home. ${brand.STRAPLINE.join(". ")}.">
+        <a href="/" class="lockup" aria-label="${esc(c.shortName)}. ${brand.STRAPLINE.join('. ')}. Home page">
         ${lockup(ctx.config, 'Foot')}
         </a>
-        <address>${esc(c.name)}<br>${esc(c.streetAddress)}<br>${esc(c.city)} ${esc(c.postalCode)}, ${esc(c.country)}</address>
-        <p><a href="${esc(c.phoneHref)}">${esc(c.phoneDisplay)}</a><br><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>
+        <address>${esc(c.legalName)}<br>${esc(c.streetAddress)}<br>${esc(c.city)} ${esc(c.postalCode)}, ${esc(c.country)}</address>
+        <p><a href="${esc(c.phoneHref)}">${esc(c.phoneDisplay)}</a><br><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>${c.companyNote ? `\n        <p class="foot-company">${esc(c.companyNote)}</p>` : ''}
       </div>
       ${each(
         ctx.config.footerColumns,
@@ -115,7 +111,7 @@ function footer(ctx) {
       )}
     </div>
     <div class="wrap foot-end">
-      <p>&copy; <span id="year">${c.established}</span> ${esc(c.name)}</p>
+      <p>&copy; <span id="year">${c.established}</span> ${esc(c.legalName)}</p>
       <ul>${each(ctx.config.legalLinks, (l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`, '')}</ul>
       <p class="foot-note">This site sets no advertising or tracking cookies, so there is no cookie box to click through. <a href="${esc(c.cookiePolicyHref)}">Read the cookie policy</a>.</p>
     </div>

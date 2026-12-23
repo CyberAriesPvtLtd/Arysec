@@ -2,11 +2,11 @@
   "slug": "security-awareness-training",
   "name": "Security Awareness & Training",
   "shortName": "Security Awareness",
-  "category": "Cybersecurity Services",
+  "category": "Cybersecurity services",
   "metaTitle": "Security Awareness Training & Phishing Simulation",
   "metaDescription": "Arysec runs role-based security awareness programmes: phishing simulation, OWASP secure coding, DPDP privacy modules and behaviour measured beyond completion.",
   "cardSummary": "Role-based awareness, phishing simulation with progressive difficulty, developer secure coding and board briefings, measured on reporting behaviour rather than course completion percentages.",
-  "heroHeadline": "Attacks Recognised Early and Reported Fast",
+  "heroHeadline": "Attacks recognised early and reported fast",
   "heroSub": "Awareness only counts when it changes what people do under pressure. We build role-based programmes, run phishing simulations that grow harder as teams improve, and measure how fast an attack gets reported rather than how many courses were finished.",
   "definition": {
     "question": "What is security awareness training?",
@@ -14,7 +14,7 @@
   },
   "highlights": [
     {
-      "value": "Role-Based",
+      "value": "Role-based",
       "label": "Training matched to the job"
     },
     {
@@ -22,12 +22,12 @@
       "label": "Phishing difficulty that escalates"
     },
     {
-      "value": "No Blame",
+      "value": "No blame",
       "label": "Reporting culture, not punishment"
     }
   ],
   "intro": {
-    "heading": "Habits, Not Slide Decks",
+    "heading": "Habits, not slide decks",
     "paragraphs": [
       "Attackers go through people because it is cheaper than breaking your systems. That does not make your staff the weak link. It makes them the part of the business that gets targeted most and supported least. Today's attacks look nothing like a badly spelled bank email. Some copy a real login page and steal the session, so even a correct password and one-time code hand over the account. Some send repeated approval requests until a tired person taps accept. Others ask you to ring a number or scan a QR code. Some use no technology at all and simply ask finance to change a supplier's bank details. Telling people to look for spelling mistakes stops none of this.",
       "We start with what each group actually handles. Finance and procurement learn to confirm any change of bank details by phone, using a number they already hold. Developers learn secure coding by breaking and then repairing deliberately weak applications, based on the OWASP Top 10, the API Security Top 10 and ASVS. Service desk staff practise checking who is really calling. Administrators cover careful handling of passwords and access. Directors are briefed on the decisions they would face: what to disclose, who to tell, who speaks and how to respond to a ransom demand. Everyone learns the privacy basics under the DPDP Act 2023, plus GDPR where you handle European data. New joiners are trained in their first week, with a yearly refresher and short reminders in between. Teams without company email get short talks, posters and messages in the language they read.",
@@ -35,36 +35,36 @@
     ]
   },
   "capabilities": {
-    "heading": "What the Programme Covers",
+    "heading": "What the programme covers",
     "items": [
       {
-        "title": "Role-Based Awareness Programme",
+        "title": "Role-based awareness programme",
         "description": "Content mapped to what each group actually handles: finance approvals, developer code, service desk identity checks, executive exposure. Induction, annual refresher and short reinforcement between them, delivered in the languages your teams use."
       },
       {
-        "title": "Simulated Phishing Campaigns",
+        "title": "Simulated phishing campaigns",
         "description": "Lures modelled on live tradecraft: credential harvesting, adversary-in-the-middle pages, attachment payloads, QR codes and callback bait. Difficulty rises as reporting improves, and every simulation ends with short teaching rather than a reprimand."
       },
       {
-        "title": "Secure Coding for Developers",
+        "title": "Secure coding for developers",
         "description": "Sessions built around the OWASP Top 10, the API Security Top 10 and ASVS, with hands-on exploitation and remediation in deliberately vulnerable applications, plus secrets handling, dependency risk and secure review practice."
       },
       {
-        "title": "Board and Executive Briefings",
+        "title": "Board and executive briefings",
         "description": "Directors get threat context tied to their duties, budget trade-offs and disclosure decisions, then a facilitated tabletop where they make the calls a live incident would force on them."
       },
       {
-        "title": "Privacy and DPDP Awareness",
+        "title": "Privacy and DPDP awareness",
         "description": "Practical modules on notice and consent, purpose limitation, retention and breach intimation under the DPDP Act 2023, with GDPR content where you process European personal data."
       },
       {
-        "title": "Attestation and Measurement",
+        "title": "Attestation and measurement",
         "description": "Policy acknowledgement tracked to named individuals across acceptable use, clean desk and AI tool rules, alongside behaviour measures: report rates, response times and repeat exposure rather than completion percentages."
       }
     ]
   },
   "deliverables": {
-    "heading": "Evidence and Materials You Keep",
+    "heading": "Evidence and materials you keep",
     "intro": "Everything here stays with you: the content, the records, the measurement history and the audit evidence, whether or not we run the next cycle.",
     "items": [
       "Training needs analysis mapped to roles and risk",
@@ -97,19 +97,19 @@
   ],
   "benefits": [
     {
-      "title": "Attacks Reported, Not Ignored",
+      "title": "Attacks reported, not ignored",
       "description": "A workforce that reports quickly gives your responders early warning on campaigns no filter caught, which shortens the window between first delivery and containment."
     },
     {
-      "title": "Developers Who Prevent Findings",
+      "title": "Developers who prevent findings",
       "description": "Teams trained against OWASP categories tend to introduce fewer of the defects your testers keep reporting, so penetration test budget goes on real depth instead of the same recurring issues."
     },
     {
-      "title": "Audit Evidence on Demand",
+      "title": "Audit evidence on demand",
       "description": "Attendance, attestation logs and campaign results sit in one place, so training questions in an ISO 27001 or SOC 2 audit are answered from a file, not from memory."
     },
     {
-      "title": "Culture People Buy Into",
+      "title": "Culture people buy into",
       "description": "Removing punishment from the response to a click tends to raise the reporting rate, which matters more than the click rate, because a reported attack can be stopped mid-campaign."
     }
   ],

@@ -1,7 +1,7 @@
 'use strict';
 
-const { esc, each, list } = require('../../lib/html');
-const { icon } = require('../../lib/icons');
+const { esc, each } = require('../../lib/html');
+const P = require('../parts');
 const C = require('../components');
 const co = require('../../data/company');
 
@@ -12,96 +12,51 @@ module.exports = function solutionsPage(ctx) {
     { label: 'Solutions', href: '/solutions/' },
   ];
 
-  const flagship = ['vciso', 'dpo', 'internal-audit'];
+  const flagship = ['vciso', 'dpo', 'internal-audit'].map((slug) => ({ slug, ...ctx.services[slug] }));
 
-  const featureBlocks = flagship.map((slug, i) => {
-    const svc = ctx.config.services.find((s) => s.slug === slug);
-    const d = ctx.services[slug];
-    return `
-        <div class="feature-block${i % 2 === 1 ? ' reverse' : ''}" id="${esc(slug)}">
-          <div class="reveal">
-            <span class="feature-tag">Flagship Solution</span>
-            <h2>${esc(d.name)}</h2>
-            <p>${esc(d.intro.paragraphs[0])}</p>
-            <p>${esc(d.intro.paragraphs[1])}</p>
-            <div class="feature-actions">
-              <a href="/services/${esc(slug)}/" class="btn btn-primary">Full ${esc(d.shortName)} details</a>
-              <a href="/contact/" class="text-link">Discuss an engagement <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-          <div class="feature-visual reveal delay-1">
-            <span class="service-icon">${icon(svc.icon)}</span>
-            <h3>${esc(d.deliverables.heading)}</h3>
-            ${list(d.deliverables.items, 'service-list')}
-          </div>
-        </div>`;
-  });
-
-  const content = `
-${C.pageHero({
-  trail,
-  kicker: 'Security & Compliance Solutions',
-  title: 'Security Functions,',
-  titleAccent: 'Delivered as a Service',
-  sub: 'Building an in-house security, privacy, and audit function takes years and a headcount most organisations cannot justify. Our packaged solutions give you that capability sooner, from certified practitioners. If we act as your vCISO or DPO, we do not also carry out the internal audit of that work.',
-  actions: C.btn('/book/', 'Request a Consultation', 'btn-primary') + C.btn('/services/', 'Browse All Services', 'btn-outline'),
-})}
-
-    <section class="section">
-      <div class="container">
-${C.join(featureBlocks)}
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="container">
-        ${C.sectionHead({
-          eyebrow: 'Compliance',
-          title: 'Frameworks We Take You Through',
-          sub: 'From first gap analysis to certification and the surveillance audits that follow. Certification and attestation are issued by an accredited certification body or licensed assessor; we prepare you for it and support you through it.',
-        })}
-        <div class="grid-3">
-          ${each(
-            ctx.config.frameworks,
-            (f, i) => `<div class="card ${i % 3 === 0 ? 'reveal' : `reveal delay-${i % 3}`}">
-            <h3>${esc(f.name)}</h3>
-            <p>${esc(f.desc)}</p>
-          </div>`
-          )}
-        </div>
-        <div class="section-cta reveal">
-          ${C.btn('/services/iso-27001/', 'ISO 27001 in Detail', 'btn-outline')}
-          ${C.btn('/services/security-audit-compliance/', 'Audit & Compliance in Detail', 'btn-outline')}
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        ${C.sectionHead({
-          eyebrow: 'Engagement Models',
-          title: 'Built Around Your Business',
-          sub: 'Three ways to work with us, matched to your stage, size, and regulatory exposure.',
-        })}
-        <div class="solutions-grid">
-          ${each(
-            co.engagementModels,
-            (m, i) => `<article class="solution-card${m.featured ? ' featured' : ''} ${i === 0 ? 'reveal' : `reveal delay-${i}`}">
-            <div class="solution-tag">${esc(m.tag)}</div>
-            <h3>${esc(m.title)}</h3>
-            <p>${esc(m.description)}</p>
-            ${list(m.items, '')}
-          </article>`
-          )}
-        </div>
-      </div>
-    </section>
-
-${C.ctaBanner({
-  title: 'Which Solution Fits Your Business?',
-  text: 'Tell us your obligations and constraints. We will recommend the shortest path to where you need to be.',
-  actions: C.btn('/book/', 'Book a Free Consultation', 'btn-light') + C.btn(company.phoneHref, company.phoneDisplay, 'btn-outline'),
-})}`;
+  const content =
+    P.head({
+      trail,
+      title: 'Security functions, delivered as a service',
+      sub: 'Building an in-house security, privacy and audit function takes years and a headcount most organisations cannot justify. We give you that capability sooner, from certified practitioners. If we act as your vCISO or DPO, we do not also carry out the internal audit of that work.',
+      actions: `${P.bookBtn(ctx)} ${P.link('/services/', 'Browse all services')}`,
+      panel: P.board({
+        title: 'On this page',
+        rows: [
+          ...flagship.map((d) => ({ label: d.name, href: `#${d.slug}` })),
+          { label: 'Frameworks we prepare you for', href: '#frameworks' },
+          { label: 'Three ways to work with us', href: '#models' },
+        ],
+      }),
+    }) +
+    P.stack([
+      ...flagship.map((d, i) =>
+        P.band(
+          i % 2 ? 'white' : 'mist',
+          d.name,
+          `${P.paras(d.intro.paragraphs.slice(0, 2))}
+            <div class="solution-gets ticks-2"><h3>${esc(d.deliverables.heading)}</h3>${P.ticks(d.deliverables.items)}</div>`,
+          { id: d.slug, side: true, under: `<p>${P.link(`/services/${d.slug}/`, `More about ${d.shortName}`)}</p>` }
+        )
+      ),
+      P.band('petrol', 'Frameworks we prepare you for', P.items(ctx.config.frameworks) + `<p class="band-end hero-go">${P.link('/services/iso-27001/', 'ISO 27001 in detail')} ${P.link('/services/security-audit-compliance/', 'Audits and compliance in detail')}</p>`, {
+        id: 'frameworks',
+        intro: 'From the first gap analysis to certification and the audits that follow. An accredited certification body or licensed assessor issues the certificate or report. We prepare you and support you through it.',
+      }),
+      P.band(
+        'white',
+        'Three ways to work with us',
+        `
+        <ul class="pillars pillars-3">
+          ${each(co.engagementModels, (m) => `<li><h3>${esc(m.title)}</h3><p class="for-whom">${esc(m.tag)}</p><p>${esc(m.description)}</p>${P.ticks(m.items)}</li>`)}
+        </ul>`,
+        { id: 'models', intro: 'Pick the one that matches your stage, your size and the rules you work under.' }
+      ),
+      P.talk(ctx, {
+        title: 'Which one fits your business?',
+        text: 'Tell us your obligations and your limits. We will recommend the shortest path to where you need to be.',
+      }),
+    ]);
 
   return {
     path: '/solutions/',

@@ -2,35 +2,21 @@
   "slug": "iso-27001-internal-auditor",
   "name": "ISO/IEC 27001 Internal Auditor",
   "shortName": "ISO 27001 Internal Auditor",
-  "category": "Certification Tracks",
+  "category": "Certification tracks",
   "format": "Live online or on-site, cohort of up to 16",
   "duration": "2 days, plus assessment",
   "level": "Intermediate — familiarity with the standard assumed",
   "metaTitle": "ISO/IEC 27001 Internal Auditor Training",
   "metaDescription": "Two-day ISO/IEC 27001 internal auditor course: audit programmes, evidence and sampling, interviewing control owners, and writing findings that survive review.",
   "cardSummary": "Plan, run and report internal audits that find real problems instead of confirming the paperwork exists.",
-  "heroHeadline": "Internal Audits That Find Things",
+  "heroHeadline": "Internal audits that find things",
   "heroSub": "Clause 9.2 requires internal audit. Done as a tick-box exercise it wastes a week a year and misses everything. This two-day course teaches sampling, evidence and interviewing, so your audits surface the gaps before the certification body does.",
   "definition": {
     "question": "What does an ISO 27001 internal auditor do?",
     "answer": "An ISO 27001 internal auditor checks whether an organisation's information security management system meets the standard and works in practice, as clause 9.2 requires. They plan audits, sample evidence, interview the people who run the controls and write up findings. This two-day Arysec Academy course teaches those skills and ends in an assessment."
   },
-  "highlights": [
-    {
-      "value": "2 days",
-      "label": "Half of it spent auditing, not listening"
-    },
-    {
-      "value": "Live interviews",
-      "label": "Practised on real control owners"
-    },
-    {
-      "value": "ISO 19011",
-      "label": "Audit method aligned to the guidance"
-    }
-  ],
   "intro": {
-    "heading": "The Audit Is Only Worth the Evidence Behind It",
+    "heading": "The audit is only worth the evidence behind it",
     "paragraphs": [
       "An internal audit that reviews the policy, notes it exists, and closes the control is worse than no audit at all: it consumes effort and produces false assurance. The skill being taught here is evidence gathering — deciding what would prove the control is operating, sampling well enough to be representative, and following the trail when the first answer does not hold up.",
       "Most of day two is spent auditing. Delegates plan a short audit, interview a real control owner, gather evidence, and write findings that are then reviewed by the group. Writing a nonconformity that survives challenge from the person being audited is a specific skill and it takes practice.",
@@ -38,7 +24,7 @@
     ]
   },
   "outcomes": {
-    "heading": "What Delegates Can Do Afterwards",
+    "heading": "What delegates can do afterwards",
     "intro": "The test of this course is whether a delegate can run an audit unsupervised the following month and produce a report the ISMS manager can act on.",
     "items": [
       "Build a risk-based annual audit programme covering the whole ISMS",
@@ -51,18 +37,18 @@
     ]
   },
   "modules": {
-    "heading": "Course Modules",
+    "heading": "Course modules",
     "items": [
       {
-        "title": "The Audit Programme",
+        "title": "The audit programme",
         "description": "Coverage over a certification cycle, frequency driven by risk and past findings, auditor independence in a small team, and what to do when the only competent auditor owns the control."
       },
       {
-        "title": "Planning and Checklists",
+        "title": "Planning and checklists",
         "description": "Turning a clause or control into questions that produce evidence, agreeing scope and timing with the auditee, and preparing so the interview does not become a document hunt."
       },
       {
-        "title": "Evidence and Sampling",
+        "title": "Evidence and sampling",
         "description": "What counts as evidence, how many records to pull, records versus assertions, and recognising the moment an answer has quietly changed the subject."
       },
       {
@@ -70,26 +56,26 @@
         "description": "Open questions, following the trail, staying neutral when the answer is uncomfortable, and separating what the process says from what the person actually did last Tuesday."
       },
       {
-        "title": "Findings and Grading",
+        "title": "Findings and grading",
         "description": "Major, minor and observation applied consistently. Writing the requirement, the evidence and the impact so a finding is defensible weeks later without you in the room."
       },
       {
-        "title": "Reporting and Follow-Up",
+        "title": "Reporting and follow-up",
         "description": "Reports management will read, root cause analysis that goes past 'human error', corrective action that addresses the cause, and verifying closure properly."
       }
     ]
   },
   "delivery": [
     {
-      "title": "Pre-Course Reading",
+      "title": "Pre-course reading",
       "description": "A short refresher on the clause structure and Annex A themes so day one starts on audit method rather than on the standard."
     },
     {
-      "title": "Day One — Method",
+      "title": "Day one: method",
       "description": "Programme, planning, evidence and sampling, with worked examples based on common audit situations."
     },
     {
-      "title": "Day Two — Practice",
+      "title": "Day two: practice",
       "description": "Delegates plan and run a live mini-audit, interview a control owner, and write up findings that the group reviews and challenges."
     },
     {
@@ -99,19 +85,19 @@
   ],
   "benefits": [
     {
-      "title": "Problems Found Internally First",
+      "title": "Problems found internally first",
       "description": "Anything your internal audit catches is a correction. The same thing found at Stage 2 or surveillance is a nonconformity with a deadline attached."
     },
     {
-      "title": "Stronger Clause 9.2 Evidence",
+      "title": "Stronger clause 9.2 evidence",
       "description": "Certification bodies review internal audit records closely. Competent auditors and consistent findings turn that review into a short conversation."
     },
     {
-      "title": "Less Reliance on External Auditors",
+      "title": "Less reliance on external auditors",
       "description": "Two trained internal auditors can cover an annual programme for a mid-sized ISMS without buying in every cycle."
     },
     {
-      "title": "Better Controls, Not Just Better Paperwork",
+      "title": "Better controls, not just better paperwork",
       "description": "Auditors trained to look for operating evidence push control owners toward controls that actually run, because that is what gets asked for."
     }
   ],

@@ -1,7 +1,7 @@
 {
   "slug": "cloud-misconfiguration-risk",
-  "title": "Cloud Misconfiguration: The Ordinary Mistakes Behind Cloud Breaches",
-  "category": "Cloud Security",
+  "title": "Cloud misconfiguration: the ordinary mistakes behind cloud breaches",
+  "category": "Cloud security",
   "metaTitle": "Cloud Misconfiguration: Common Mistakes and Fixes",
   "metaDescription": "Many cloud incidents start with a wrong setting, not a clever attack. Arysec on the mistakes that keep coming back, why they happen and the controls that stop them.",
   "excerpt": "The ordinary cloud incident has no exploit in it at all. A practitioner's view of the misconfiguration classes that keep recurring, why capable teams keep producing them, and the controls that prevent them.",

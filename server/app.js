@@ -8,6 +8,7 @@ const compression = require('compression');
 const { config } = require('./config');
 const { securityHeaders, globalLimiter } = require('./middleware/security');
 const { log, hashIp } = require('./lib/logger');
+const { plainReplies } = require('./lib/reply-page');
 const { visitorAddress } = require('./lib/client-ip');
 const apiRoutes = require('./routes/api');
 
@@ -31,10 +32,12 @@ function createApp() {
   app.use(visitorAddress);
   app.use(compression());
   securityHeaders().forEach((mw) => app.use(mw));
+  app.use('/api', plainReplies); // before anything that can refuse a request
   app.use(globalLimiter());
 
   app.use(express.json({ limit: config.jsonLimit }));
-  app.use(express.urlencoded({ extended: false, limit: config.jsonLimit }));
+  // A form sent without scripts takes up to nine bytes for one letter of Hindi.
+  app.use(express.urlencoded({ extended: false, limit: '64kb' }));
 
   // Malformed JSON reaches the error handler as a SyntaxError; answer it as a 400
   // rather than letting it surface as a 500.
@@ -43,7 +46,7 @@ function createApp() {
       return res.status(400).json({ ok: false, error: 'Malformed request body.' });
     }
     if (err && err.type === 'entity.too.large') {
-      return res.status(413).json({ ok: false, error: 'Request body too large.' });
+      return res.status(413).json({ ok: false, error: 'Your message is too long. Please shorten it and send it again.' });
     }
     return next(err);
   });

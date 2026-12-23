@@ -2,11 +2,11 @@
   "slug": "security-audit-compliance",
   "name": "Security Audits & Compliance",
   "shortName": "Audit & Compliance",
-  "category": "Audit, Testing & Compliance",
+  "category": "Audit, testing & compliance",
   "metaTitle": "Security Audits & Compliance: SOC 2, PCI DSS, NIST",
   "metaDescription": "Arysec runs gap analysis, control design and evidence readiness for SOC 2, PCI DSS 4.0.1, NIST CSF 2.0 and HIPAA, then supports you through the audit.",
   "cardSummary": "One mapped control set covering every framework you are asked for, tested internally before your assessor sees it, with the evidence trail kept current between cycles.",
-  "heroHeadline": "Get Ready Before Your Assessor Arrives",
+  "heroHeadline": "Get ready before your assessor arrives",
   "heroSub": "We map your controls against the frameworks that apply to you, close the gaps that would fail an audit, and build the evidence trail your assessor will ask for. The certificate or attestation comes from an accredited body; the readiness comes from us.",
   "definition": {
     "question": "What is a security compliance assessment?",
@@ -27,7 +27,7 @@
     }
   ],
   "intro": {
-    "heading": "One Control Set, Many Frameworks",
+    "heading": "One control set, many frameworks",
     "paragraphs": [
       "Compliance rarely arrives one framework at a time. A payments partner asks for PCI DSS 4.0.1, a US enterprise buyer wants a SOC 2 Type II report, your regulator expects controls aligned to its cyber security directions, and somewhere in the middle a healthcare client raises HIPAA. Treated as four separate projects, each one repeats the same work: the same access reviews, the same change records, the same vendor assessments, collected four times by four different people.",
       "We run compliance as a single programme. Your obligations are mapped onto one control set, so a documented quarterly access review satisfies the SOC 2 logical access criteria, the PCI DSS requirement for least privilege and the corresponding NIST CSF 2.0 outcome at the same time. Where frameworks genuinely diverge, and they do, we scope the difference explicitly rather than pretending a generic policy covers it.",
@@ -35,36 +35,36 @@
     ]
   },
   "capabilities": {
-    "heading": "Frameworks and Assessment Work",
+    "heading": "Frameworks and assessment work",
     "items": [
       {
-        "title": "SOC 2 Readiness",
+        "title": "SOC 2 readiness",
         "description": "We scope the Trust Services Criteria that apply, help design controls for Type I, then track evidence through the Type II observation period so missed records are spotted early."
       },
       {
-        "title": "PCI DSS 4.0.1 Scoping",
+        "title": "PCI DSS 4.0.1 scoping",
         "description": "Cardholder data flows are traced end to end, assessment scope is reduced where segmentation or tokenisation allows, and each requirement is tested against the defined approach or a documented customised implementation."
       },
       {
-        "title": "NIST CSF 2.0 Maturity",
+        "title": "NIST CSF 2.0 maturity",
         "description": "Current and target profiles are scored across all six functions, including Govern, giving your board a maturity view that is comparable year on year and maps cleanly onto other frameworks."
       },
       {
-        "title": "Indian Regulatory Alignment",
+        "title": "Indian regulatory alignment",
         "description": "We read the RBI, SEBI or IRDAI directions that apply to you and help align your controls. Audits that need a CERT-In empanelled auditor are a separate appointment, because Arysec is not empanelled."
       },
       {
-        "title": "Gap Analysis and Remediation",
+        "title": "Gap analysis and remediation",
         "description": "Every control is assessed twice: is it designed to meet the requirement, and is it operating as designed. Findings are rated by audit risk and issued with owners, effort estimates and target dates."
       },
       {
-        "title": "Evidence and Auditor Liaison",
+        "title": "Evidence and auditor liaison",
         "description": "Evidence requests are answered from a maintained repository rather than assembled under pressure. We manage the assessor's sample requests, walkthrough scheduling and follow-up questions, and we push back where a request exceeds agreed scope."
       }
     ]
   },
   "deliverables": {
-    "heading": "Artefacts You Keep",
+    "heading": "Artefacts you keep",
     "intro": "Readiness work is only useful if it leaves something behind. These are the artefacts we produce, written so your assessor, your board and your customers can all read them.",
     "items": [
       "Gap assessment report with control-by-control findings",
@@ -83,11 +83,11 @@
       "description": "We establish which frameworks genuinely apply, then draw the boundary: which entities, systems, data flows and third parties are in. Getting this wrong is a common cause of audit overruns."
     },
     {
-      "title": "Gap Register",
+      "title": "Gap register",
       "description": "Interviews, configuration review, document inspection and sample testing produce a rated gap register. You learn early which findings are quick policy fixes and which need engineering time or budget approval."
     },
     {
-      "title": "Close Out",
+      "title": "Close out",
       "description": "Your team closes findings with our support: control design, policy drafting, tooling configuration and evidence workflows. We retest each item and hold a formal readiness review before you engage the external assessor."
     },
     {
@@ -97,19 +97,19 @@
   ],
   "benefits": [
     {
-      "title": "One Programme, Several Frameworks",
+      "title": "One programme, several frameworks",
       "description": "Overlapping requirements are tested once and mapped to each standard, so adding SOC 2 to an existing PCI DSS programme is usually less work than starting again."
     },
     {
-      "title": "Fewer Surprises at Fieldwork",
+      "title": "Fewer surprises at fieldwork",
       "description": "Our internal testing aims to find gaps while you can still fix them, before they appear in the assessor's report or delay a certificate."
     },
     {
-      "title": "Easier Customer Security Reviews",
+      "title": "Easier customer security reviews",
       "description": "A current report, a clear system description and answers that match your real controls make it easier to get through a customer's security review."
     },
     {
-      "title": "Evidence That Keeps Itself",
+      "title": "Evidence that keeps itself",
       "description": "Recurring controls are wired into calendars, ticketing and system exports, so the year-two audit draws on records already collected instead of a scramble for screenshots."
     }
   ],

@@ -108,4 +108,4 @@ async function verifyTransport() {
   }
 }
 
-module.exports = { sendNotification, verifyTransport, renderBody, getTransporter };
+module.exports = { escapeHtml, sendNotification, verifyTransport, renderBody, getTransporter };

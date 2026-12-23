@@ -2,11 +2,11 @@
   "slug": "vapt",
   "name": "Vulnerability Assessment & Penetration Testing",
   "shortName": "VAPT",
-  "category": "Audit, Testing & Compliance",
+  "category": "Audit, testing & compliance",
   "metaTitle": "VAPT: Network, Web, API and Mobile Penetration Testing",
   "metaDescription": "Arysec runs authorised penetration testing across network, web, API, mobile and cloud, with CVSS-rated findings, proof-of-concept evidence and a free retest.",
   "cardSummary": "Authorised testing of networks, web applications, APIs, mobile apps and cloud, with CVSS-rated findings, reproducible proof of concept, remediation guidance and a free retest.",
-  "heroHeadline": "Findings Your Engineers Can Reproduce and Fix",
+  "heroHeadline": "Findings your engineers can reproduce and fix",
   "heroSub": "We test the systems you authorise us to test, within agreed windows, and report what we actually proved rather than what a scanner suspected. Every finding carries evidence, a CVSS rating, a fix, and a retest at no extra cost.",
   "definition": {
     "question": "What is VAPT?",
@@ -27,7 +27,7 @@
     }
   ],
   "intro": {
-    "heading": "Assessment, Penetration Test, Red Team",
+    "heading": "Assessment, penetration test, red team",
     "paragraphs": [
       "The two halves of VAPT answer different questions, and buying one when you needed the other is a common and costly mistake. A vulnerability assessment is breadth: authenticated and unauthenticated scanning across the estate, tuned to remove noise, producing a ranked inventory of weaknesses that exist. A penetration test is depth: a tester chains those weaknesses together to establish what an attacker could actually reach, which is almost never the same list. A scanner reports that a host runs an outdated library. A tester tells you the library gave shell access, that the service account behind it was over-permissioned, and that the customer database was two steps further on.",
       "Our testing follows published methodology rather than a tool's default profile. Network work is run to the Penetration Testing Execution Standard and the NIST SP 800-115 technical guide. Web applications are tested against the OWASP Web Security Testing Guide and OWASP Top 10, with coverage measured against an agreed OWASP ASVS level wherever you need depth you can prove rather than depth you were promised. APIs are assessed against the OWASP API Security Top 10, mobile builds against the OWASP Mobile Application Security Verification Standard. Our main test actions are recorded with times and MITRE ATT&CK technique identifiers, so you can compare them with your own alert history afterwards.",
@@ -35,36 +35,36 @@
     ]
   },
   "capabilities": {
-    "heading": "What We Test",
+    "heading": "What we test",
     "items": [
       {
-        "title": "External and Internal Network",
+        "title": "External and internal network",
         "description": "External testing works from the internet against your perimeter: exposed services, remote access and mail. Internal testing starts from a network foothold and pursues privilege escalation and lateral movement toward domain compromise."
       },
       {
-        "title": "Web Application Testing",
+        "title": "Web application testing",
         "description": "Manual testing against the OWASP Top 10 and ASVS: broken access control, injection, authentication flaws, server-side request forgery and business logic abuse. Authenticated roles are tested against each other for horizontal and vertical escalation."
       },
       {
-        "title": "API Security Testing",
+        "title": "API security testing",
         "description": "REST, GraphQL and SOAP endpoints are tested from their specification: object and function level authorisation, mass assignment, rate limiting, token handling and undocumented methods the front end never calls but the gateway still exposes."
       },
       {
-        "title": "Mobile Application Testing",
+        "title": "Mobile application testing",
         "description": "Android and iOS builds are examined statically and at runtime: local data storage, keychain and keystore use, certificate pinning, hardcoded secrets, tampering and root or jailbreak controls, plus the backend the app talks to."
       },
       {
-        "title": "Cloud Configuration Review",
+        "title": "Cloud configuration review",
         "description": "AWS, Azure and Google Cloud tenants are reviewed against CIS Benchmarks and provider guidance: identity and access policies, public storage, network exposure, key management, logging coverage and the privilege paths connecting them."
       },
       {
-        "title": "Wireless, Phishing and Red Team",
+        "title": "Wireless, phishing and red team",
         "description": "Corporate wireless and guest segregation, phishing and voice pretext campaigns run under agreed rules, and objective-led red team exercises that test whether your detection and response functions notice a quiet intruder."
       }
     ]
   },
   "deliverables": {
-    "heading": "The Report and the Evidence",
+    "heading": "The report and the evidence",
     "intro": "Two audiences read a penetration test report: a board that needs the risk position and an engineer who needs to reproduce the finding. We write for both.",
     "items": [
       "Signed rules of engagement and authorisation letter",
@@ -79,11 +79,11 @@
   },
   "process": [
     {
-      "title": "Scope and Authorise",
+      "title": "Scope and authorise",
       "description": "We agree targets, exclusions, test windows, permitted techniques and escalation contacts, then take written authorisation from someone able to give it. Third-party hosted systems need their provider's consent, which we help you obtain."
     },
     {
-      "title": "Map the Surface",
+      "title": "Map the surface",
       "description": "Reconnaissance and enumeration establish what is actually exposed: hosts, services, versions, subdomains, endpoints and roles. Automated scanning runs here, then results are checked by hand to remove false positives before they reach your report."
     },
     {
@@ -91,25 +91,25 @@
       "description": "Confirmed weaknesses are exploited within the agreed limits to prove impact, then chained: credentials reused, privileges escalated, segmentation tested, reachable data identified. Anything that risks availability is cleared with you first."
     },
     {
-      "title": "Report and Retest",
+      "title": "Report and retest",
       "description": "Findings are rated, evidenced and walked through with your team, with critical issues raised as we find them. After you remediate, we retest the affected findings and reissue the report at no extra cost."
     }
   ],
   "benefits": [
     {
-      "title": "Proof, Not Probability",
+      "title": "Proof, not probability",
       "description": "A tester who reached your customer records settles the question of whether a finding matters. Proof moves remediation budget faster than a scanner's severity label ever does."
     },
     {
-      "title": "Fixes Verified, Not Assumed",
+      "title": "Fixes verified, not assumed",
       "description": "The retest is included, so you close the engagement knowing which issues are genuinely resolved and which reappeared, rather than trusting a ticket marked done."
     },
     {
-      "title": "A Report You Can Share",
+      "title": "A report you can share",
       "description": "Customers, insurers and auditors often ask for a recent test report. Ours includes a summary letter without exploitable detail. It is not a CERT-In empanelled auditor's report."
     },
     {
-      "title": "Your Detection Gets Tested",
+      "title": "Your detection gets tested",
       "description": "Main test actions are logged with times and ATT&CK technique identifiers. Your security team can compare that timeline with their own alert history to see what was missed."
     }
   ],

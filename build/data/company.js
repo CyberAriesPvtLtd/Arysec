@@ -15,7 +15,7 @@ const values = [
   },
   {
     icon: 'users',
-    title: 'Expert Support',
+    title: 'Expert support',
     description: 'Certified professionals you can talk to directly. Retainer and managed clients can reach us 24/7.',
   },
   {
@@ -23,13 +23,6 @@ const values = [
     title: 'Integrity',
     description: 'Clear terms and honest advice. We do not audit work we designed or built.',
   },
-];
-
-const stats = [
-  { count: 50, suffix: '+', label: 'Certified Professionals' },
-  { count: 13, suffix: '', label: 'Certifications Held Across Our Team' },
-  { count: 24, suffix: '/7', label: 'Cover for Retainer & Managed Clients' },
-  { count: 8, suffix: '', label: 'Sectors We Focus On' },
 ];
 
 const process = [
@@ -84,17 +77,17 @@ const differentiators = [
 
 const teamGroups = [
   {
-    title: 'Security Engineering',
+    title: 'Security engineering',
     description:
       'Architects and engineers who design, deploy, and harden network, cloud, and endpoint defences across hybrid estates.',
   },
   {
-    title: 'Governance, Risk & Compliance',
+    title: 'Governance, risk & compliance',
     description:
       'Privacy and risk specialists who set up controls and prepare clients for certification, and auditors who check work they did not build.',
   },
   {
-    title: 'Detection & Response',
+    title: 'Detection & response',
     description:
       'Analysts and responders running continuous monitoring, threat hunting, and forensic investigation around the clock.',
   },
@@ -139,7 +132,7 @@ const reach = [
 const engagementModels = [
   {
     tag: 'For Growing Businesses',
-    title: 'Secure Foundations',
+    title: 'Secure foundations',
     description:
       'Establish the essentials — protected networks, managed endpoints, reliable backups, and a security baseline that scales as you grow.',
     items: ['Managed IT & service desk', 'Network security setup', 'Backup & disaster recovery', 'Baseline policy framework'],
@@ -147,7 +140,7 @@ const engagementModels = [
   },
   {
     tag: 'For Enterprises',
-    title: 'Enterprise Resilience',
+    title: 'Enterprise resilience',
     description:
       'Defence in depth for complex environments — continuous monitoring, incident readiness, cloud security, and vCISO leadership at scale.',
     items: ['24/7 monitoring & threat hunting', 'vCISO leadership', 'Cloud & hybrid security', 'Incident response retainer'],
@@ -155,7 +148,7 @@ const engagementModels = [
   },
   {
     tag: 'For Regulated Industries',
-    title: 'Compliance Assurance',
+    title: 'Compliance assurance',
     description:
       'Prepare for your regulatory duties with an outsourced DPO, clear controls and help getting ready for certification. We do not audit controls we set up ourselves.',
     items: ['DPO as a Service', 'Internal audit, where we did not build the controls', 'ISO 27001 / SOC 2 certification support', 'Risk & control frameworks'],
@@ -165,34 +158,28 @@ const engagementModels = [
 
 const resources = [
   {
-    type: 'Guide',
-    title: "The Executive's Guide to Cyber Risk",
+    title: "The executive's guide to cyber risk",
     description: 'A plain-language framework for understanding, prioritising, and communicating security risk at board level.',
   },
   {
-    type: 'Checklist',
-    title: 'Cloud Security Readiness Checklist',
+    title: 'Cloud security readiness checklist',
     description: 'Twenty essential checkpoints to validate before, during, and after a move to the cloud.',
   },
   {
-    type: 'Whitepaper',
-    title: 'Building an Incident Response Plan',
+    title: 'Building an incident response plan',
     description: 'How prepared organisations detect, contain, and recover from security incidents with minimal disruption.',
   },
   {
-    type: 'Briefing',
-    title: 'DPDP Act: What Your Business Must Do',
+    title: 'DPDP Act: what your business must do',
     description:
       "A practical breakdown of data fiduciary obligations under India's Digital Personal Data Protection Act, and where most organisations fall short.",
   },
   {
-    type: 'Toolkit',
-    title: 'ISO 27001 Certification Roadmap',
+    title: 'ISO 27001 certification roadmap',
     description: 'The full path from gap analysis to certificate, with realistic timelines, effort estimates, and common pitfalls.',
   },
   {
-    type: 'Guide',
-    title: 'Do You Need a vCISO?',
+    title: 'Do you need a vCISO?',
     description: 'How to tell whether fractional security leadership is the right answer, and what to expect from the engagement.',
   },
 ];
@@ -232,7 +219,6 @@ const generalFaqs = [
 
 module.exports = {
   values,
-  stats,
   process,
   differentiators,
   teamGroups,

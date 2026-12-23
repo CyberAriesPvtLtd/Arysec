@@ -8,7 +8,7 @@ This file is the contract for all generated website content. Every content file 
 - **Business:** IT and information security services — audits, governance, security operations, and IT
 - **Address:** 6th Floor, Hiranandani Business Park, Powai, Mumbai 400072
 - **Reach:** Clients across India and international markets; remote and on-site delivery
-- **Team:** 50+ certified security professionals
+- **Team:** More than 50 certified professionals
 - **Founder:** Unnati Shinde, Co-Founder & CEO
 - **Phone:** +91 90048 57727
 - **Email:** info@arysec.in
@@ -89,12 +89,13 @@ Write exactly one JSON file per assignment to the path you are given. It must be
   "slug": "string — matches the filename, kebab-case",
   "name": "string — full service name, title case, e.g. 'vCISO as a Service'",
   "shortName": "string — 1-3 words for nav and cards, e.g. 'vCISO'",
-  "category": "string — exactly one of: Governance & Advisory | Audit, Testing & Compliance | Cybersecurity Services | IT Services",
-  "metaTitle": "string — <=60 chars, does NOT include the company name (build appends it)",
+  "category": "string — exactly one of: Governance & advisory | Audit, testing & compliance | Cybersecurity services | IT services",
+  "metaTitle": "string — <=56 chars, does NOT include the company name (build appends it)",
   "metaDescription": "string — 140-158 chars, describes the service and mentions Arysec",
   "cardSummary": "string — 18-28 words, used on the services hub card",
-  "heroHeadline": "string — 4-9 words, benefit-led, sentence-style title case",
+  "heroHeadline": "string — 4-9 words, benefit-led, sentence case",
   "heroSub": "string — 25-45 words, one or two sentences",
+  "definition": { "question": "string — e.g. 'What is a vCISO?'", "answer": "string — 35-80 words, a direct answer" },
   "highlights": [
     { "value": "string — 1-3 words, e.g. 'Fractional' or '24/7'", "label": "string — 2-5 words" }
   ],

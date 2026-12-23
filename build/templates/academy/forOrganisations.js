@@ -1,6 +1,7 @@
 'use strict';
 
 const { esc } = require('../../lib/html');
+const P = require('../parts');
 const C = require('../components');
 
 /** Corporate delivery, tailoring, reporting and commercial detail. */
@@ -9,92 +10,33 @@ module.exports = function forOrganisationsPage(ctx) {
   const d = ctx.content['for-organisations'];
   const trail = [
     { label: 'Home', href: '/' },
-    { label: 'For Organisations', href: '/for-organisations/' },
+    { label: 'For organisations', href: '/for-organisations/' },
   ];
 
-  const content = `
-${C.pageHero({
-  trail,
-  eyebrow: 'For Organisations',
-  title: d.heroHeadline,
-  sub: d.heroSub,
-  actions:
-    C.btn('/contact/', 'Scope a Programme', 'btn-primary') +
-    C.btn('/programmes/', 'Browse Programmes', 'btn-outline'),
-  highlights: d.highlights,
-})}
-
-    <section class="section">
-      <div class="container">
-        <div class="split-grid">
-          <div class="split-main reveal">
-            <h2>${esc(d.intro.heading)}</h2>
-            ${d.intro.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n            ')}
-            <a href="/certification/" class="text-link">How certification and assessment work <span aria-hidden="true">&rarr;</span></a>
-          </div>
-          <aside class="split-aside">
-            ${C.checklistPanel(d.tailoring.heading, d.tailoring.intro, d.tailoring.items)}
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="container">
-        ${C.sectionHead({
-          eyebrow: 'Formats',
-          title: d.formats.heading,
-          sub: 'You can mix two or three of these in one annual programme.',
-        })}
-        ${C.capabilityGrid(d.formats.items)}
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        ${C.sectionHead({
-          eyebrow: 'Reporting',
-          title: d.reporting.heading,
-          sub: 'Everything below is produced as a matter of course, not quoted as an add-on.',
-        })}
-        ${C.capabilityGrid(d.reporting.items)}
-      </div>
-    </section>
-
-    <section class="section section-alt">
-      <div class="container">
-        <div class="split-grid split-grid-even">
-          <div class="reveal">
-            ${C.sectionHead({ eyebrow: 'Commercials', title: d.commercials.heading, align: 'left' })}
-            <p>${esc(d.commercials.intro)}</p>
-            <div class="feature-actions">
-              ${C.btn('/contact/', 'Request a Quote', 'btn-primary')}
-            </div>
-          </div>
-          <div class="who-panel reveal delay-1">
-            <h3>How Engagements Are Bought</h3>
-            <ul class="service-list">
-              ${d.commercials.items.map((i) => `<li>${esc(i)}</li>`).join('\n              ')}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container-narrow">
-        ${C.sectionHead({ eyebrow: 'FAQ', title: 'Corporate Delivery — Common Questions' })}
-        ${C.faqList(d.faqs, 'org')}
-      </div>
-    </section>
-
-${C.ctaBanner({
-  title: 'Start With One Cohort',
-  text: 'You can start with one session and decide on an annual programme later. Tell us who needs training and we will suggest the smallest useful step.',
-  actions:
-    C.btn('/contact/', 'Talk to the Academy', 'btn-light') +
-    C.btn(company.phoneHref, company.phoneDisplay, 'btn-outline'),
-})}`;
+  const content =
+    P.head({
+      trail,
+      title: d.heroHeadline,
+      sub: d.heroSub,
+      actions: `${P.btn('/contact/', 'Plan a programme')} ${P.link('/programmes/', 'Browse programmes')}`,
+      panel: P.board({ title: d.tailoring.heading, rows: d.tailoring.items, note: d.tailoring.intro, tone: 'orange' }),
+    }) +
+    P.stack([
+      P.band('petrol', d.intro.heading, `${P.paras(d.intro.paragraphs)}\n            ${P.link('/certification/', 'How certification and assessment work')}`, {
+        side: true,
+        after: P.pillars(d.highlights.map((h) => ({ title: h.value, text: h.label }))),
+      }),
+      P.band('mist', d.formats.heading, P.items(d.formats.items), { intro: 'You can mix two or three of these in one annual programme.' }),
+      P.band('white', d.reporting.heading, P.items(d.reporting.items), { intro: 'You get all of this as standard, not as a paid extra.' }),
+      P.band('orange', d.commercials.heading, `<p>${esc(d.commercials.intro)}</p>
+            <div class="panel-list band-end">${P.ticks(d.commercials.items)}</div>
+            <p class="band-end">${P.btn('/contact/', 'Ask for a quote', 'ink')}</p>`, { side: true }),
+      P.band('mist', 'Common questions about delivery', P.faqs(d.faqs), { side: true }),
+      P.talk(ctx, {
+        title: 'Start with one group',
+        text: 'You can start with one session and decide on an annual programme later. Tell us who needs training and we will suggest the smallest useful step.',
+      }),
+    ]);
 
   return {
     path: '/for-organisations/',

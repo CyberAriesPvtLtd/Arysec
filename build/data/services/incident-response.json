@@ -2,11 +2,11 @@
   "slug": "incident-response",
   "name": "Incident Response & Recovery",
   "shortName": "Incident Response",
-  "category": "Cybersecurity Services",
+  "category": "Cybersecurity services",
   "metaTitle": "Incident Response Retainer, Forensics & Ransomware",
   "metaDescription": "Arysec provides incident response retainers with a committed response time and named responder, plus digital forensics, ransomware containment and recovery.",
   "cardSummary": "An incident response retainer with a committed response time, a named lead responder, digital forensics, ransomware and business email compromise containment, and breach notification support.",
-  "heroHeadline": "Contain the Incident Before It Becomes a Breach",
+  "heroHeadline": "Contain the incident before it becomes a breach",
   "heroSub": "We help you stop a cyber attack, find out what happened and get working again. With a retainer, the contract is signed and we already know your network, so the first call starts with containment, not paperwork.",
   "definition": {
     "question": "What is an incident response retainer?",
@@ -18,16 +18,16 @@
       "label": "Retainer activation, any hour"
     },
     {
-      "value": "Named Responder",
+      "value": "Named responder",
       "label": "Assigned before the incident"
     },
     {
-      "value": "Forensic Evidence",
+      "value": "Forensic evidence",
       "label": "Preserved with chain of custody"
     }
   ],
   "intro": {
-    "heading": "Preparation, Response, Evidence",
+    "heading": "Preparation, response, evidence",
     "paragraphs": [
       "An organisation calling an incident response firm for the first time mid-incident loses its first day to procurement. Scope has to be agreed, a contract signed, indemnities negotiated, access provisioned, and an outsider brought up to speed on a network nobody has documented since the last audit. Meanwhile the attacker keeps working. A retainer moves that work to a quiet week: the contract is signed, the commercial terms are fixed, and your named lead responder already holds your architecture diagram, asset inventory, escalation tree and out-of-band contact list. The authority to isolate a production system is agreed with your legal and operations leads before anyone needs to use it. Activation becomes a phone call rather than a procurement cycle.",
       "We work through the familiar stages of incident response: preparation, detection and analysis, containment, eradication and recovery, and learning afterwards. We use NIST SP 800-61 Revision 3 and ISO/IEC 27035 as reference points. The stages overlap in practice, because an attacker holding domain administrator rights does not wait for your investigation to conclude. What holds constant is the discipline underneath them. Establish scope before you eradicate, since a partial cleanup invites the same intruder straight back in through the persistence you missed. Preserve evidence before you rebuild, since a reimaged server cannot tell you how it was reached. Map observed behaviour to MITRE ATT&CK techniques, so your detection team can compare what happened against what their tooling actually recorded.",
@@ -35,36 +35,36 @@
     ]
   },
   "capabilities": {
-    "heading": "What the Retainer Covers",
+    "heading": "What the retainer covers",
     "items": [
       {
-        "title": "Retainer and Activation",
+        "title": "Retainer and activation",
         "description": "A signed contract, fixed commercial terms, a named lead responder and a committed response window. Onboarding captures your architecture, tooling and escalation contacts, so nobody spends the first hour learning your network."
       },
       {
-        "title": "Forensics and Malware Analysis",
+        "title": "Forensics and malware analysis",
         "description": "Memory is captured before shutdown, disks imaged with write blockers, and chain of custody maintained. Samples are detonated to establish persistence, credential theft and command and control, then converted into indicators we hunt estate-wide."
       },
       {
-        "title": "Ransomware Containment and Recovery",
+        "title": "Ransomware containment and recovery",
         "description": "Isolation without destroying evidence, strain identification, exfiltration assessment, backup integrity checks and a sequenced restore. Domain credentials are reset in an order that makes it harder for the attacker to return through the rebuild."
       },
       {
-        "title": "Business Email Compromise",
+        "title": "Business email compromise",
         "description": "Microsoft 365 and Google Workspace investigations: unified audit log review, mailbox access records, hidden inbox rules, forwarding, rogue OAuth grants and attacker-registered MFA methods. Sessions are revoked and payment diversion traced."
       },
       {
-        "title": "Notification and Regulatory Support",
+        "title": "Notification and regulatory support",
         "description": "We assemble the incident facts a regulator, insurer or enterprise customer actually asks for, and support your counsel on CERT-In reporting, DPDP breach notices (from 13 May 2027), GDPR Article 33 filings and contractual notice windows."
       },
       {
-        "title": "Plans, Playbooks and Exercises",
+        "title": "Plans, playbooks and exercises",
         "description": "Playbooks per incident type, a severity matrix, decision authority and communications templates, tested through tabletop exercises run separately for your executive group and your technical responders."
       }
     ]
   },
   "deliverables": {
-    "heading": "Reports, Evidence and Playbooks",
+    "heading": "Reports, evidence and playbooks",
     "intro": "Some of these arrive during the incident, when decisions cannot wait. The rest arrive afterwards, written for the boardroom, the engineers and the regulator in turn.",
     "items": [
       "Signed retainer with named responder and response window",
@@ -91,25 +91,25 @@
       "description": "Forensic analysis establishes the initial access vector, dwell time, what the attacker touched and whether data left. We then look for hidden attacker access across the whole estate, not only where it was noticed, and remove what we find."
     },
     {
-      "title": "Recover and Learn",
+      "title": "Recover and learn",
       "description": "Systems return to service in a controlled order with monitoring raised. Afterwards we run a review, deliver the root cause analysis, and turn each finding into a hardening action with a named owner."
     }
   ],
   "benefits": [
     {
-      "title": "No Procurement Mid-Crisis",
+      "title": "No procurement mid-crisis",
       "description": "Terms, indemnities and access rights are agreed while nothing is on fire. On the day it matters, your first decision is technical, not legal or commercial."
     },
     {
-      "title": "Evidence That Holds Up",
+      "title": "Evidence that holds up",
       "description": "Forensic images, hashes and custody records are kept from the start. They help support insurance claims, regulatory filings and any later legal action."
     },
     {
-      "title": "Find Out How It Happened",
+      "title": "Find out how it happened",
       "description": "Rebuilding without knowing the entry point invites a second incident. Root cause analysis sets out the likely entry point, how long the attacker was inside and what failed."
     },
     {
-      "title": "Retainer Hours Are Not Wasted",
+      "title": "Retainer hours are not wasted",
       "description": "Where your contract allows it, hours you never call on convert into tabletop exercises, playbook development and threat hunting, so quiet years still improve your position."
     }
   ],

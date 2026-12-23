@@ -5,9 +5,9 @@ firm headquartered in Mumbai, serving clients across India and international mar
 
 Two sites are generated from one codebase:
 
-- **www.arysec.in — 36 pages** — home, 15 service detail pages, solutions, industries, case studies,
-  insights index plus 6 articles, resources, careers, contact, 4 legal documents, and a 404 page
-- **academy.arysec.in — 15 pages** — Arysec Academy: home, programmes hub, 9 training programmes,
+- **www.arysec.in** — home, 15 service detail pages, solutions, industries, case studies, insights
+  index plus 9 articles, resources, careers, contact, booking, 4 legal documents, and a 404 page
+- **academy.arysec.in** — Arysec Academy: home, programmes hub, 9 training programmes,
   certification, corporate delivery, enquiry, and a 404 page
 - **Static output** — every page is pre-rendered HTML with no client-side framework
 - **Node backend** — handles enquiry, academy, resource-request, careers, and newsletter submissions
@@ -18,7 +18,7 @@ Two sites are generated from one codebase:
 
 ```bash
 npm install
-cp .env.example .env      # then edit .env
+cp .env.example .env      # then edit .env; empty ALLOWED_ORIGINS for local work
 npm start                 # builds the site and starts the server on :3000
 ```
 
@@ -28,7 +28,7 @@ Other commands:
 | --- | --- |
 | `npm run build` | Generate `public/` from `build/` |
 | `npm run serve` | Start the server without rebuilding |
-| `npm run dev` | Build and start in development mode (relaxed origin checks, stack traces in logs) |
+| `npm run dev` | Build and start in development mode (stack traces in logs) |
 | `npm run check` | Build, then verify links, anchors, metadata and CSP hygiene on both sites |
 | `npm run brand` | Regenerate the logo assets from `build/lib/brand.js` |
 | `npm test` | Run the backend test suite |
@@ -45,7 +45,9 @@ build/                     Site generator — the source of truth
 ├── build.js               Loads data, validates it, renders both sites into public/
 ├── data/
 │   ├── CONTENT-SPEC.md    Authoring rules for all page content
-│   ├── company.js         Values, stats, process, engagement models, general FAQs
+│   ├── company.js         Values, process, engagement models, general FAQs
+│   ├── home.js            Home page wording
+│   ├── leaders.js         Leadership names, titles and wording for both sites
 │   ├── services/*.json    One file per service page (15)
 │   ├── content/*.json     Legal docs, industries, case studies, careers, articles
 │   └── academy/
@@ -57,13 +59,16 @@ build/                     Site generator — the source of truth
 │   ├── icons.js           Inline SVG icon set
 │   └── validate.js        Schema validation for all content data
 ├── templates/
-│   ├── layout.js          Page shell: head, nav, footer, JSON-LD, cookie banner
-│   ├── components.js      Reusable blocks (hero, cards, FAQ, CTA, breadcrumbs…)
+│   ├── layout.js          Page shell: head, metadata, JSON-LD
+│   ├── shell.js           Header, menu and footer for both sites
+│   ├── parts.js           Page parts: heads, sections, lists, forms, FAQs, closing call to action
+│   ├── components.js      Structured data and date helpers
 │   ├── pages/*.js         One module per main-site page type
 │   └── academy/*.js       One module per academy page type
 ├── static/                CSS, JS and assets copied into both sites
-│                          (styles.css and main.js are content-hashed on build)
-└── static-academy/        Academy-only asset overrides (its own social card)
+│                          (stylesheets and scripts are content-hashed on build)
+├── static-academy/        Academy-only asset overrides (its own social card)
+└── brand-fonts/           Fonts used only by `npm run brand`
 
 public/                    Generated output — do not edit by hand
 └── academy/               The academy build, served at academy.arysec.in
@@ -104,7 +109,7 @@ markdown syntax, or HTML entities before a page is generated.
 
 - **Page copy** — edit the relevant JSON under `build/data/`, then `npm run build`.
 - **Company facts, navigation, footer links** — `build/config.js`.
-- **Shared blocks (values, stats, process, FAQs)** — `build/data/company.js`.
+- **Shared blocks (values, process, FAQs)** — `build/data/company.js`.
 - **Adding a service** — add a JSON file to `build/data/services/`, register it in the `services`
   array in `build/config.js`, and pick an icon from `build/lib/icons.js`. The nav, services hub,
   sitemap, and contact-form dropdown all update automatically.
@@ -158,10 +163,11 @@ The backend is written to the standard a security firm should hold itself to:
   outside the served directory.
 - **Analytics** — Vercel Web Analytics, served from our own origin (`/_vercel/insights/script.js`) so
   `script-src 'self'` still holds and no third-party CDN is introduced. It is cookieless: a visit is counted
-  from a hash of the incoming request, discarded after 24 hours, so it sets no device storage and is not
-  gated by the cookie notice. `build/data/content/cookie-policy.json` describes it.
+  from a hash of the incoming request, discarded after 24 hours, so it sets no device storage and
+  needs no consent. The site itself stores nothing in the browser. `build/data/content/cookie-policy.json` describes it.
 - **Spam** — honeypot field plus a minimum time-to-submit. Blocked submissions receive a normal
-  success response so a bot cannot detect the filter.
+  success response so a bot cannot detect the filter. The booking form is the exception: it never says a
+  call is booked when it is not.
 - **Rate limiting** — per-IP, per-endpoint, with the client IP resolved through a configured
   `TRUST_PROXY` depth rather than a spoofable header.
 - **Origin checking** — state-changing requests must come from a configured origin.
@@ -219,9 +225,13 @@ The forms will not work without the backend — point them at a form service or 
 | Security reports | security@arysec.in |
 | Address | 6th Floor, Hiranandani Business Park, Powai, Mumbai 400072 |
 | Founder | Unnati Shinde, Co-Founder & CEO |
-| Team | 50+ certified security professionals |
+| Team | More than 50 certified professionals |
 
-Change these in `build/config.js` (`company`) and `server/config.js`, then rebuild.
+Change the contact details in `build/config.js` (`company`) and `server/config.js`. The phone number and
+`info@` address are also written into the form scripts, the legal documents and some articles, so search
+for the old value and change every match: `grep -rn "90048 57727\|info@arysec.in" build server`. Then
+rebuild. The founder's name and title are in `build/config.js`, `build/data/home.js` and
+`build/data/leaders.js`.
 
 ---
 
@@ -235,11 +245,11 @@ These need a decision or a real value from Arysec — the site is otherwise comp
 2. **Confirm the address and add the LLPIN.** Check the PIN code (400072) and whether the Powai
    office is the registered office. Indian company disclosure norms generally expect the registered address and LLP identification
    number in the footer or contact page.
-3. **Confirm the founder bio and team claims** in `build/templates/pages/about.js` — the sector
-   experience, the 50+ team size, and the certification list in `build/data/company.js` are stated as
-   fact and should be verified by the company before publication.
-4. **Confirm the headline statistics** in `build/data/company.js` (`stats`), especially the 50+
-   team size.
+3. **Confirm the leadership bios** in `build/data/leaders.js` and the certification list in
+   `build/data/company.js`. Both are stated as fact.
+4. **Confirm the team size.** It is written as "50+" and "More than 50" in
+   `build/templates/pages/about.js`, "more than 50" in `build/data/leaders.js` and "more than fifty"
+   (twice) in `build/data/content/careers.json`.
 5. **Set up the mailboxes** `info@`, `careers@`, and `security@` at arysec.in, and configure SMTP
    in the Vercel project's environment variables (or `.env` on your own server). The responsible disclosure policy publishes `security@arysec.in` as a commitment.
 6. **Set `IP_HASH_SALT`** to a long random value so log correlation survives restarts.

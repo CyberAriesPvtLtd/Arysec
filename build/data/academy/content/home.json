@@ -1,19 +1,9 @@
 {
   "hero": {
-    "eyebrow": "Corporate Cybersecurity Training · India & Remote",
-    "headline": "Train the People.",
-    "headlineAccent": "Reduce the Risk.",
     "sub": "Arysec Academy trains organisations in cybersecurity. We run staff awareness sessions, phishing drills, and ISO 27001 and privacy courses that end in an assessment. We also run exercises that test your incident response plan."
   },
-  "stats": [
-    { "count": 9, "suffix": "", "label": "Programmes Across Four Tracks" },
-    { "count": 40, "suffix": " max", "label": "People in Each Awareness Session" },
-    { "count": 4, "suffix": "x", "label": "Reinforcement Cycles Per Year" },
-    { "count": 16, "suffix": " max", "label": "People in Each Hands-On Lab Group" }
-  ],
   "intro": {
-    "eyebrow": "Why We Built It",
-    "heading": "Training Fails When Nobody Measures Behaviour",
+    "heading": "Training fails when nobody measures behaviour",
     "paragraphs": [
       "Almost every organisation buys security training, and most of it is watched at double speed the week before an audit. Completion percentages go up, an obligation is discharged, and nothing about the way people work actually changes.",
       "We set up Arysec Academy to close that gap. A control can be documented and the training recorded, and an invoice can still get paid to an attacker's account. What is usually missing is relevance, regular practice and a measure of what people do, not only what they clicked through.",
@@ -21,26 +11,25 @@
     ],
     "points": [
       {
-        "title": "Built Around Realistic Scenarios",
+        "title": "Built around realistic scenarios",
         "description": "Scenarios and labs follow attacks and audit findings that organisations commonly face, adapted to your sector and systems."
       },
       {
-        "title": "Measured Against Behaviour",
+        "title": "Measured against behaviour",
         "description": "Reporting rates, time to first report, findings at the next test. Completion percentage is an attendance record, not an outcome."
       },
       {
-        "title": "Reinforced, Not Delivered Once",
+        "title": "Reinforced, not delivered once",
         "description": "A long session in April is forgotten by June. Short cycles through the year keep the habit alive when it is needed."
       },
       {
-        "title": "Evidence You Can Show Your Auditor",
+        "title": "Evidence you can show your auditor",
         "description": "Attendance records, assessment results and programme documentation, structured for ISO 27001, DPDP readiness and insurer questionnaires."
       }
     ]
   },
   "phishing": {
-    "eyebrow": "Phishing Drills",
-    "heading": "Find Out How Your Staff Respond Before an Attacker Does",
+    "heading": "Find out how your staff respond before an attacker does",
     "paragraphs": [
       "A phishing drill is a fire drill. We send controlled, realistic messages using the pretexts your sector is actually seeing, and measure two things: how many people clicked, and how many reported. The second number is the one that decides how a real incident goes.",
       "Anyone who clicks gets a thirty-second explanation at the moment it matters, never a place on a list. Leadership gets a one-page trend, and the security team gets the detail — including how long it took before the first person raised the alarm."
@@ -55,8 +44,7 @@
     ]
   },
   "delivery": {
-    "eyebrow": "How It Runs",
-    "heading": "From First Conversation to a Programme That Repeats",
+    "heading": "From first conversation to a programme that repeats",
     "sub": "You can start with a single cohort and move to an annual plan once you have the first set of results.",
     "steps": [
       {
@@ -78,49 +66,59 @@
     ]
   },
   "audience": {
-    "eyebrow": "Who We Train",
-    "heading": "Four Tracks, Because One Audience Does Not Exist",
+    "heading": "Four tracks, because one audience does not exist",
     "sub": "The finance team and the platform team need different things. Sending both to the same session wastes half the room."
   },
   "why": {
-    "eyebrow": "What Makes It Different",
-    "heading": "Practitioner-Led, End to End",
+    "heading": "Practitioner-led, end to end",
     "sub": "Security practitioners teach every programme, and we tailor each one to your organisation.",
     "items": [
       {
-        "icon": "shield-search",
-        "title": "Taught by the People Doing the Work",
+        "title": "Taught by the people doing the work",
         "description": "Our instructors are security practitioners, so they can answer practical questions. Labs use deliberately vulnerable code and sandbox accounts built for teaching."
       },
       {
-        "icon": "target",
-        "title": "Tailored to Your Environment",
+        "title": "Tailored to your environment",
         "description": "Screenshots, pretexts and labs use your systems and your vocabulary. Generic material is the reason people stop paying attention."
       },
       {
-        "icon": "clipboard-check",
-        "title": "Assessed, Not Just Attended",
+        "title": "Assessed, not just attended",
         "description": "Certification tracks end in a written and applied assessment marked against a published rubric, so the certificate records something."
       },
       {
-        "icon": "handshake",
-        "title": "Honest About What Training Can Fix",
+        "title": "Honest about what training can fix",
         "description": "If the real problem is a missing control, more training will not fix it, and we will say so. That work belongs to your own team or a consultant you choose."
       },
       {
-        "icon": "globe",
-        "title": "Delivered Where You Are",
+        "title": "Delivered where you are",
         "description": "On-site across India, live online for distributed teams, and self-paced modules for the people a scheduled session never reaches."
       },
       {
-        "icon": "book",
-        "title": "Material That Stays Current",
+        "title": "Material that stays current",
         "description": "Content is revised when the threat picture or the regulation moves — the DPDP Rules, the 2022 Annex A structure, whatever lands next."
       }
     ]
   },
   "cta": {
-    "title": "Tell Us Who Needs Training and Why",
+    "title": "Tell us who needs training and why",
     "text": "A short conversation is usually enough to work out whether you need one cohort, an annual programme, or something other than training altogether."
+  },
+  "sampleDrill": {
+    "title": "Phishing drill",
+    "note": "Sample data. A drill counts who reports the message and how quickly, not only who clicks it.",
+    "states": [
+      "Message sent",
+      "Opened",
+      "Reported"
+    ],
+    "word": "reported",
+    "rows": [
+      "Finance",
+      "Human resources",
+      "Sales",
+      "Operations",
+      "Customer support",
+      "Leadership"
+    ]
   }
 }

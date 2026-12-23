@@ -2,11 +2,11 @@
   "slug": "iso-27001",
   "name": "ISO 27001 Implementation & Certification Support",
   "shortName": "ISO 27001",
-  "category": "Audit, Testing & Compliance",
+  "category": "Audit, testing & compliance",
   "metaTitle": "ISO 27001:2022 Implementation & Certification Support",
   "metaDescription": "Arysec builds your ISO/IEC 27001:2022 ISMS: scope, risk treatment, Statement of Applicability, Annex A controls and support through Stage 1 and Stage 2.",
   "cardSummary": "We build your information security management system, arrange a first internal audit by people who did not build it, and support you through both certification audit stages.",
-  "heroHeadline": "Prepare Properly for Your ISO 27001 Audit",
+  "heroHeadline": "Prepare properly for your ISO 27001 audit",
   "heroSub": "We build the management system ISO/IEC 27001:2022 actually asks for: a defensible scope, a risk method your auditor can follow, a justified Statement of Applicability and operating records. Your accredited certification body issues the certificate; we get you ready for it.",
   "definition": {
     "question": "What is ISO 27001 certification?",
@@ -18,16 +18,16 @@
       "label": "Current standard and Amendment 1"
     },
     {
-      "value": "93 Controls",
+      "value": "93 controls",
       "label": "Annex A, four themes"
     },
     {
-      "value": "Audit Support",
+      "value": "Audit support",
       "label": "Stage 1 through recertification"
     }
   ],
   "intro": {
-    "heading": "What Certification Actually Requires",
+    "heading": "What certification actually requires",
     "paragraphs": [
       "ISO/IEC 27001:2022 certifies a management system, not a level of security. The requirements sit in clauses 4 to 10, covering context, leadership, planning, support, operation, performance evaluation and improvement, and they describe a cycle you run continuously rather than a project you finish. Annex A is a reference set of 93 controls you select from, not a list to implement in full. Most nonconformities raised at certification are written against the clauses rather than the controls: a scope that cannot be justified, a risk assessment nobody repeated, an internal audit programme that never covered the whole standard.",
       "We build the system in the order the standard depends on. Scope comes first, drawn around the services, locations, people and information systems that carry the risk your customers care about, with interfaces and dependencies stated so an auditor can see what sits outside the boundary and why. Then the risk method: criteria for acceptance and for performing assessments, identification of risks to confidentiality, integrity and availability, named risk owners, and treatment decisions recorded as modify, retain, avoid or share. The Statement of Applicability falls out of that work. It is not a spreadsheet written at the end to satisfy clause 6.1.3; it is the record of which controls you judged necessary, why the rest are excluded, and what status each one is in.",
@@ -35,18 +35,18 @@
     ]
   },
   "capabilities": {
-    "heading": "How We Build the ISMS",
+    "heading": "How we build the ISMS",
     "items": [
       {
-        "title": "Scope and Context",
+        "title": "Scope and context",
         "description": "We define the ISMS boundary against your services, sites, cloud tenancies and people, then document internal and external issues, interested parties and their requirements, including the climate change considerations added by Amendment 1:2024."
       },
       {
-        "title": "Risk Assessment Method",
+        "title": "Risk assessment method",
         "description": "Your methodology is written to be repeatable: acceptance criteria, an asset or scenario based identification approach informed by ISO/IEC 27005, consistent likelihood and impact scales, named risk owners and a treatment plan they approve."
       },
       {
-        "title": "Annex A Controls",
+        "title": "Annex A controls",
         "description": "Controls are implemented across the four themes, 37 organisational, 8 people, 14 physical and 34 technological, using ISO/IEC 27002:2022 guidance for the newer ones such as threat intelligence, cloud services and data leakage prevention."
       },
       {
@@ -54,17 +54,17 @@
         "description": "Every one of the 93 controls carries a decision: necessary or excluded, the justification for that decision, the implementation status and the link back to the risks and legal obligations that made it necessary."
       },
       {
-        "title": "Documented Information",
+        "title": "Documented information",
         "description": "Policies, procedures and records are drafted to fit how your teams already work, version controlled, and kept to what clause 7.5 and the selected controls require rather than padding the system with unread documents."
       },
       {
-        "title": "Internal Audit and Review",
+        "title": "Internal audit and review",
         "description": "We do not audit an ISMS we built, so the first internal audit is done by trained staff of yours who did not build it, or by another firm you choose. We then help close findings and prepare the management review that clause 9.3 requires."
       }
     ]
   },
   "deliverables": {
-    "heading": "The ISMS You Own",
+    "heading": "The ISMS you own",
     "intro": "Certification is the visible outcome, but what you keep is the management system itself. These are the documents and records handed over, maintained in your own repository.",
     "items": [
       "ISMS scope statement with boundaries, interfaces and exclusions",
@@ -79,7 +79,7 @@
   },
   "process": [
     {
-      "title": "Scope and Assess",
+      "title": "Scope and assess",
       "description": "We fix the ISMS boundary, document context and interested parties, then run the first risk assessment and a gap review against clauses 4 to 10 and the 93 controls."
     },
     {
@@ -87,29 +87,29 @@
       "description": "Policies, procedures and controls are implemented against the treatment plan. We draft what can be drafted, configure alongside your engineers where tooling is involved, and train the control owners who will run each one."
     },
     {
-      "title": "Operate and Audit",
+      "title": "Operate and audit",
       "description": "The system runs for a period so records build up. Auditors who did not build it check the whole standard, you fix what they find, and top management reviews the results before Stage 1."
     },
     {
-      "title": "Certify and Sustain",
+      "title": "Certify and sustain",
       "description": "We support Stage 1 and Stage 2 on site, respond to findings, and then hand you an annual calendar for risk reviews, internal audits and the surveillance visits that keep the certificate live."
     }
   ],
   "benefits": [
     {
-      "title": "A Scope You Can Defend",
+      "title": "A scope you can defend",
       "description": "Scope decisions are documented against risk and customer expectation, so you neither certify the whole company unnecessarily nor draw a boundary a buyer will dismiss as meaningless."
     },
     {
-      "title": "Problems Found Earlier",
+      "title": "Problems found earlier",
       "description": "The first internal audit looks for the gaps a certification auditor would raise, while you still have time to fix them. It cannot promise a clean result."
     },
     {
-      "title": "Reusable Control Evidence",
+      "title": "Reusable control evidence",
       "description": "Annex A controls overlap with SOC 2 criteria, DPDP Act security duties and customer questionnaires, so much of the same evidence can be reused instead of rebuilt each time."
     },
     {
-      "title": "A System Your Team Runs",
+      "title": "A system your team runs",
       "description": "Control owners are trained and the recurring calendar is set during the build, so your team can prepare for the second-year surveillance audit without depending on a consultant."
     }
   ],

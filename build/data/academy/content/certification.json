@@ -1,6 +1,6 @@
 {
-  "title": "Certification & Assessment",
-  "heroHeadline": "A Certificate That Records Something",
+  "title": "Certification & assessment",
+  "heroHeadline": "A certificate that records something",
   "heroSub": "Our certification tracks end in a written paper and an applied submission, both marked against a published rubric. The certificate is issued by Arysec Academy LLP and states what was assessed. It is not an accredited personnel certification.",
   "metaTitle": "Certification & Assessment",
   "metaDescription": "How Arysec Academy certification works: written and applied assessment, published marking rubrics, verifiable certificates, and what our certificates are not.",
@@ -19,33 +19,33 @@
     }
   ],
   "intro": {
-    "heading": "Attendance Is Not an Outcome",
+    "heading": "Attendance is not an outcome",
     "paragraphs": [
       "Most training certificates record that somebody sat in a room. That is worth very little to a hiring manager, an auditor or the person who has to rely on the skill. Our certification tracks are assessed, and the certificate states what was assessed and how it was marked.",
-      "The assessment has two parts. A written paper checks that the delegate understands the standard, the law or the technique. An applied submission checks that they can produce the artefact — a scope statement, an audit finding, a rights-request workflow, a fixed and tested vulnerability.",
+      "The assessment has two parts. A written paper checks that the delegate understands the standard, the law or the technique. An applied submission checks that they can produce the artefact — a scope statement, an audit finding or a rights-request workflow.",
       "Rubrics are published before the course starts. Nobody should have to guess what a pass looks like, and an instructor should not be able to move the line after the fact."
     ]
   },
   "process": [
     {
-      "title": "Sit the Course",
+      "title": "Sit the course",
       "description": "Attendance at the full taught programme is required. Assessment-only entry is not offered: the applied work depends on exercises done during the course."
     },
     {
-      "title": "Written Paper",
+      "title": "Written paper",
       "description": "Sat at the end of the taught days, typically 60 to 90 minutes. Scenario questions rather than recall, because reciting a clause number proves nothing."
     },
     {
-      "title": "Applied Submission",
+      "title": "Applied submission",
       "description": "Submitted within 21 days. A real artefact built for your own organisation where possible, marked against the published rubric by an instructor who did not teach your cohort."
     },
     {
-      "title": "Result and Certificate",
+      "title": "Result and certificate",
       "description": "Marked within 10 working days. A pass produces a certificate with a verification code; a referral comes with written feedback and one free resubmission."
     }
   ],
   "included": {
-    "heading": "What the Certificate Records",
+    "heading": "What the certificate records",
     "intro": "Every certificate from our three certification tracks is issued to a named individual and carries a verification code your HR team or a client can check with us.",
     "items": [
       "The programme name and the version of the standard or law it covered",
@@ -58,7 +58,7 @@
     ]
   },
   "honesty": {
-    "heading": "What Our Certificates Are Not",
+    "heading": "What our certificates are not",
     "paragraphs": [
       "Arysec Academy certificates are issued by us. They are not issued under an accredited personnel certification scheme, and they are not equivalent to credentials from an accreditation body or a scheme owner. We will never imply otherwise, and we would rather lose a sale than let a delegate believe they hold something they do not.",
       "For most organisations that is fine: the certificate is a record of assessed work. You can use it as evidence of training when an auditor asks about ISO 27001 Annex A 6.3. Whether it is enough is the auditor's decision. If you need an accredited credential for a specific contractual or regulatory reason, tell us at scoping and we will say plainly whether our track is the right preparation or whether you should go elsewhere.",
@@ -72,7 +72,7 @@
     },
     {
       "question": "Can we verify a certificate somebody presents to us?",
-      "answer": "Yes. Every certificate carries a verification code. Email it to us with the holder's name and we will confirm the programme, the date, and whether it is still within its validity period. We will not disclose marks."
+      "answer": "Yes. Every certificate from our three certification tracks carries a verification code. Email it to us with the holder's name and we will confirm the programme, the date, and whether it is still within its validity period. We will not disclose marks."
     },
     {
       "question": "Why do certificates expire after three years?",
