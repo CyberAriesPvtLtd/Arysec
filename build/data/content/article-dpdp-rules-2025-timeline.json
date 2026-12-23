@@ -70,7 +70,7 @@
     {
       "heading": "How to use the time you have left",
       "paragraphs": [
-        "The main duties start on 13 May 2027. That is enough time if you do things in the right order. The most common mistake is to start by rewriting the privacy policy. You cannot describe what you do with data until you know what you have."
+        "The main duties start on 13 May 2027. If you start in January, that leaves enough time, as long as you do things in the right order. The most common mistake is to start by rewriting the privacy policy. You cannot describe what you do with data until you know what you have."
       ],
       "list": [
         "January: list the personal data you hold, where it is, why you have it and who you share it with",
@@ -85,7 +85,7 @@
       "heading": "Questions people ask us",
       "paragraphs": [
         "Has the deadline been moved? The government discussed shortening some timelines in early 2026. An order issued in October 2026 clarified wording in sections 9 and 10 of the Act but did not change the dates. Check the Ministry of Electronics and Information Technology website before you rely on any date, including the ones here.",
-        "Does anything apply before 13 May 2027? Yes. Section 43A of the Information Technology Act and the 2011 rules on sensitive personal data still apply until then, along with CERT-In reporting, your sector regulator's rules and your contracts.",
+        "Does anything apply before 13 May 2027? Yes. Section 43A of the Information Technology Act and the 2011 rules on sensitive personal data still apply until then. CERT-In reporting, your sector regulator's rules and your contracts apply now and will carry on after that date.",
         "Does the law apply to a small company? Yes, if you handle digital personal data. Some reliefs exist for classes of business that the government notifies, including certain startups, but there is no general exemption for being small.",
         "Does the law cover employee data? Yes. The Act allows some use of employee data for employment purposes without consent, but security, deletion and breach duties still matter."
       ]

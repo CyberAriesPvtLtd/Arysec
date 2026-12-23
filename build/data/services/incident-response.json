@@ -71,7 +71,7 @@
       "Incident response plan and per-scenario playbooks",
       "Situation reports issued at an agreed cadence",
       "Forensic timeline with chain of custody records",
-      "Root cause analysis naming the initial access vector",
+      "Root cause analysis setting out the likely entry point",
       "Indicators of compromise and MITRE ATT&CK technique mapping",
       "Regulator-ready incident summary and notification support pack",
       "Prioritised hardening plan with owners and target dates"
@@ -88,7 +88,7 @@
     },
     {
       "title": "Investigate",
-      "description": "Forensic analysis establishes the initial access vector, dwell time, what the attacker touched and whether data left. We then look for hidden attacker access across the whole estate, not only where it was noticed."
+      "description": "Forensic analysis establishes the initial access vector, dwell time, what the attacker touched and whether data left. We then look for hidden attacker access across the whole estate, not only where it was noticed, and remove what we find."
     },
     {
       "title": "Recover and Learn",
@@ -105,7 +105,7 @@
       "description": "Forensic images, hashes and custody records are kept from the start. They help support insurance claims, regulatory filings and any later legal action."
     },
     {
-      "title": "A Cause, Not a Guess",
+      "title": "Find Out How It Happened",
       "description": "Rebuilding without knowing the entry point invites a second incident. Root cause analysis sets out the likely entry point, how long the attacker was inside and what failed."
     },
     {
@@ -134,7 +134,7 @@
     },
     {
       "question": "We already have an internal security team and an MSSP. Where does an incident response retainer fit?",
-      "answer": "Detection and response are different disciplines. Your SOC finds and triages; incident response takes the confirmed intrusion, establishes scope forensically, and runs containment and eradication across the whole estate. Most internal teams and MSSPs are not staffed for memory forensics, malware reverse engineering, chain of custody or regulatory notification, and they are also the team whose controls are under examination. We work under your incident commander. If Arysec runs your IT or monitoring, an outside firm should lead the root cause review for the same reason."
+      "answer": "Detection and response are different disciplines. Your SOC finds and triages; incident response takes the confirmed intrusion, establishes scope forensically, and runs containment and eradication across the whole estate. Most internal teams and MSSPs are not staffed for memory forensics, malware reverse engineering, chain of custody or regulatory notification, and they are also the team whose controls are under examination. We work under your incident commander. If Arysec runs your IT or monitoring, our own controls are under examination too, so an outside firm should lead the root cause review."
     },
     {
       "question": "Who handles the regulatory notifications, and can a six-hour reporting window realistically be met?",

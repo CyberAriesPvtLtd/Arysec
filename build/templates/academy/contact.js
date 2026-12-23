@@ -60,7 +60,7 @@ ${C.pageHero({
           </div>
 
           <form class="contact-form reveal delay-1" id="academyForm" novalidate
-                data-endpoint="/api/academy-enquiry" data-success="Thank you. We have received your enquiry and aim to reply within one business day.">
+                method="post" action="/api/academy-enquiry" data-endpoint="/api/academy-enquiry" data-success="Thank you. We have received your enquiry and aim to reply within one business day.">
             <h2 class="form-title">Training Enquiry</h2>
             <div class="form-row">
               <div class="form-field">

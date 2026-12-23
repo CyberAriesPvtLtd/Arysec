@@ -161,15 +161,15 @@ const legalDates = {
  * "republishes" every article. Update an entry when its content changes.
  */
 const articleDates = {
-  'dpdp-rules-2025-timeline': { published: '2026-12-22', modified: '2026-12-22' },
+  'dpdp-rules-2025-timeline': { published: '2026-12-22', modified: '2026-12-23' },
   'iso-27001-certification-process-india': { published: '2026-12-22', modified: '2026-12-22' },
   'internal-audit-vs-external-audit': { published: '2026-12-22', modified: '2026-12-22' },
-  'cloud-misconfiguration-risk': { published: '2026-08-17', modified: '2026-08-17' },
-  'first-hour-of-a-ransomware-incident': { published: '2026-08-17', modified: '2026-08-17' },
-  'dpdp-act-in-practice': { published: '2026-08-17', modified: '2026-12-22' },
-  'what-happens-during-a-penetration-test': { published: '2026-08-17', modified: '2026-08-17' },
-  'iso-27001-2022-transition': { published: '2026-08-17', modified: '2026-08-17' },
-  'do-you-need-a-vciso': { published: '2026-08-17', modified: '2026-08-17' },
+  'cloud-misconfiguration-risk': { published: '2026-08-17', modified: '2026-12-23' },
+  'first-hour-of-a-ransomware-incident': { published: '2026-08-17', modified: '2026-12-23' },
+  'dpdp-act-in-practice': { published: '2026-08-17', modified: '2026-12-23' },
+  'what-happens-during-a-penetration-test': { published: '2026-08-17', modified: '2026-12-23' },
+  'iso-27001-2022-transition': { published: '2026-08-17', modified: '2026-12-23' },
+  'do-you-need-a-vciso': { published: '2026-08-17', modified: '2026-12-23' },
 };
 
 /**
@@ -199,7 +199,7 @@ const nav = [
     href: '/about/',
     children: [
       { label: 'About Us', href: '/about/', desc: 'Who we are and how we work' },
-      { label: 'Case Studies', href: '/case-studies/', desc: 'Anonymised engagement examples' },
+      { label: 'Case Studies', href: '/case-studies/', desc: 'How typical engagements run' },
       { label: 'Insights', href: '/insights/', desc: 'Articles from our practitioners' },
       { label: 'Resources', href: '/resources/', desc: 'Guides, checklists and FAQs' },
       { label: 'Careers', href: '/careers/', desc: 'Open roles and how we hire' },

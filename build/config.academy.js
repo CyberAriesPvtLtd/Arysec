@@ -68,9 +68,9 @@ const company = {
   /**
    * Academy does not yet have its own Privacy/Terms/Cookie policy, so this
    * points at the affiliate's copy as an interim measure. That document
-   * names Arysec Consultancy LLP as the data controller — inaccurate for
-   * data Academy collects as a separate entity. Needs its own policy, once
-   * its registered name and address are confirmed; do not treat this link
+   * now names Arysec Academy LLP as the company that runs academy.arysec.in,
+   * and the privacy policy says it is responsible for the data sent through
+   * that site. The Academy still needs its own policy; do not treat this link
    * as a long-term fix.
    */
   cookiePolicyHref: main.company.domain + '/cookie-policy/',

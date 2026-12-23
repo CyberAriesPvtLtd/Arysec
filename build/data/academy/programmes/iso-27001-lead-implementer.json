@@ -26,11 +26,11 @@
     },
     {
       "value": "Practitioner-led",
-      "label": "Taught by people who run implementations"
+      "label": "Taught by security practitioners"
     }
   ],
   "intro": {
-    "heading": "Taught From Implementations, Not From the Standard",
+    "heading": "Built Around the Decisions, Not Clause Recitation",
     "paragraphs": [
       "Plenty of courses walk you through the clauses in order. That teaches you what the standard says and leaves you unable to answer the questions that actually decide a certification: what belongs in scope, how much risk assessment is enough, and what evidence a certification body will accept for a control you have implemented differently.",
       "This track is built around the decisions. Every module starts from a situation — a scope that keeps growing, a risk register nobody maintains, a Statement of Applicability with eleven controls marked not applicable — and works back to what the standard requires and what an auditor will do with it.",

@@ -65,7 +65,7 @@ ${C.pageHero({
             </p>
           </div>
           <form class="contact-form reveal delay-1" id="resourceForm" novalidate
-                data-endpoint="/api/resource-request"
+                method="post" action="/api/resource-request" data-endpoint="/api/resource-request"
                 data-success="Thank you. We have your request and will email you.">
             <div class="form-field">
               <label for="resource">Resource <span class="req" aria-hidden="true">*</span></label>
@@ -127,7 +127,7 @@ ${antiSpamFields()}
             </p>
           </div>
           <form id="newsletterForm" class="newsletter-form" novalidate
-                data-endpoint="/api/newsletter"
+                method="post" action="/api/newsletter" data-endpoint="/api/newsletter"
                 data-success="You are subscribed. Thank you.">
             <div class="form-field">
               <label for="n-email">Email address <span class="req" aria-hidden="true">*</span></label>

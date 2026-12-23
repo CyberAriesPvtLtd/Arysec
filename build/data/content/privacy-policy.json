@@ -15,7 +15,7 @@
     {
       "heading": "What This Policy Covers",
       "paragraphs": [
-        "This policy covers www.arysec.in, which Arysec Consultancy LLP runs. It applies to the enquiries and applications you send us through the site, and to the personal data we handle for our own purposes as a business. Arysec Academy LLP is a separate company that runs academy.arysec.in. It follows this policy too, and is responsible for the personal data you send through that site. The two companies share the email address info@arysec.in and the phone number +91 90048 57727, so people at Arysec Consultancy LLP may see an enquiry you send to the Academy. It covers visitors to the site, prospective and current clients, people who request our published resources, newsletter subscribers, and candidates who apply for a role with us.",
+        "This policy covers www.arysec.in, which Arysec Consultancy LLP runs. It applies to the enquiries and applications you send us through the site, and to the personal data we handle for our own purposes as a business. Arysec Academy LLP is a separate company that runs academy.arysec.in. It follows this policy too, and is responsible for the personal data you send through that site. The two companies share the email address info@arysec.in and the phone number +91 90048 57727, so people at Arysec Consultancy LLP may see an enquiry you send to the Academy. This policy covers visitors to both sites, prospective and current clients, people who request our resources, newsletter subscribers, candidates who apply for a role with us, and people joining us as employees or interns.",
         "It does not cover personal data that sits inside a client's own systems and that we access only to deliver a service under contract. That data stays under the client's control, and the client's own privacy notice governs it. A separate section below explains how we treat such data.",
         "Our website may link to material published by other organisations. We do not control how those organisations handle personal data, so read their own privacy notices before you share anything with them."
       ]
@@ -81,6 +81,7 @@
         "Enquiry and proposal records stay with us while a commercial conversation is live, and for a limited period afterwards so that we can pick the discussion back up.",
         "Contract, invoicing and tax records are held for the minimum period Indian law requires for books of account and related documents.",
         "Unsuccessful job applications are deleted once recruitment for the role has finished, unless you have asked us to keep them longer.",
+        "Staff joining records are kept while you work with us, and then for any further period the law requires.",
         "Newsletter records last until you unsubscribe, together with the record of when and how you subscribed.",
         "Server logs are rotated and deleted on a routine cycle, apart from entries preserved for an open security investigation.",
         "Client engagement data is returned or destroyed at the end of the engagement, in line with the contract that governs it."
@@ -89,7 +90,7 @@
     {
       "heading": "Who We Share Personal Data With",
       "paragraphs": [
-        "We do not sell or rent personal data, and we do not share it for anyone else's marketing. A limited set of service providers processes data on our behalf so that the website and the business can function. They are described here by category, because the specific suppliers change over time and a named list would quickly become inaccurate.",
+        "We do not sell or rent personal data, and we do not share it for anyone else's marketing. A limited set of service providers processes data on our behalf so that the website and the business can function. We name Vercel, our hosting provider, and Google in this policy. The others are described by category, because suppliers change over time.",
         "Every processor we use is bound by a written agreement that limits them to our instructions, imposes confidentiality, and requires security measures appropriate to the data. If the ownership of our business ever changes, personal data may transfer to the acquiring entity, and we will tell you if that happens and what it means for you. The categories of recipient are these:"
       ],
       "list": [

@@ -122,7 +122,7 @@
   "faqs": [
     {
       "question": "Our head of IT already covers security. Where does a vCISO fit?",
-      "answer": "They do different jobs. Your IT head is accountable for systems working — uptime, delivery, cost, the team. A vCISO is accountable for risk being understood, decided on and evidenced, which sometimes means arguing for work that makes IT's life harder. We define the split in writing at the start: who decides, who is consulted, who signs. In practice the IT head usually gains an ally in budget conversations rather than a competitor."
+      "answer": "They do different jobs. Your IT head is accountable for systems working — uptime, delivery, cost, the team. A vCISO makes sure risk is understood, decided on and evidenced, which sometimes means arguing for work that makes IT's life harder. We define the split in writing at the start: who decides, who is consulted, who signs. In practice the IT head usually gains an ally in budget conversations rather than a competitor."
     },
     {
       "question": "Why would we not simply hire a full-time CISO?",

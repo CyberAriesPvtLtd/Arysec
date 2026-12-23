@@ -166,8 +166,8 @@ ${C.pageHero({
             </div>
           </div>
           <form class="contact-form reveal delay-1" id="careersForm" novalidate enctype="multipart/form-data"
-                data-endpoint="/api/careers"
-                data-success="Thank you — your application has been received. We aim to reply within a week.">
+                method="post" action="/api/careers" data-endpoint="/api/careers"
+                data-success="Thank you. We have received your application and aim to reply within a week.">
             <div class="form-row">
               <div class="form-field">
                 <label for="c-name">Full Name <span class="req" aria-hidden="true">*</span></label>

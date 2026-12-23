@@ -105,7 +105,7 @@
       "description": "You get privacy, security and engineering perspectives from a team rather than one hire, at a fixed monthly fee scoped to your processing footprint."
     },
     {
-      "title": "Faster Enterprise Deals",
+      "title": "Easier Customer Privacy Reviews",
       "description": "Procurement and vendor security questionnaires ask who your DPO is and to see your RoPA. Having named answers and current documents can shorten the review."
     },
     {
@@ -134,7 +134,7 @@
     },
     {
       "question": "What happens during a breach, and how fast can you move?",
-      "answer": "Your incident team contains and investigates; the DPO runs the regulatory track in parallel. We assess whether personal data was affected, what kind and how much, and the likely harm. Under the GDPR, the level of risk decides whether you must notify, usually within 72 hours. Under the DPDP Act, from 13 May 2027, every personal data breach must be reported to the Board and to the people affected, whatever the harm. The CERT-In directions have their own six-hour clock. We keep pre-approved drafts so the filing is a review, not a writing exercise."
+      "answer": "Your incident team contains and investigates; the DPO runs the regulatory track in parallel. We assess whether personal data was affected, what kind and how much, and the likely harm. Under the GDPR, the level of risk decides whether you must notify, usually within 72 hours. Under the DPDP Act, from 13 May 2027, every personal data breach must be reported to the Data Protection Board and to the people affected, whatever the harm. The CERT-In directions have their own six-hour clock. We keep pre-approved drafts so the filing is a review, not a writing exercise."
     },
     {
       "question": "Can we move personal data out of India, or out of the EU?",

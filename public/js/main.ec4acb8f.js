@@ -370,9 +370,10 @@
         lines.push(key.charAt(0).toUpperCase() + key.slice(1) + ': ' + value);
       });
       var text = lines.join('\n');
-      // Longer links fail in some email apps.
-      if (text.length > 1500) {
-        text = text.slice(0, 1500) + '\n\n[Shortened here. Please paste the rest of your message.]';
+      // Longer links fail in some email apps. Array.from keeps an emoji in one piece.
+      var letters = Array.from(text);
+      if (letters.length > 1500) {
+        text = letters.slice(0, 1500).join('') + '\n\n[Shortened here. Please paste the rest of your message.]';
       }
       var link = document.createElement('a');
       link.href =
@@ -435,11 +436,9 @@
             .json()
             .catch(function () {
               // The hosting answered instead of our code (a timeout, for example).
-              var address = endpoint === '/api/careers' ? 'careers@arysec.in' : 'info@arysec.in';
               return {
                 ok: false,
-                error: 'We could not deliver your message just now. Please email ' + address + ' or call +91 90048 57727.',
-                fallbackEmail: address,
+                error: 'We could not deliver your message just now. Please email us or call +91 90048 57727.',
               };
             })
             .then(function (payload) {
@@ -462,7 +461,13 @@
               'Something went wrong. Please try again, or email us directly.',
             'error'
           );
-          if (result.payload && result.payload.fallbackEmail) offerEmailInstead(result.payload.fallbackEmail);
+          // Nothing the visitor can correct: give them another way to reach us.
+          if ([413, 429].indexOf(result.status) !== -1 || result.status >= 500) {
+            offerEmailInstead(
+              (result.payload && result.payload.fallbackEmail) ||
+                (endpoint === '/api/careers' ? 'careers@arysec.in' : 'info@arysec.in')
+            );
+          }
         })
         .catch(function () {
           setStatus(

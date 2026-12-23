@@ -59,7 +59,7 @@
       },
       {
         "title": "Internal Audit and Review",
-        "description": "The first internal audit is done by auditors who did not build your ISMS, or by a firm you choose. We then help close findings and prepare the management review that clause 9.3 requires."
+        "description": "We do not audit an ISMS we built, so the first internal audit is done by trained staff of yours who did not build it, or by another firm you choose. We then help close findings and prepare the management review that clause 9.3 requires."
       }
     ]
   },
@@ -138,7 +138,7 @@
     },
     {
       "question": "What does keeping the certificate cost us in effort after year one?",
-      "answer": "Certification runs on a three-year cycle. Surveillance audits follow in the next two years, narrower than Stage 2 but focused on whether the system still operates, and recertification falls due before the third anniversary. Between visits you owe a repeated risk assessment, an internal audit covering every clause and applicable control across the cycle, a management review, and closed corrective actions. We hand this over with a calendar and templates. If you ask us to do the annual internal audit, the auditors will not be people who built the system."
+      "answer": "Certification runs on a three-year cycle. Surveillance audits follow in the next two years, narrower than Stage 2 but focused on whether the system still operates, and recertification falls due before the third anniversary. Between visits you owe a repeated risk assessment, an internal audit covering every clause and applicable control across the cycle, a management review, and closed corrective actions. We hand this over with a calendar and templates. We do not audit a system we built. For the annual internal audit, use trained staff who did not build it, or another firm."
     },
     {
       "question": "Who issues an ISO 27001 certificate in India?",

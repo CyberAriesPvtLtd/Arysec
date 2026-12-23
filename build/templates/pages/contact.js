@@ -70,7 +70,7 @@ ${C.pageHero({
           </div>
 
           <form class="contact-form reveal delay-1" id="contactForm" novalidate
-                data-endpoint="/api/contact" data-success="Thank you — your enquiry has been received. Our team aims to reply within one business day.">
+                method="post" action="/api/contact" data-endpoint="/api/contact" data-success="Thank you. We have received your enquiry and aim to reply within one business day.">
             <h2 class="form-title">Send an Enquiry</h2>
             <div class="form-row">
               <div class="form-field">

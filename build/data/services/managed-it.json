@@ -134,7 +134,7 @@
     },
     {
       "question": "Our incumbent provider holds the documentation and the administrator credentials. How disruptive is switching?",
-      "answer": "Plan for weeks, not a weekend. We begin with a discovery audit and rebuild the picture independently, covering tenants, devices, network kit, backups, licences and contracts, so the transition does not depend on a handover that may never arrive. Administrative credentials are reset into tenants you own and stored in a vault you control. Agent rollout and cutover run in waves, followed by hypercare. The same terms apply in reverse: if you leave us, the documentation and the keys are yours."
+      "answer": "Plan for weeks, not a weekend. We begin with a discovery audit and rebuild the picture independently, covering tenants, devices, network kit, backups, licences and contracts, so the transition does not depend on a handover that may never arrive. Administrative credentials are reset into tenants you own and stored in a vault you control. Agent rollout and cutover run in waves, followed by a period of closer support. The same terms apply in reverse: if you leave us, the documentation and the keys are yours."
     },
     {
       "question": "You sell security audits. Is it a conflict for you to run our IT and then assess it?",

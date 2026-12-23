@@ -44,7 +44,7 @@
       "heading": "First-Party and Third-Party Cookies",
       "paragraphs": [
         "A first-party cookie is set by the site you are visiting. A third-party cookie is set by another organisation whose code runs inside the page, such as an analytics provider, an embedded video player or a map. The distinction matters because a third party can, in principle, observe activity across every site that includes its code.",
-        "The only item our site stores is first-party. No outside company's code runs inside our pages. Our hosting provider may set a short-lived security cookie if it needs to block an attack. Write to info@arysec.in if you want to know which provider we use.",
+        "The only item our site stores is first-party. The only outside code in our pages is the visit counter supplied by our hosting provider, Vercel, and it stores nothing on your device. Vercel may set a short-lived security cookie if it needs to block an attack.",
         "We do not embed videos, maps or other outside content on this site."
       ]
     },
@@ -61,7 +61,7 @@
       "paragraphs": [
         "A notice appears when you first visit, explaining what the site stores and pointing here. Dismissing it records that you have seen it, and that record is the storage the notice is describing. There is no optional category to accept or decline at present, so we do not present a choice that would decide nothing.",
         "That record is saved in your browser, so clearing this site's stored data through your browser settings removes it, and the notice appears again on your next visit. If you would rather not work out what to clear, write to info@arysec.in and we will tell you exactly.",
-        "Strictly necessary storage is not offered as a toggle, because the site cannot function without it and consent is not required for it. That is not a way of smuggling anything past you: the category holds the record of the notice and the protection sitting in front of the site, and nothing that describes you. Our visitor measurement sits outside these categories entirely, because it places nothing on your device; it is described in the section above, and you can stop it at the browser level as set out below."
+        "Strictly necessary storage is not offered as a toggle, because it only records that you closed the notice, or helps block an attack, and consent is not required for it. That is not a way of smuggling anything past you: the category holds the record of the notice and the protection sitting in front of the site, and nothing that describes you. Our visitor measurement sits outside these categories entirely, because it places nothing on your device; it is described in the section above, and you can stop it at the browser level as set out below."
       ]
     },
     {

@@ -47,7 +47,7 @@
 
 - [About](https://www.arysec.in/about/)
 - [Industries](https://www.arysec.in/industries/)
-- [Case studies (anonymised)](https://www.arysec.in/case-studies/)
+- [Case studies (representative examples)](https://www.arysec.in/case-studies/)
 - [FAQs](https://www.arysec.in/resources/#faq)
 - [Careers](https://www.arysec.in/careers/)
 - [Contact](https://www.arysec.in/contact/)
